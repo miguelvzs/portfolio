@@ -1,4 +1,9 @@
 import { useEffect } from "react"
+import { twMerge } from "tailwind-merge"
+import { registerTwMerge } from "@/lib/utils"
+import { registerFullI18n } from "@/lib/i18n"
+import { FULL_MESSAGES } from "@/lib/messages"
+import { buildContent } from "@/lib/content"
 import { About } from "@/components/sections/about"
 import { Experience } from "@/components/sections/experience"
 import { Cases } from "@/components/sections/cases"
@@ -8,6 +13,9 @@ import { Notes } from "@/components/sections/notes"
 import { Credentials } from "@/components/sections/credentials"
 import { Contact } from "@/components/sections/contact"
 import { Footer } from "@/components/footer"
+
+registerTwMerge(twMerge)
+registerFullI18n(FULL_MESSAGES, buildContent)
 
 export function BelowFoldFooter() {
   return <Footer />

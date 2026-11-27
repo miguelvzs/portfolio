@@ -1,11 +1,11 @@
 import { ArrowDown, Download, Github, Linkedin, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { BackgroundGrid } from "@/components/background-grid"
-import { useI18n } from "@/lib/i18n"
+import { useFirstFoldI18n } from "@/lib/i18n"
 import avatar from "@/assets/avatar.webp"
 
 export function Hero() {
-  const { t, content } = useI18n()
+  const { t, content } = useFirstFoldI18n()
   const { profile } = content
 
   const socials = [

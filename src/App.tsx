@@ -1,21 +1,29 @@
-import { lazy, Suspense, useEffect } from "react"
+import { lazy, Suspense, useEffect, useState } from "react"
 import { ThemeProvider } from "@/lib/theme"
-import { LocaleProvider, useI18n } from "@/lib/i18n"
+import { LocaleProvider, useFirstFoldI18n } from "@/lib/i18n"
 import { ScrollProgress } from "@/components/scroll-progress"
 import { Navbar } from "@/components/navbar"
 import { Hero } from "@/components/sections/hero"
 
-// O pedido do pacote abaixo da dobra sai assim que este módulo roda, em paralelo com a primeira pintura.
-const belowFold = import("@/components/below-fold")
-const BelowFold = lazy(() => belowFold)
-const BelowFoldFooter = lazy(() => belowFold.then((m) => ({ default: m.BelowFoldFooter })))
+// O pacote abaixo da dobra só é pedido depois do primeiro quadro da capa, para não disputar
+// banda nem CPU com a primeira pintura.
+let belowFoldPromise: Promise<typeof import("@/components/below-fold")> | null = null
+const loadBelowFold = () => (belowFoldPromise ??= import("@/components/below-fold"))
+const BelowFold = lazy(loadBelowFold)
+const BelowFoldFooter = lazy(() => loadBelowFold().then((m) => ({ default: m.BelowFoldFooter })))
 
 function AppShell() {
-  const { t } = useI18n()
+  const { t } = useFirstFoldI18n()
+  const [mountBelow, setMountBelow] = useState(false)
 
   // Build de captura (npm run generate:cn): o menu e a capa já montaram; o resto não entra na tabela.
   useEffect(() => {
-    if (import.meta.env.VITE_CN_CAPTURE) (window as unknown as { __cnStop?: boolean }).__cnStop = true
+    if (import.meta.env.VITE_CN_CAPTURE) {
+      ;(window as unknown as { __cnStop?: boolean }).__cnStop = true
+      return
+    }
+    const id = requestAnimationFrame(() => setMountBelow(true))
+    return () => cancelAnimationFrame(id)
   }, [])
 
   return (
@@ -33,14 +41,20 @@ function AppShell() {
       <main id="main-content">
         <Hero />
         {/* Reserva uma tela de altura: o rodapé não aparece colado na capa e nada visível se desloca. */}
-        <Suspense fallback={<div aria-hidden="true" className="min-h-screen" />}>
-          <BelowFold />
-        </Suspense>
+        {mountBelow ? (
+          <Suspense fallback={<div aria-hidden="true" className="min-h-screen" />}>
+            <BelowFold />
+          </Suspense>
+        ) : (
+          <div aria-hidden="true" className="min-h-screen" />
+        )}
       </main>
 
-      <Suspense fallback={null}>
-        <BelowFoldFooter />
-      </Suspense>
+      {mountBelow && (
+        <Suspense fallback={null}>
+          <BelowFoldFooter />
+        </Suspense>
+      )}
     </>
   )
 }

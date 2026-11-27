@@ -7,20 +7,46 @@ import {
   useState,
   type ReactNode,
 } from "react"
-import { localeMeta, LOCALES, type Locale, type Messages } from "@/lib/i18n-types"
-import { loadMessages } from "@/lib/messages"
-import { buildContent, type LocalizedContent } from "@/lib/content"
+import { localeMeta, LOCALES, type Locale, type Messages, type NavId } from "@/lib/i18n-types"
+import { FIRST_FOLD_MESSAGES, type FirstFoldMessages } from "@/lib/messages/first-fold"
+import { navItems, profile } from "@/lib/first-fold-content"
+import type { LocalizedContent } from "@/lib/content"
 
 const STORAGE_KEY = "locale"
 
-type LocaleContextValue = {
+type FirstFoldContent = {
+  profile: typeof profile & { role: string }
+  nav: { id: NavId; href: string; label: string }[]
+}
+
+type FirstFoldContextValue = {
+  locale: Locale
+  setLocale: (locale: Locale) => void
+  t: FirstFoldMessages
+  content: FirstFoldContent
+}
+
+type FullContextValue = {
   locale: Locale
   setLocale: (locale: Locale) => void
   t: Messages
   content: LocalizedContent
 }
 
-const LocaleContext = createContext<LocaleContextValue | null>(null)
+const LocaleContext = createContext<FirstFoldContextValue | null>(null)
+
+let fullRegistry: {
+  messages: Record<Locale, Messages>
+  buildContent: (t: Messages) => LocalizedContent
+  cache: Partial<Record<Locale, LocalizedContent>>
+} | null = null
+
+export function registerFullI18n(
+  messages: Record<Locale, Messages>,
+  buildContent: (t: Messages) => LocalizedContent
+) {
+  fullRegistry = { messages, buildContent, cache: {} }
+}
 
 function isLocale(value: string | null): value is Locale {
   return value === "pt" || value === "en" || value === "es"
@@ -50,7 +76,7 @@ type JsonLdPerson = {
   knowsAbout?: string[]
 }
 
-function applyDocumentMeta(locale: Locale, t: Messages) {
+function applyDocumentMeta(locale: Locale, t: FirstFoldMessages) {
   const meta = localeMeta[locale]
   document.documentElement.lang = meta.htmlLang
   document.title = t.meta.title
@@ -105,21 +131,17 @@ function applyDocumentMeta(locale: Locale, t: Messages) {
   }
 }
 
-let initial: { locale: Locale; t: Messages } | null = null
-
-// Resolve the first locale's messages before the first render (avoids a flash of pt).
-export async function preloadLocale() {
-  const locale = getInitialLocale()
-  initial = { locale, t: await loadMessages[locale]() }
-}
-
 export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState(() => {
-    if (!initial) throw new Error("call preloadLocale() before rendering LocaleProvider")
-    return initial
-  })
-  const { locale, t } = state
-  const content = useMemo(() => buildContent(t), [t])
+  const [locale, setLocaleState] = useState<Locale>(getInitialLocale)
+  const t = FIRST_FOLD_MESSAGES[locale]
+
+  const content = useMemo<FirstFoldContent>(
+    () => ({
+      profile: { ...profile, role: t.profile.role },
+      nav: navItems.map((item) => ({ ...item, label: t.nav[item.id] })),
+    }),
+    [t]
+  )
 
   useEffect(() => {
     try {
@@ -131,7 +153,7 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   }, [locale, t])
 
   const setLocale = useCallback((next: Locale) => {
-    void loadMessages[next]().then((messages) => setState({ locale: next, t: messages }))
+    setLocaleState(next)
   }, [])
 
   const value = useMemo(
@@ -142,8 +164,17 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>
 }
 
-export function useI18n() {
+export function useFirstFoldI18n(): FirstFoldContextValue {
+  const ctx = useContext(LocaleContext)
+  if (!ctx) throw new Error("useFirstFoldI18n must be used within LocaleProvider")
+  return ctx
+}
+
+export function useI18n(): FullContextValue {
   const ctx = useContext(LocaleContext)
   if (!ctx) throw new Error("useI18n must be used within LocaleProvider")
-  return ctx
+  if (!fullRegistry) throw new Error("useI18n called before below-fold messages loaded")
+  const t = fullRegistry.messages[ctx.locale]
+  const content = (fullRegistry.cache[ctx.locale] ??= fullRegistry.buildContent(t))
+  return { locale: ctx.locale, setLocale: ctx.setLocale, t, content }
 }

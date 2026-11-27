@@ -1,53 +1,10 @@
 import type { Messages } from "@/lib/i18n-types"
+import { firstFoldEs } from "@/lib/messages/first-fold"
 
 // Español neutro. Mismo contenido y mismas fuentes que pt.ts; nada se agrega solo en este idioma.
 // No hay CV en español: el botón descarga el CV en inglés, como en el sitio de octubre.
 export const es: Messages = {
-  meta: {
-    title: "Miguel Vaz · Desarrollador Full Stack · AI Engineering",
-    description:
-      "Miguel Vaz, desarrollador full stack: Google Cloud, PostgreSQL y TypeScript, con IA aplicada a sistemas que llegan a producción. Casos, proyectos y contacto.",
-    ogDescription:
-      "Desarrollador full stack. Llevo sistemas a producción, con IA integrada donde resuelve un problema real.",
-    twitterDescription: "Desarrollador full stack · AI Engineering.",
-    siteName: "Portafolio de Miguel Vaz",
-    jobTitle: "Desarrollador Full Stack",
-    knowsAboutAi: "Inteligencia Artificial",
-  },
-  aria: {
-    skipToContent: "Saltar al contenido",
-    mainNav: "Navegación principal",
-    mobileNav: "Navegación móvil",
-    openMenu: "Abrir menú",
-    closeMenu: "Cerrar menú",
-    themeLight: "Activar tema claro",
-    themeDark: "Activar tema oscuro",
-    language: "Idioma",
-    scrollToAbout: "Ir a la sección sobre mí",
-    flow: "Flujo de {name}",
-    mine: "decisión mía",
-  },
-  nav: {
-    about: "Sobre mí",
-    experience: "Experiencia",
-    cases: "Casos",
-    projects: "Proyectos",
-    notes: "Notas",
-    credentials: "Formación",
-    contact: "Contacto",
-  },
-  profile: {
-    role: "Desarrollador Full Stack · AI Engineering",
-  },
-  hero: {
-    subtitle:
-      "Llevo sistemas a producción de extremo a extremo: arquitectura, nube, seguridad y deploy, con IA integrada donde resuelve un problema real.",
-    available: "Estoy abierto a nuevos proyectos.",
-    contactCta: "Escríbeme",
-    projectsCta: "Ver proyectos",
-    cvCta: "Descargar CV (en inglés)",
-    cvHref: "/cv/miguel-vaz-cv-en.pdf",
-  },
+  ...firstFoldEs,
   about: {
     eyebrow: "Sobre mí",
     title: "Lo que hago hoy y de dónde vengo",

@@ -9,53 +9,10 @@
 //   tela do site público da Vell (velldigital.vercel.app, capturada em 27/11/2026).
 import type { AiProjectCopy, ArcKey, CaseCopy, ExperienceCopy, NoteCopy, ProductCopy, SkillId } from "@/lib/copy-types"
 import type { ReasonCode } from "@/lib/validator"
+import { firstFoldPt } from "@/lib/messages/first-fold"
 
 export const pt = {
-  meta: {
-    title: "Miguel Vaz · Desenvolvedor Full Stack · AI Engineering",
-    description:
-      "Miguel Vaz, desenvolvedor full stack: Google Cloud, PostgreSQL e TypeScript, com IA aplicada a sistemas que vão para produção. Casos, projetos e contato.",
-    ogDescription:
-      "Desenvolvedor full stack. Levo sistemas à produção, com IA integrada onde ela resolve problema de verdade.",
-    twitterDescription: "Desenvolvedor full stack · AI Engineering.",
-    siteName: "Portfólio Miguel Vaz",
-    jobTitle: "Desenvolvedor Full Stack",
-    knowsAboutAi: "Inteligência Artificial",
-  },
-  aria: {
-    skipToContent: "Pular para o conteúdo",
-    mainNav: "Navegação principal",
-    mobileNav: "Navegação móvel",
-    openMenu: "Abrir menu",
-    closeMenu: "Fechar menu",
-    themeLight: "Ativar tema claro",
-    themeDark: "Ativar tema escuro",
-    language: "Idioma",
-    scrollToAbout: "Rolar para a seção sobre",
-    flow: "Fluxo de {name}",
-    mine: "decisão minha",
-  },
-  nav: {
-    about: "Sobre",
-    experience: "Experiência",
-    cases: "Casos",
-    projects: "Projetos",
-    notes: "Notas",
-    credentials: "Formação",
-    contact: "Contato",
-  },
-  profile: {
-    role: "Desenvolvedor Full Stack · AI Engineering",
-  },
-  hero: {
-    subtitle:
-      "Levo sistemas à produção de ponta a ponta: arquitetura, nuvem, segurança e deploy, com IA integrada onde ela resolve problema de verdade.",
-    available: "Estou aberto a novos projetos.",
-    contactCta: "Entrar em contato",
-    projectsCta: "Ver projetos",
-    cvCta: "Baixar CV",
-    cvHref: "/cv/miguel-vaz-cv-pt.pdf",
-  },
+  ...firstFoldPt,
   about: {
     eyebrow: "Sobre",
     title: "O que faço hoje e de onde venho",

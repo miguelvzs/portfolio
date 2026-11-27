@@ -1,51 +1,8 @@
 import type { Messages } from "@/lib/i18n-types"
+import { firstFoldEn } from "@/lib/messages/first-fold"
 
 export const en: Messages = {
-  meta: {
-    title: "Miguel Vaz · Full Stack Developer · AI Engineering",
-    description:
-      "Miguel Vaz, full stack developer: Google Cloud, PostgreSQL and TypeScript, with AI applied to systems that reach production. Cases, projects and contact.",
-    ogDescription:
-      "Full stack developer. I take systems to production, with AI built in where it solves a real problem.",
-    twitterDescription: "Full stack developer · AI Engineering.",
-    siteName: "Miguel Vaz Portfolio",
-    jobTitle: "Full Stack Developer",
-    knowsAboutAi: "Artificial Intelligence",
-  },
-  aria: {
-    skipToContent: "Skip to content",
-    mainNav: "Main navigation",
-    mobileNav: "Mobile navigation",
-    openMenu: "Open menu",
-    closeMenu: "Close menu",
-    themeLight: "Switch to light theme",
-    themeDark: "Switch to dark theme",
-    language: "Language",
-    scrollToAbout: "Scroll to the about section",
-    flow: "Flow of {name}",
-    mine: "my decision",
-  },
-  nav: {
-    about: "About",
-    experience: "Experience",
-    cases: "Cases",
-    projects: "Projects",
-    notes: "Notes",
-    credentials: "Education",
-    contact: "Contact",
-  },
-  profile: {
-    role: "Full Stack Developer · AI Engineering",
-  },
-  hero: {
-    subtitle:
-      "I take systems to production end to end: architecture, cloud, security and deploy, with AI built in where it solves a real problem.",
-    available: "I'm open to new projects.",
-    contactCta: "Get in touch",
-    projectsCta: "See projects",
-    cvCta: "Download CV",
-    cvHref: "/cv/miguel-vaz-cv-en.pdf",
-  },
+  ...firstFoldEn,
   about: {
     eyebrow: "About",
     title: "What I do now and where I come from",

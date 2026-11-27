@@ -1,10 +1,10 @@
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import { localeMeta, LOCALES } from "@/lib/i18n-types"
-import { useI18n } from "@/lib/i18n"
+import { useFirstFoldI18n } from "@/lib/i18n"
 
 export function LanguageSwitcher() {
-  const { locale, setLocale, t } = useI18n()
+  const { locale, setLocale, t } = useFirstFoldI18n()
 
   return (
     <div role="group" aria-label={t.aria.language} className="flex items-center">

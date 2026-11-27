@@ -1,5 +1,9 @@
 import type { RefObject } from "react"
+import { twMerge } from "tailwind-merge"
+import { registerTwMerge } from "@/lib/utils"
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+
+registerTwMerge(twMerge)
 
 type NavItem = { href: string; label: string }
 
