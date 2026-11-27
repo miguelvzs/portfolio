@@ -13,14 +13,14 @@
       var dark = !root.classList.contains("dark")
       root.classList.toggle("dark", dark)
       root.style.colorScheme = dark ? "dark" : "light"
-      try { localStorage.setItem("theme", dark ? "dark" : "light") } catch (e) {}
+      try { localStorage.setItem("theme", dark ? "dark" : "light") } catch {}
       label()
     })
   }
   // Ao trocar de idioma pelo seletor, a home também passa a abrir nesse idioma.
   document.querySelectorAll("[data-locale]").forEach(function (a) {
     a.addEventListener("click", function () {
-      try { localStorage.setItem("locale", a.dataset.locale) } catch (e) {}
+      try { localStorage.setItem("locale", a.dataset.locale) } catch {}
     })
   })
 })()
