@@ -22,11 +22,12 @@ export const navItems: { id: NavId; href: string }[] = [
 export type ProductProject = {
   slug: string
   name: string
-  status?: string
   description: string
   role: string
   href?: string
   displayUrl?: string
+  /** Produto em beta: ganha destaque visual no card, sem etiqueta de status. */
+  highlight?: boolean
 }
 
 export type AiProject = {
@@ -39,14 +40,18 @@ export type AiProject = {
   diagramSteps: string[]
 }
 
-const productMeta: Omit<ProductProject, "status" | "description" | "role">[] = [
+const productMeta: Omit<ProductProject, "description" | "role">[] = [
+  {
+    slug: "morada",
+    name: "Morada",
+    href: "https://getmorada.app/beta",
+    displayUrl: "getmorada.app/beta",
+    highlight: true,
+  },
   {
     slug: "studoo",
     name: "Studoo",
-  },
-  {
-    slug: "media-hub",
-    name: "Media Ops Hub",
+    highlight: true,
   },
   {
     slug: "vellfinancing",
@@ -56,7 +61,7 @@ const productMeta: Omit<ProductProject, "status" | "description" | "role">[] = [
   },
 ]
 
-const olderMeta: Omit<ProductProject, "status" | "description" | "role">[] = [
+const olderMeta: Omit<ProductProject, "description" | "role">[] = [
   { slug: "cortex", name: "Cortex", href: "https://cortex-demo-eight.vercel.app/", displayUrl: "cortex-demo-eight.vercel.app" },
   { slug: "modus", name: "Modus", href: "https://plataformamodus.vercel.app/?demo", displayUrl: "plataformamodus.vercel.app" },
   { slug: "elos", name: "ELOS", href: "https://elosgestao.netlify.app/", displayUrl: "elosgestao.netlify.app" },

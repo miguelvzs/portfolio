@@ -52,7 +52,8 @@ export const en: Messages = {
     paragraphs: [
       "I'm a full stack developer at Enviagora. There, I run every project on Google Cloud with Terraform, and I'm part of the team building EnviaMind, the single platform that brings together HR, operations, the gatehouse, finance and leadership.",
       "On AI, I build flows meant for production. What the model extracts goes through validation, a confidence threshold or a person's approval before it turns into an action. I don't lock into one provider (Claude, Gemini and GPT via Vertex AI and OpenRouter), I track the cost of every call and I pick the model by evaluation.",
-      "Before software, I came through industry: a technical degree in Systems Development from SENAI, mechanical drafting, electromechanical maintenance, and roles at Panasonic, Hutchinson and in R&D at Soft Film. I'm now studying Systems Analysis and Development at IFSP. Outside work, I'm building Morada, and I'm part of the Ponto e Vírgula team, which is writing the spec for Studoo.",
+      "Before software, I came through industry: a technical degree in Systems Development from SENAI, mechanical drafting, electromechanical maintenance, and roles at Panasonic, Hutchinson and in R&D at Soft Film. I'm now studying Systems Analysis and Development at IFSP.",
+      "Outside work, I have two products in beta: Morada, an app for immigrants that I built from the app to the deploy, and Studoo, a study app with AI built with the Ponto e Vírgula team, which I'm part of.",
     ],
     stackLabel: "Stack",
     stack:
@@ -130,13 +131,17 @@ export const en: Messages = {
           ["decisao", "Agents with separate roles, because whoever builds doesn't review. The reviewer scores each criterion and only approves with all of them at 8.5 or above; QA rejects on its own anything that fails 16 px text, 44 px targets, AA contrast and LCP under 2.5 s."],
           ["resultado", "12 previews so far (11/12/2026). The rules live in a single file every agent reads before starting, and each rejection of mine becomes a new line. Previews go live with noindex, only for people who have the link."],
         ],
+        image: {
+          alt: "Top of the public Vell website, in Portuguese: the headline \"sua presença, no ar, para pousadas.\" (your presence, online, for guesthouses), the \"ver as três versões\" (see the three versions) button and the starting price of R$ 1,497, paid once.",
+          caption: "The top of the public Vell website, captured on 11/27/2026. The site is in Portuguese.",
+        },
         link: { href: "https://velldigital.vercel.app", label: "Vell website" },
       },
       {
         slug: "morada",
         title: "Morada, an app for immigrants",
         intro:
-          "Money, documents and deadlines for people living in a new country. My own product: app, API, database and deploy, in Portuguese, Spanish and English.",
+          "In public beta. Money, documents and deadlines for people living in a new country. My own product: app, API, database and deploy, in Portuguese, Spanish and English.",
         flowLabel: "the app's layers",
         flow: [
           { label: "App · Expo" },
@@ -149,11 +154,23 @@ export const en: Messages = {
           ["problema", "People who just arrived in a new country use their phone on the street, often one-handed and on limited mobile data. They need to know how much they earned and spent, who still owes them and which document deadline is coming up."],
           ["restricao", "Privacy and bad networks. The app never talks to the database or an external provider and carries no secrets; on a bad network it shows the last reading. And three languages from day one."],
           ["decisao", "Balance, totals and status are computed only on the server, so the home screen, finances, report and PDF always match. The balance shows only what is real: money to receive or to pay never goes into it. The same Zod schema validates the form in the app and again in the API."],
-          ["fora", "A web version in v1, because only the native app can remind you with the app closed. Email-code-only login became a password, so people can sign in every day without opening their email. And on the day I signed up, the EU server was sold out: I chose Canada, with a backup copy in the EU, and accepted about 100 ms more per call."],
-          ["resultado", "First TestFlight build on 10/26/2026; the public beta is open at getmorada.app/beta. On 10/18 the API had 345 passing tests, and the internal security audits found nothing critical; the medium findings are already fixed. It hasn't been validated in real use yet: that's the next step."],
+          ["fora", "A web version in v1, because only the native app can remind you with the app closed. Email-code-only login became a password, so people can sign in every day without opening their email. And on the day I signed up, the EU server was sold out: I chose Canada and accepted about 100 ms more per call."],
+          ["resultado", "Public beta open at getmorada.app/beta, with a TestFlight build since 10/26/2026 and the first outside testers already signed up. The API has more than 1,100 tests."],
         ],
         image: { alt: "Morada home screen: a greeting for Ana in Valencia, a balance of € 682.60 with the amount in reais, and the Received and Spent buttons.", caption: "The app's home screen, with the fictional data used in the store screenshots. The app is shown in Portuguese." },
-        link: { href: "https://getmorada.app", label: "getmorada.app" },
+        link: { href: "https://getmorada.app/beta", label: "getmorada.app/beta" },
+      },
+      {
+        slug: "studoo",
+        title: "Studoo, a study app with AI",
+        intro:
+          "In beta. Built with the Ponto e Vírgula team, which I'm part of, to learn any subject fast and in a dynamic way.",
+        arc: [
+          ["problema", "Learn any subject fast and in a dynamic way, starting from the material the person already has."],
+          ["restricao", "The AI suggests, it doesn't decide: nothing it generates goes into the plan without the person's explicit acceptance."],
+          ["decisao", "A study plan built on the person's own material, with short lessons, exercises, spaced review and focus."],
+          ["resultado", "Already in beta, with no public link yet."],
+        ],
       },
       {
         slug: "quebra-gelo",
@@ -197,25 +214,24 @@ export const en: Messages = {
     eyebrow: "Projects",
     title: "What I've been building",
     productsHeading: "Products",
+    productsLead: "Morada and Studoo are already in beta.",
     aiHeading: "AI & automation",
     openSite: "open site",
     viewRepo: "view repository",
     tryDemo: "try it below",
     noLink: "no public link",
     products: {
-      studoo: {
-        status: "in specification",
+      morada: {
         description:
-          "Learn any subject fast, with AI, the way Duolingo teaches a language. You say what you want to learn and the AI proposes a plan; nothing generated goes into the plan without a tap to accept it. There's no app yet: there's the spec and the brand.",
+          "In public beta, with a TestFlight build since 10/26/2026. Money, documents and deadlines for people living in a new country, in Portuguese, Spanish and English.",
+        role: "My own product: app, API, database and deploy.",
+      },
+      studoo: {
+        description:
+          "In beta. Learn any subject fast and in a dynamic way, with AI: a study plan built on your own material, short lessons, exercises, spaced review and focus. Nothing generated goes into the plan without the person's acceptance.",
         role: "Built with the Ponto e Vírgula team, which I'm part of.",
       },
-      "media-hub": {
-        description:
-          "Internal system for a media company: display points, content library, scheduling, production, contracts and billing, with an AI assistant.",
-        role: "Full development for a client.",
-      },
       vellfinancing: {
-        status: "open source",
         description:
           "Personal finance tracker: transactions, budget, goals, investments and OFX/CSV bank statement import.",
         role: "Built end to end, from scratch.",

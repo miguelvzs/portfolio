@@ -4,7 +4,9 @@
 // - README público de miguelvzs/validador-registros-tabulares (5 de 10 recuperados, menos de 1 s, 13 verificações);
 // - documentos do Morada, da Vell e do Studoo, já levantados em Shared/portfolio (conteúdo aprovado como fonte);
 // - respostas do Miguel em 12/11/2026: decisão do Quebra-Gelo, "12 prévias" da Vell, cargos na indústria, Radar,
-//   e a volta de Cortex, Modus, ELOS, Media Ops Hub, IFSP, SAGA e OBA (sem datas, que só voltam com fonte).
+//   e a volta de Cortex, Modus, ELOS, IFSP, SAGA e OBA (sem datas, que só voltam com fonte);
+// - SPEC-RODADA.md (27/11/2026): Morada e Studoo em beta, Media Ops Hub e etiquetas de status fora,
+//   tela do site público da Vell (velldigital.vercel.app, capturada em 27/11/2026).
 import type { AiProjectCopy, ArcKey, CaseCopy, ExperienceCopy, NoteCopy, ProductCopy } from "@/lib/copy-types"
 import type { ReasonCode } from "@/lib/validator"
 
@@ -60,7 +62,8 @@ export const pt = {
     paragraphs: [
       "Sou desenvolvedor full stack na Enviagora. Lá, uso o Google Cloud com Terraform em todos os projetos e faço parte do time que constrói o EnviaMind, a plataforma única que reúne RH, operação, portaria, financeiro e diretoria.",
       "Em IA, construo fluxos feitos para produção. O que o modelo extrai passa por validação, limiar de confiança ou aprovação de uma pessoa antes de virar ação. Não fico preso a um provedor (Claude, Gemini e GPT via Vertex AI e OpenRouter), meço o custo de cada chamada e escolho o modelo por avaliação.",
-      "Antes do software, passei pela indústria: técnico em Desenvolvimento de Sistemas pelo SENAI, desenho técnico mecânico, manutenção eletromecânica e passagens por Panasonic, Hutchinson e P&D na Soft Film. Hoje curso Análise e Desenvolvimento de Sistemas no IFSP. Fora do trabalho, construo o Morada e faço parte do time Ponto e Vírgula, que está especificando o Studoo.",
+      "Antes do software, passei pela indústria: técnico em Desenvolvimento de Sistemas pelo SENAI, desenho técnico mecânico, manutenção eletromecânica e passagens por Panasonic, Hutchinson e P&D na Soft Film. Hoje curso Análise e Desenvolvimento de Sistemas no IFSP.",
+      "Fora do trabalho, tenho dois produtos em beta: o Morada, app para imigrantes que construí do app ao deploy, e o Studoo, app de estudos com IA feito com o time Ponto e Vírgula, do qual faço parte.",
     ],
     stackLabel: "Stack",
     stack:
@@ -139,13 +142,17 @@ export const pt = {
           ["decisao", "Agentes com papéis separados, porque quem constrói não revisa. O revisor dá nota por critério e só aprova com todos em 8,5 ou mais; o QA reprova sozinho o que não passa em texto de 16 px, alvos de 44 px, contraste AA e LCP abaixo de 2,5 s."],
           ["resultado", "12 prévias até agora (12/11/2026). As regras ficam num arquivo único que todos os agentes leem antes de começar, e cada reprovação minha vira uma linha nova. As prévias vão ao ar com noindex, só para quem tem o link."],
         ],
+        image: {
+          alt: "Primeira dobra do site público da Vell: o título \"sua presença, no ar, para pousadas.\", o botão \"ver as três versões\" e o preço a partir de R$ 1.497, uma vez.",
+          caption: "A primeira dobra do site público da Vell, capturada em 27/11/2026.",
+        },
         link: { href: "https://velldigital.vercel.app", label: "site da Vell" },
       },
       {
         slug: "morada",
         title: "Morada, app para imigrantes",
         intro:
-          "Dinheiro, documentos e prazos para quem mora num país novo. Produto meu: app, API, banco e deploy, em português, espanhol e inglês.",
+          "Em beta público. Dinheiro, documentos e prazos para quem mora num país novo. Produto meu: app, API, banco e deploy, em português, espanhol e inglês.",
         flowLabel: "as camadas do app",
         flow: [
           { label: "App · Expo" },
@@ -158,11 +165,23 @@ export const pt = {
           ["problema", "Quem chega a um país novo usa o celular na rua, muitas vezes com uma mão e com dados móveis limitados. Precisa saber quanto ganhou e gastou, quem ainda deve e qual prazo de documento vence."],
           ["restricao", "Privacidade e rede ruim. O app nunca fala com o banco nem com um provedor externo e não carrega segredo; com rede ruim, mostra a última leitura. E três idiomas desde o primeiro dia."],
           ["decisao", "Saldo, totais e status são calculados só no servidor, para a tela inicial, as finanças, o relatório e o PDF sempre baterem. O saldo mostra só o que é real: o que está a receber ou a pagar nunca entra nele. O mesmo schema Zod valida o formulário no app e de novo na API."],
-          ["fora", "Uma versão web na v1, porque só o app nativo dá lembrete com o app fechado. O login só por código no e-mail virou senha, para entrar todo dia sem abrir o e-mail. E no dia da contratação o servidor da UE estava esgotado: escolhi o Canadá, com cópia de segurança na UE, e aceitei cerca de 100 ms a mais por chamada."],
-          ["resultado", "Primeiro build no TestFlight em 26/10/2026; o beta público está aberto em getmorada.app/beta. Em 18/10, a API tinha 345 testes passando, e as auditorias de segurança internas não acharam nada crítico; os achados médios já foram corrigidos. Ainda não foi validado em uso real: esse é o próximo passo."],
+          ["fora", "Uma versão web na v1, porque só o app nativo dá lembrete com o app fechado. O login só por código no e-mail virou senha, para entrar todo dia sem abrir o e-mail. E no dia da contratação o servidor da UE estava esgotado: escolhi o Canadá e aceitei cerca de 100 ms a mais por chamada."],
+          ["resultado", "Beta público aberto em getmorada.app/beta, com build no TestFlight desde 26/10/2026 e os primeiros testadores de fora já cadastrados. A API passa de 1.100 testes."],
         ],
         image: { alt: "Tela inicial do Morada: saudação para Ana em Valência, saldo de € 682,60 com o equivalente em reais e os botões Recebi e Gastei.", caption: "A tela inicial do app, com os dados fictícios usados nos prints da loja. O app está em português." },
-        link: { href: "https://getmorada.app", label: "getmorada.app" },
+        link: { href: "https://getmorada.app/beta", label: "getmorada.app/beta" },
+      },
+      {
+        slug: "studoo",
+        title: "Studoo, app de estudos com IA",
+        intro:
+          "Em beta. Feito com o time Ponto e Vírgula, do qual faço parte, para aprender qualquer assunto rápido e de forma dinâmica.",
+        arc: [
+          ["problema", "Aprender qualquer assunto rápido e de forma dinâmica, partindo do material que a própria pessoa já tem."],
+          ["restricao", "A IA sugere, mas não decide: nada do que ela gera entra no plano sem o aceite explícito da pessoa."],
+          ["decisao", "Um plano de estudo montado sobre o próprio material, com lições curtas, exercícios, revisão espaçada e foco."],
+          ["resultado", "Já está em beta, ainda sem link público."],
+        ],
       },
       {
         slug: "quebra-gelo",
@@ -206,30 +225,29 @@ export const pt = {
     eyebrow: "Projetos",
     title: "O que tenho construído",
     productsHeading: "Produtos",
+    productsLead: "Morada e Studoo já estão em beta.",
     aiHeading: "IA & automação",
     openSite: "abrir site",
     viewRepo: "ver repositório",
     tryDemo: "testar aqui embaixo",
     noLink: "sem link público",
     products: {
-      studoo: {
-        status: "em especificação",
+      morada: {
         description:
-          "Aprender qualquer assunto rápido, com IA, do jeito que o Duolingo ensina uma língua. A pessoa diz o que quer aprender e a IA propõe um plano; nada gerado entra no plano sem um toque de aceite. Ainda não há app: existe a especificação e a marca.",
+          "Em beta público, com build no TestFlight desde 26/10/2026. Dinheiro, documentos e prazos para quem mora num país novo, em português, espanhol e inglês.",
+        role: "Produto meu: app, API, banco e deploy.",
+      },
+      studoo: {
+        description:
+          "Em beta. Aprender qualquer assunto rápido e de forma dinâmica, com IA: plano de estudo sobre o próprio material, lições curtas, exercícios, revisão espaçada e foco. Nada gerado entra no plano sem o aceite da pessoa.",
         role: "Feito com o time Ponto e Vírgula, do qual faço parte.",
       },
-      "media-hub": {
-        description:
-          "Sistema interno para uma empresa de mídia: pontos de exibição, biblioteca, grade, produção, contratos e faturamento, com assistente de IA.",
-        role: "Desenvolvimento completo para cliente.",
-      },
       vellfinancing: {
-        status: "código aberto",
         description:
           "Controle financeiro pessoal: lançamentos, orçamento, metas, investimentos e importação de extrato bancário OFX/CSV.",
         role: "Desenvolvimento completo, do zero.",
       },
-    } as Record<"studoo" | "media-hub" | "vellfinancing", ProductCopy>,
+    } as Record<"morada" | "studoo" | "vellfinancing", ProductCopy>,
     olderHeading: "Projetos anteriores (web)",
     showOlder: "ver projetos anteriores",
     older: {

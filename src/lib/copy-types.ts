@@ -5,7 +5,7 @@ export type ArcKey = "problema" | "restricao" | "decisao" | "erro" | "fora" | "r
 export type FlowStep = { label: string; mine?: boolean }
 
 export type CaseCopy = {
-  slug: "vell" | "morada" | "quebra-gelo"
+  slug: "vell" | "morada" | "studoo" | "quebra-gelo"
   title: string
   intro: string
   flowLabel?: string
@@ -27,7 +27,6 @@ export type ExperienceCopy = {
 }
 
 export type ProductCopy = {
-  status?: string
   description: string
   role: string
 }

@@ -5,10 +5,31 @@ import { PipelineDiagram } from "@/components/pipeline-diagram"
 import { Card } from "@/components/ui/card"
 import { useI18n } from "@/lib/i18n"
 import moradaSaldo from "@/assets/morada-saldo.webp"
+import vellSite from "@/assets/vell-site.webp"
 
-// Imagens reais dos produtos, com dados fictícios (nunca de cliente).
-const IMAGES: Record<string, string> = {
-  morada: moradaSaldo,
+// Imagens reais dos produtos, com dados fictícios ou públicos (nunca de cliente).
+// "wide": tela de desktop, que ocupa a largura do card; sem ele, tela de celular na coluna lateral.
+type CaseImage = { src: string; width: number; height: number; wide?: boolean }
+const IMAGES: Record<string, CaseImage> = {
+  morada: { src: moradaSaldo, width: 640, height: 858 },
+  vell: { src: vellSite, width: 1600, height: 900, wide: true },
+}
+
+function CaseFigure({ image, alt, caption, className }: { image: CaseImage; alt: string; caption: string; className?: string }) {
+  return (
+    <figure className={className}>
+      <img
+        src={image.src}
+        alt={alt}
+        width={image.width}
+        height={image.height}
+        loading="lazy"
+        decoding="async"
+        className={(image.wide ? "rounded-xl" : "rounded-2xl") + " w-full border border-border shadow-lg shadow-black/20"}
+      />
+      <figcaption className="mt-3 text-base leading-relaxed text-muted-foreground">{caption}</figcaption>
+    </figure>
+  )
 }
 
 export function Cases() {
@@ -26,6 +47,9 @@ export function Cases() {
           {t.cases.items.map((item) => {
             const result = item.arc.find(([key]) => key === "resultado")
             const story = item.arc.filter(([key]) => key !== "resultado")
+            const image = item.image ? IMAGES[item.slug] : undefined
+            const sideImage = image && !image.wide ? image : undefined
+            const wideImage = image?.wide ? image : undefined
             return (
               <Reveal key={item.slug}>
                 <Card id={item.slug} className="scroll-mt-20 gap-6 p-6 ring-border md:p-8">
@@ -59,7 +83,7 @@ export function Cases() {
                     <p className="max-w-3xl text-base leading-relaxed text-muted-foreground md:text-[17px]">{item.body}</p>
                   )}
 
-                  <div className={item.image ? "grid gap-8 lg:grid-cols-[1fr_15rem] lg:items-start" : undefined}>
+                  <div className={sideImage ? "grid gap-8 lg:grid-cols-[1fr_15rem] lg:items-start" : undefined}>
                   {story.length > 0 && (
                   <dl className="grid gap-x-8 gap-y-2 md:grid-cols-[11rem_1fr] md:gap-y-5">
                     {story.map(([key, text], i) => (
@@ -77,23 +101,19 @@ export function Cases() {
                     ))}
                   </dl>
                   )}
-                  {item.image && IMAGES[item.slug] && (
-                    <figure className="max-w-80 lg:max-w-none">
-                      <img
-                        src={IMAGES[item.slug]}
-                        alt={item.image.alt}
-                        width={640}
-                        height={858}
-                        loading="lazy"
-                        decoding="async"
-                        className="w-full rounded-2xl border border-border shadow-lg shadow-black/20"
-                      />
-                      <figcaption className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                        {item.image.caption}
-                      </figcaption>
-                    </figure>
+                  {sideImage && item.image && (
+                    <CaseFigure
+                      image={sideImage}
+                      alt={item.image.alt}
+                      caption={item.image.caption}
+                      className="max-w-80 lg:max-w-none"
+                    />
                   )}
                   </div>
+
+                  {wideImage && item.image && (
+                    <CaseFigure image={wideImage} alt={item.image.alt} caption={item.image.caption} />
+                  )}
 
                   {result && (
                     <div className="rounded-lg border border-brand/30 bg-brand/5 p-4">
