@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Método Miguel: 9 skills reutilizables entre EnviaMind, Vell y Morada · Miguel Vaz</title>
+    <meta name="description" content="Nueve skills que sigo junto con los agentes de IA con los que trabajo: cómo elegir la menor combinación útil de métodos, exigir pruebas para pasar de fase y separar lo observado de lo inferido y lo decidido." />
+    <meta name="author" content="Miguel Vaz" />
+    <link rel="canonical" href="https://miguelvaz.vercel.app/artigos/metodo-miguel/es/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.vercel.app/artigos/metodo-miguel/" />
+    <link rel="alternate" hreflang="en" href="https://miguelvaz.vercel.app/artigos/metodo-miguel/en/" />
+    <link rel="alternate" hreflang="es" href="https://miguelvaz.vercel.app/artigos/metodo-miguel/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://miguelvaz.vercel.app/artigos/metodo-miguel/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b2340" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Miguel Vaz" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://miguelvaz.vercel.app/artigos/metodo-miguel/es/" />
+    <meta property="og:title" content="Método Miguel: 9 skills reutilizables entre EnviaMind, Vell y Morada" />
+    <meta property="og:description" content="Cómo elegir la menor combinación útil de métodos, exigir pruebas para pasar de fase y retomar el trabajo sin perder el hilo." />
+    <meta property="og:image" content="https://miguelvaz.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Método Miguel: 9 skills reutilizables entre EnviaMind, Vell y Morada" />
+    <meta name="twitter:description" content="Cómo elegir la menor combinación útil de métodos, exigir pruebas para pasar de fase y retomar el trabajo sin perder el hilo." />
+    <meta name="twitter:image" content="https://miguelvaz.vercel.app/og-image.png" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme")
+        var dark = t === "dark" || t === "light" ? t === "dark" : !window.matchMedia("(prefers-color-scheme: light)").matches
+        document.documentElement.classList.toggle("dark", dark)
+        document.documentElement.style.colorScheme = dark ? "dark" : "light"
+        localStorage.setItem("locale", "es")
+      } catch (e) {}
+    </script>
+    <link rel="preload" href="/artigos/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/artigos/artigo.css" />
+    <script defer src="/artigos/artigo.js"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Método Miguel: 9 skills reutilizables entre EnviaMind, Vell y Morada","description":"Nueve skills que sigo junto con los agentes de IA con los que trabajo: cómo elegir la menor combinación útil de métodos, exigir pruebas para pasar de fase y separar lo observado de lo inferido y lo decidido.","inLanguage":"es","datePublished":"2026-11-27","author":{"@type":"Person","name":"Miguel Vaz","url":"https://miguelvaz.vercel.app/"},"mainEntityOfPage":"https://miguelvaz.vercel.app/artigos/metodo-miguel/es/"}</script>
+  </head>
+  <body>
+    <a class="skip" href="#artigo">Saltar al artículo</a>
+    <header class="topbar">
+      <a class="back" href="/#notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Volver al portafolio</a>
+      <div class="tools">
+        <nav aria-label="Idioma del artículo"><ul class="langs"><li><a href="/artigos/metodo-miguel/" hreflang="pt-BR" lang="pt-BR" data-locale="pt">PT<span class="sr-only"> · Português</span></a></li><li><a href="/artigos/metodo-miguel/en/" hreflang="en" lang="en" data-locale="en">EN<span class="sr-only"> · English</span></a></li><li><a href="/artigos/metodo-miguel/es/" hreflang="es" lang="es" data-locale="es" aria-current="page">ES<span class="sr-only"> · Español</span></a></li></ul></nav>
+        <button type="button" class="theme" data-theme-toggle data-label-light="Activar tema claro" data-label-dark="Activar tema oscuro" aria-label="Activar tema claro"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </header>
+    <main id="artigo">
+      <article>
+        <p class="eyebrow">Notas</p>
+        <h1>Método Miguel: 9 skills reutilizables entre EnviaMind, Vell y Morada</h1>
+        <p class="meta">Miguel Vaz · noviembre de 2026</p>
+        <p class="lead">En EnviaMind, en Vell y en Morada aparecieron los mismos tropiezos: empezar sin contrato, cambiar una pantalla sin nada con qué compararla, publicar sin saber cómo volver atrás. Escribí lo que funcionó como nueve skills, instrucciones breves que sigo junto con los agentes de IA con los que trabajo. Una de ellas, metodo-miguel, decide cuáles de las otras ocho entran en cada entrega.</p>
+        <h2>El problema</h2>
+        <p>Hay dos formas de equivocarse con el método. La primera es no tener ninguno, y cada proyecto reinventa el orden de las cosas. La segunda es aplicarlos todos siempre: una corrección de texto pasa por especificación, piloto y revisión en dos pasadas, y el proceso pesa más que la entrega.</p>
+        <p>La skill principal trata el segundo error como antipatrón, con estas palabras: aplicar todos los métodos por defecto. Su trabajo es elegir poco y elegir bien.</p>
+
+        <h2>La skill que elige a las demás</h2>
+        <p>metodo-miguel empieza con dos preguntas. ¿Qué cambia en esta entrega y cómo va a reconocer el resultado el responsable? ¿Y quién aprueba qué: alcance, contenido, datos, costos y acciones externas? Una aprobación de diseño cubre los escenarios que se presentaron, y nada más. Cambiar un efecto, un permiso o lo que se publica es otra decisión, con otro responsable.</p>
+        <p>Después lee la señal de la entrega e indica por dónde empezar. Cada skill satélite tiene una prueba mínima para que la entrega avance:</p>
+        <dl class="pairs">
+          <div><dt>especificar-e-planejar</dt><dd>Especificar y planificar. Un problema sin contrato, una funcionalidad nueva o una deuda sin diagnóstico. Prueba: la primera entrega parcial, la decisión y la aceptación están claras.</dd></div>
+          <div><dt>refatorar-frontend</dt><dd>Refactorizar un frontend. Un frontend que ya existe va a cambiar. Prueba: una base comparable y las invariantes definidas.</dd></div>
+          <div><dt>desenhar-jornadas</dt><dd>Diseñar recorridos. Alguien necesita terminar una tarea con menos esfuerzo. Prueba: las acciones preservadas y un flujo que se pueda probar.</dd></div>
+          <div><dt>validar-e-versionar</dt><dd>Validar y versionar. Un diff o un artefacto necesita evaluación. Prueba: hallazgos reproducidos y un veredicto.</dd></div>
+          <div><dt>seguranca-e-integracoes</dt><dd>Seguridad e integraciones. Datos, roles, automatización o integraciones con efectos. Prueba: los límites y los casos de rechazo.</dd></div>
+          <div><dt>implantar-e-pilotar</dt><dd>Implantar y pilotar. Abrir un entorno de homologación, un piloto, un despliegue gradual o una versión. Prueba: entorno, autorización y camino de recuperación.</dd></div>
+          <div><dt>coordenar-agentes</dt><dd>Coordinar agentes. Varias personas o agentes trabajando en paralelo. Prueba: responsables, límites y dependencias acordados.</dd></div>
+          <div><dt>produzir-midia-com-prova</dt><dd>Producir contenido audiovisual con pruebas. Un tutorial, una demostración o una presentación con tiempo. Prueba: guion gráfico y una muestra aprobada en cada medio de exhibición.</dd></div>
+        </dl>
+        <p>Una corrección de texto en un sitio puede necesitar solo validar-e-versionar. Una integración que escribe en otro sistema empieza en especificar-e-planejar, pasa por seguranca-e-integracoes y termina en implantar-e-pilotar. Una misma prueba puede servir a dos etapas, como una prueba por rol que demuestra la autorización y, a la vez, que ninguna acción desapareció del recorrido.</p>
+
+        <h2>Observado, inferido y decidido</h2>
+        <p>El primer paso de ejecución de metodo-miguel es distinguir tres cosas: lo que se observó, lo que se infirió y lo que se decidió. Parece obvio hasta que aparece un número sin fecha. "12 vistas previas" es una inferencia sobre el presente. "12 vistas previas hasta el 12/11/2026" es una observación, y así aparece ese número en el caso de Vell.</p>
+        <p>La regla también vale para los textos públicos. En este portafolio, Studoo figuraba como "en especificación" hasta que confirmé que ya estaba en beta. La frase cambió cuando cambió la fuente, no antes. Cuando una decisión todavía no se tomó, la skill de especificación indica escribir "abierta", con su impacto y la etapa que bloquea, en lugar de llenar el hueco con una suposición.</p>
+
+        <h2>Pruebas para pasar de fase</h2>
+        <p>Cada skill termina con la misma sección: qué entregar, cuándo rechazar y qué antipatrones evitar. Los antipatrones son lo que más uso en el día a día, porque describen errores concretos:</p>
+        <ul>
+          <li>contar el éxito de la tarea de despliegue como si fuera la respuesta de la dirección final (implantar-e-pilotar);</li>
+          <li>tratar un cambio de menú como control de acceso (refatorar-frontend);</li>
+          <li>reducir clics escondiendo la acción (desenhar-jornadas);</li>
+          <li>convertir una hipótesis en causa solo porque se repitió (especificar-e-planejar);</li>
+          <li>renderizar todo antes de validar una muestra (produzir-midia-com-prova).</li>
+        </ul>
+        <p>Un traspaso sin prueba vuelve atrás. Si la prueba pedida es inviable, la skill pide decir qué riesgo queda abierto y quién tiene que aceptarlo, en lugar de saltarse la etapa en silencio.</p>
+
+        <h2>Dónde aparece cada una en los proyectos</h2>
+        <p>Las skills se escribieron en noviembre de 2026, después de buena parte de este trabajo. Los ejemplos de abajo son mi lectura de dónde ya se usaba cada práctica, no la afirmación de que la skill existía en ese momento.</p>
+        <h3>especificar-e-planejar</h3>
+        <p>En EnviaMind, el proceso parte de la especificación: especificación antes del código y decisiones registradas en ADRs. Esta ronda del portafolio también empezó con una especificación con entregas parciales, decisiones cerradas y criterios de aceptación antes de cualquier commit.</p>
+        <h3>refatorar-frontend</h3>
+        <p>La identidad de este sitio tiene una versión de referencia fija, la de octubre, y cada cambio se compara con ella. En la primera entrega de esta ronda, la medición a 768 px encontró un desplazamiento horizontal de 13 px en el menú superior. La comparación con la base mostró que el problema ya existía antes del cambio, y eso definió cómo se trató: una corrección aparte, en su propio commit, y no una regresión escondida dentro de otro trabajo.</p>
+        <h3>desenhar-jornadas</h3>
+        <p>En Morada, la premisa es una persona que usa el teléfono en la calle, muchas veces con una sola mano. El inicio de sesión solo con código por correo pasó a ser con contraseña, para que quien entra todos los días no tenga que abrir el correo. La capacidad siguió siendo la misma, y la tarea se acortó.</p>
+        <h3>validar-e-versionar</h3>
+        <p>En Enviagora, cada PR pasa por pruebas automatizadas (Vitest y Playwright) y por revisión antes de salir a producción. En Vell, la revisión independiente califica cada criterio y solo aprueba con todos en 8,5 o más. Aquí en el portafolio, cada entrega la revisa un agente de otra familia de modelos, con severidad de 0 a 4 y evidencia para cada hallazgo.</p>
+        <h3>seguranca-e-integracoes</h3>
+        <p>En EnviaMind, el RBAC se calcula en el servidor, la base de datos usa RLS y las integraciones con ClickUp y ZapSign pasan por un outbox. En el grabador de reuniones, el agente propone y una persona aprueba antes de que se cree cualquier tarea, que es la separación entre respuesta, borrador y ejecución que pide la skill. En Morada, la app nunca habla con la base de datos ni con un proveedor externo y no guarda secretos, y el saldo y los totales se calculan solo en el servidor.</p>
+        <h3>implantar-e-pilotar</h3>
+        <p>En EnviaMind, el despliegue a producción solo sale con aprobación, y la migración del Hub de RR. HH. tuvo un ensayo completo en QA, validación por conteo y checksum y la reversión lista. Morada está en beta pública, con versión de prueba en TestFlight desde el 26/10/2026 y los primeros usuarios de prueba externos ya registrados. Las vistas previas de Vell se publican con noindex, y la skill obliga a llamarlo por su nombre: una política de indexación, no una protección de acceso, porque quien tiene el enlace la abre.</p>
+        <h3>coordenar-agentes</h3>
+        <p>En Vell, cada agente tiene un rol, y quien construye no revisa. En esta ronda del portafolio, un agente coordina, otro construye y un tercero, de otra familia de modelos, revisa. Cada entrega cierra con un archivo de retomada: el SHA actual, las verificaciones que pasaron, los bloqueos y el próximo paso seguro. Si el trabajo se detiene a mitad de camino, quien lo retoma verifica ese estado antes de seguir.</p>
+        <h3>produzir-midia-com-prova</h3>
+        <p>Esta todavía no tiene un ejemplo público en estos tres proyectos. Existe para tutoriales y demostraciones en video, donde el error más caro es renderizar todo y solo entonces descubrir que el texto no se lee en el teléfono.</p>
+
+        <h2>Límites</h2>
+        <p>Una skill no reemplaza el criterio. Dice qué rechazar y en qué orden trabajar, pero no qué construir. Las nueve son recientes y salieron de lo que funcionó en estos proyectos, así que la prueba de verdad es el próximo proyecto que empiece con ellas desde el primer día. El repositorio donde están todavía es privado.</p>
+        <section class="sources" aria-labelledby="fontes">
+          <h2 id="fontes">De dónde vienen los datos</h2>
+          <p>El texto de las skills viene de sus propios archivos SKILL.md. Los datos de EnviaMind están en mi perfil público de LinkedIn (noviembre de 2026); los de Vell y Morada son los mismos de los casos de este portafolio. El ejemplo del menú a 768 px es de la primera entrega de esta ronda del sitio.</p>
+        </section>
+      </article>
+      <nav class="more" aria-labelledby="mais">
+        <h2 id="mais">Otros artículos</h2>
+        <ul>
+          <li><a href="/artigos/migracao-cloud-run/es/">Cómo migré el Hub de RR. HH. a Google Cloud</a></li>
+          <li><a href="/artigos/ia-em-producao-com-prova/es/">IA en producción con pruebas: anclas, benchmarks y compuertas humanas</a></li>
+        </ul>
+      </nav>
+    </main>
+    <footer class="site">
+      Escrito por <a href="/">Miguel Vaz</a>, desarrollador full stack. <a href="https://linkedin.com/in/miguelvzs" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/miguelvzs" rel="noopener noreferrer">GitHub</a>
+    </footer>
+  </body>
+</html>

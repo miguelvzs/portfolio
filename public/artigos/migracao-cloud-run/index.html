@@ -1,128 +1,119 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Migrando o Hub de RH para o Google Cloud · Miguel Vaz</title>
-    <meta
-      name="description"
-      content="Como conduzi a migração do Hub de RH para o Google Cloud com Terraform: ensaio em QA, validação por contagem e checksum e cutover de cerca de 45 minutos com rollback."
-    />
+    <title>Como migrei o Hub de RH para o Google Cloud · Miguel Vaz</title>
+    <meta name="description" content="Terraform, Cloud SQL com IP privado, deploy sem chave estática e uma virada de banco ensaiada em QA, conferida por contagem e checksum, com cutover de cerca de 45 minutos e rollback pronto." />
     <meta name="author" content="Miguel Vaz" />
     <link rel="canonical" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/" />
+    <link rel="alternate" hreflang="en" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/en/" />
+    <link rel="alternate" hreflang="es" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b2340" />
     <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Miguel Vaz" />
+    <meta property="og:locale" content="pt_BR" />
     <meta property="og:url" content="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/" />
-    <meta property="og:title" content="Migrando o Hub de RH para o Google Cloud" />
-    <meta
-      property="og:description"
-      content="Terraform, Workload Identity Federation, deploy com aprovação e uma virada de banco validada por contagem e checksum."
-    />
+    <meta property="og:title" content="Como migrei o Hub de RH para o Google Cloud" />
+    <meta property="og:description" content="Infraestrutura em Terraform, deploy sem chave estática e uma virada de banco ensaiada em QA, conferida por contagem e checksum." />
     <meta property="og:image" content="https://miguelvaz.vercel.app/og-image.png" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Como migrei o Hub de RH para o Google Cloud" />
+    <meta name="twitter:description" content="Infraestrutura em Terraform, deploy sem chave estática e uma virada de banco ensaiada em QA, conferida por contagem e checksum." />
+    <meta name="twitter:image" content="https://miguelvaz.vercel.app/og-image.png" />
     <script>
       try {
         var t = localStorage.getItem("theme")
-        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t
+        var dark = t === "dark" || t === "light" ? t === "dark" : !window.matchMedia("(prefers-color-scheme: light)").matches
+        document.documentElement.classList.toggle("dark", dark)
+        document.documentElement.style.colorScheme = dark ? "dark" : "light"
+        localStorage.setItem("locale", "pt")
       } catch (e) {}
     </script>
+    <link rel="preload" href="/artigos/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/artigos/artigo.css" />
+    <script defer src="/artigos/artigo.js"></script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <style>
-      :root {
-        --bg: #fafafa;
-        --fg: #16181d;
-        --muted: #555c6b;
-        --border: #e2e4e9;
-        --brand: #1d4ed8;
-        --code-bg: #eef0f4;
-        color-scheme: light;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --bg: #0a0b0d;
-          --fg: #edf0f7;
-          --muted: #a3abbd;
-          --border: #22262e;
-          --brand: #7aa7ff;
-          --code-bg: #15181e;
-          color-scheme: dark;
-        }
-      }
-      :root[data-theme="dark"] {
-        --bg: #0a0b0d;
-        --fg: #edf0f7;
-        --muted: #a3abbd;
-        --border: #22262e;
-        --brand: #7aa7ff;
-        --code-bg: #15181e;
-        color-scheme: dark;
-      }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--fg);
-        font: 17px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      }
-      main { max-width: 700px; margin: 0 auto; padding: 48px 16px 80px; }
-      a { color: var(--brand); }
-      .back { font: 13px ui-monospace, Consolas, monospace; text-decoration: none; }
-      .meta { color: var(--muted); font: 13px ui-monospace, Consolas, monospace; margin-top: 8px; }
-      h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.2; letter-spacing: -0.02em; margin: 24px 0 0; }
-      h2 { font-size: 22px; margin: 44px 0 8px; letter-spacing: -0.01em; }
-      p, li { color: var(--fg); }
-      li { margin: 6px 0; }
-      .lead { color: var(--muted); font-size: 19px; }
-      code { background: var(--code-bg); padding: 1px 6px; border-radius: 4px; font-size: 0.9em; }
-      pre { background: var(--code-bg); padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 16px; line-height: 1.5; }
-      pre code { background: none; padding: 0; }
-      .note { border-left: 3px solid var(--brand); padding: 4px 0 4px 16px; color: var(--muted); }
-      footer { border-top: 1px solid var(--border); margin-top: 56px; padding-top: 20px; color: var(--muted); font-size: 16px; }
-    </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Como migrei o Hub de RH para o Google Cloud","description":"Terraform, Cloud SQL com IP privado, deploy sem chave estática e uma virada de banco ensaiada em QA, conferida por contagem e checksum, com cutover de cerca de 45 minutos e rollback pronto.","inLanguage":"pt-BR","datePublished":"2026-11-27","author":{"@type":"Person","name":"Miguel Vaz","url":"https://miguelvaz.vercel.app/"},"mainEntityOfPage":"https://miguelvaz.vercel.app/artigos/migracao-cloud-run/"}</script>
   </head>
   <body>
-    <main>
-      <a class="back" href="/#notas">← voltar ao portfólio</a>
+    <a class="skip" href="#artigo">Pular para o artigo</a>
+    <header class="topbar">
+      <a class="back" href="/#notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Voltar ao portfólio</a>
+      <div class="tools">
+        <nav aria-label="Idioma do artigo"><ul class="langs"><li><a href="/artigos/migracao-cloud-run/" hreflang="pt-BR" lang="pt-BR" data-locale="pt" aria-current="page">PT<span class="sr-only"> · Português</span></a></li><li><a href="/artigos/migracao-cloud-run/en/" hreflang="en" lang="en" data-locale="en">EN<span class="sr-only"> · English</span></a></li><li><a href="/artigos/migracao-cloud-run/es/" hreflang="es" lang="es" data-locale="es">ES<span class="sr-only"> · Español</span></a></li></ul></nav>
+        <button type="button" class="theme" data-theme-toggle data-label-light="Ativar tema claro" data-label-dark="Ativar tema escuro" aria-label="Ativar tema claro"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </header>
+    <main id="artigo">
       <article>
-        <h1>Migrando o Hub de RH para o Google Cloud</h1>
-        <p class="meta">Miguel Vaz · setembro de 2026</p>
+        <p class="eyebrow">Notas</p>
+        <h1>Como migrei o Hub de RH para o Google Cloud</h1>
+        <p class="meta">Miguel Vaz · novembro de 2026</p>
+        <p class="lead">Na Enviagora, conduzi a migração do Hub de RH para o Google Cloud. É um sistema em produção, com dados de pessoas. Este texto conta as decisões e o protocolo da virada. Volume de dados, nomes de tabelas e o roteiro exato ficam de fora, porque são internos.</p>
+        <h2>O problema</h2>
+        <p>Numa migração de banco em produção, dois erros custam caro. O primeiro é um dado que chega diferente e ninguém percebe: um registro a menos, uma data com fuso trocado, um texto cortado. O segundo é uma janela de parada que se estica porque, no meio da virada, ninguém sabe ao certo se dá para voltar.</p>
+        <p>Os dois aparecem quando decisões que deveriam ter sido testadas antes ficam para o dia da virada. O trabalho foi tirar essas decisões do dia e colocá-las em código, em ensaio e em critérios de conferência.</p>
 
-        <p class="lead">
-          Na Enviagora, uso o Google Cloud com Terraform em todos os projetos e conduzi a migração do Hub de RH para ele.
-          Este texto resume como essa migração foi feita.
-        </p>
+        <h2>A restrição</h2>
+        <p>Dado de RH é dado pessoal, e a LGPD vale para ele. Isso tira da mesa algumas saídas que resolvem o problema de hoje e deixam uma porta aberta: banco com IP público liberado por lista de endereços, chave de conta de serviço guardada como segredo no CI, deploy direto da branch para produção. A infraestrutura nova precisava fechar essas portas desde o começo, e não numa segunda etapa.</p>
 
-        <h2>O destino, em Terraform</h2>
-        <p>Toda a infraestrutura nova é declarada em Terraform:</p>
-        <ul>
-          <li><strong>Cloud Run</strong> para rodar os serviços.</li>
-          <li><strong>Cloud SQL</strong> (PostgreSQL) com <strong>IP privado</strong>.</li>
-          <li><strong>Secret Manager</strong> para os segredos.</li>
-          <li><strong>Load Balancer</strong> e <strong>Cloud DNS</strong> na frente.</li>
-        </ul>
+        <h2>A decisão: o destino inteiro em Terraform</h2>
+        <p>Uso o Google Cloud com Terraform em todos os projetos, e o Hub de RH entrou do mesmo jeito. O destino ficou declarado em código:</p>
+        <dl class="pairs">
+          <div><dt>Cloud Run</dt><dd>Os serviços rodam em contêiner, sem servidor para administrar. Uma versão nova é uma imagem nova, e voltar é apontar para a anterior.</dd></div>
+          <div><dt>Cloud SQL com IP privado</dt><dd>O banco PostgreSQL não tem endereço na internet. Só chega nele o que está dentro da rede privada, então uma senha vazada sozinha não basta para conectar.</dd></div>
+          <div><dt>Secret Manager</dt><dd>Senhas e chaves ficam fora do código e fora de variáveis soltas do pipeline. O serviço lê o segredo quando precisa, e o acesso a ele tem permissão própria.</dd></div>
+          <div><dt>Load Balancer e Cloud DNS</dt><dd>A entrada pública fica num ponto só, e o DNS também é código. Quem muda o endereço do sistema muda um arquivo revisado, não um painel.</dd></div>
+        </dl>
+        <p>Com tudo em Terraform, a infraestrutura entra no mesmo fluxo de revisão do código da aplicação. Isso importa para a virada: um ensaio em QA só serve de prova se der para dizer o que muda entre QA e produção, e com a infraestrutura escrita essa diferença aparece no diff.</p>
 
-        <h2>Deploy sem chave e com aprovação</h2>
-        <p>
-          O CI/CD roda no GitHub Actions e se autentica no Google Cloud por <strong>Workload Identity Federation</strong>,
-          sem chave de conta de serviço. O pipeline tem <strong>secret scanning</strong>, e o deploy em produção só sai
-          <strong>com aprovação</strong>.
-        </p>
+        <h2>Deploy sem chave estática e com aprovação</h2>
+        <p>O CI/CD roda no GitHub Actions e se autentica no Google Cloud por Workload Identity Federation. A cada execução, o GitHub emite um token de curta duração, e o Google troca esse token por uma credencial temporária com as permissões daquele pipeline. Não existe arquivo JSON de conta de serviço guardado como segredo. Sem chave fixa, não há chave para vazar, para girar de tempos em tempos ou para esquecer num fork.</p>
+        <p>O pipeline também roda secret scanning, e o deploy em produção só sai com aprovação. Esse portão separa duas coisas que costumam se confundir: um código aprovado em revisão e a autorização para mudar a produção. O merge prova a primeira. A segunda é uma decisão à parte, tomada por uma pessoa.</p>
 
-        <h2>A virada</h2>
-        <ol>
-          <li><strong>Ensaio em QA:</strong> a migração inteira roda antes num ambiente de QA.</li>
-          <li><strong>Validação:</strong> os dados migrados são conferidos por <strong>contagem</strong> e <strong>checksum</strong>.</li>
-          <li><strong>Cutover:</strong> a virada em produção levou cerca de <strong>45 minutos</strong>, com <strong>rollback</strong> pronto.</li>
+        <h2>O protocolo da virada</h2>
+        <p class="flow-label">a virada, em ordem</p>
+        <ol class="flow" aria-label="Protocolo da virada">
+          <li><span>Ensaio completo em QA</span></li>
+          <li><span>Contagem e checksum</span></li>
+          <li><span>Cutover de ~45 min</span></li>
+          <li><span>Rollback pronto</span></li>
         </ol>
+        <h3>1. Ensaio completo em QA</h3>
+        <p>A migração inteira roda antes num ambiente de QA, do começo ao fim, com os mesmos passos que vão rodar em produção. O ensaio é onde o erro ainda não custa nada. É também onde dá para saber, antes, quanto tempo a virada pede. Sem ensaio, a duração da janela de manutenção vira um palpite.</p>
+        <h3>2. Validação por contagem e checksum</h3>
+        <p>A contagem de registros pega o que falta ou o que sobrou. O checksum pega o que chegou alterado mesmo com a contagem certa, como um campo com outra codificação de caracteres ou um valor arredondado. Juntas, as duas respondem à pergunta que decide o fim da virada: o que está no destino é o que estava na origem?</p>
+        <p>O critério precisa estar escrito antes de a virada começar. Decidir na hora se uma diferença é aceitável, com o sistema parado e gente esperando, é exatamente a decisão que o ensaio existe para evitar.</p>
+        <h3>3. Cutover de cerca de 45 minutos</h3>
+        <p>A virada em produção levou cerca de 45 minutos, seguindo os passos que já tinham rodado no ensaio.</p>
+        <h3>4. Rollback pronto</h3>
+        <p>O caminho de volta estava preparado antes de a virada começar. Um rollback que só é pensado quando algo dá errado, na prática, não existe: alguém vai improvisar com o sistema parado.</p>
 
-        <p>Hoje faço parte do time que constrói o EnviaMind, a plataforma única da empresa.</p>
+        <h2>O que esse protocolo não prova</h2>
+        <p>Contagem e checksum provam que os dados chegaram iguais. Não provam que a aplicação se comporta igual no ambiente novo. Isso depende dos testes da própria aplicação, e o ensaio em QA só cobre o que o QA reproduz. Se o QA não tem o volume nem as esquisitices do dado real, o ensaio também não tem.</p>
+        <p>Os 45 minutos valem para esta virada, com este banco. Não são uma regra para a próxima migração. O que dá para reaproveitar é o protocolo: ensaiar inteiro, escrever o critério de conferência antes e ter a volta pronta.</p>
+
+        <h2>Depois da migração</h2>
+        <p>Hoje faço parte do time que constrói o EnviaMind, a plataforma única da Enviagora, que reúne RH, operação, portaria, financeiro e diretoria. A base é a mesma do Hub: Terraform, Cloud Run, Cloud SQL com IP privado e CI/CD com Workload Identity Federation, num monorepo com cerca de 20 sistemas importados com histórico. Os dados ficam em PostgreSQL por camadas (raw, trusted e refined), com chave universal de pessoa, RLS e RBAC calculado no servidor.</p>
+        <section class="sources" aria-labelledby="fontes">
+          <h2 id="fontes">De onde vêm os fatos</h2>
+          <p>Tudo o que está neste texto também está no meu perfil público do LinkedIn (novembro de 2026). Não há dado de cliente, de pessoa nem detalhe interno da Enviagora. As explicações sobre o que cada peça garante são minhas.</p>
+        </section>
       </article>
-
-      <footer>
-        Escrito por <a href="/">Miguel Vaz</a>, desenvolvedor full stack.
-        <a href="https://linkedin.com/in/miguelvzs" rel="noopener noreferrer">LinkedIn</a> ·
-        <a href="https://github.com/miguelvzs" rel="noopener noreferrer">GitHub</a>
-      </footer>
+      <nav class="more" aria-labelledby="mais">
+        <h2 id="mais">Outros artigos</h2>
+        <ul>
+          <li><a href="/artigos/ia-em-producao-com-prova/">IA em produção com prova: âncoras, benchmarks e portões humanos</a></li>
+          <li><a href="/artigos/metodo-miguel/">Método Miguel: 9 skills reutilizáveis entre EnviaMind, Vell e Morada</a></li>
+        </ul>
+      </nav>
     </main>
+    <footer class="site">
+      Escrito por <a href="/">Miguel Vaz</a>, desenvolvedor full stack. <a href="https://linkedin.com/in/miguelvzs" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/miguelvzs" rel="noopener noreferrer">GitHub</a>
+    </footer>
   </body>
 </html>

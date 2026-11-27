@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cómo migré el Hub de RR. HH. a Google Cloud · Miguel Vaz</title>
+    <meta name="description" content="Terraform, Cloud SQL con IP privada, despliegues sin clave fija y un corte de base de datos ensayado en QA, verificado por conteo y checksum, de unos 45 minutos y con reversión lista." />
+    <meta name="author" content="Miguel Vaz" />
+    <link rel="canonical" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/es/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/" />
+    <link rel="alternate" hreflang="en" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/en/" />
+    <link rel="alternate" hreflang="es" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b2340" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Miguel Vaz" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/es/" />
+    <meta property="og:title" content="Cómo migré el Hub de RR. HH. a Google Cloud" />
+    <meta property="og:description" content="Infraestructura en Terraform, despliegues sin clave fija y un corte de base de datos ensayado en QA, verificado por conteo y checksum." />
+    <meta property="og:image" content="https://miguelvaz.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Cómo migré el Hub de RR. HH. a Google Cloud" />
+    <meta name="twitter:description" content="Infraestructura en Terraform, despliegues sin clave fija y un corte de base de datos ensayado en QA, verificado por conteo y checksum." />
+    <meta name="twitter:image" content="https://miguelvaz.vercel.app/og-image.png" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme")
+        var dark = t === "dark" || t === "light" ? t === "dark" : !window.matchMedia("(prefers-color-scheme: light)").matches
+        document.documentElement.classList.toggle("dark", dark)
+        document.documentElement.style.colorScheme = dark ? "dark" : "light"
+        localStorage.setItem("locale", "es")
+      } catch (e) {}
+    </script>
+    <link rel="preload" href="/artigos/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/artigos/artigo.css" />
+    <script defer src="/artigos/artigo.js"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cómo migré el Hub de RR. HH. a Google Cloud","description":"Terraform, Cloud SQL con IP privada, despliegues sin clave fija y un corte de base de datos ensayado en QA, verificado por conteo y checksum, de unos 45 minutos y con reversión lista.","inLanguage":"es","datePublished":"2026-11-27","author":{"@type":"Person","name":"Miguel Vaz","url":"https://miguelvaz.vercel.app/"},"mainEntityOfPage":"https://miguelvaz.vercel.app/artigos/migracao-cloud-run/es/"}</script>
+  </head>
+  <body>
+    <a class="skip" href="#artigo">Saltar al artículo</a>
+    <header class="topbar">
+      <a class="back" href="/#notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Volver al portafolio</a>
+      <div class="tools">
+        <nav aria-label="Idioma del artículo"><ul class="langs"><li><a href="/artigos/migracao-cloud-run/" hreflang="pt-BR" lang="pt-BR" data-locale="pt">PT<span class="sr-only"> · Português</span></a></li><li><a href="/artigos/migracao-cloud-run/en/" hreflang="en" lang="en" data-locale="en">EN<span class="sr-only"> · English</span></a></li><li><a href="/artigos/migracao-cloud-run/es/" hreflang="es" lang="es" data-locale="es" aria-current="page">ES<span class="sr-only"> · Español</span></a></li></ul></nav>
+        <button type="button" class="theme" data-theme-toggle data-label-light="Activar tema claro" data-label-dark="Activar tema oscuro" aria-label="Activar tema claro"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </header>
+    <main id="artigo">
+      <article>
+        <p class="eyebrow">Notas</p>
+        <h1>Cómo migré el Hub de RR. HH. a Google Cloud</h1>
+        <p class="meta">Miguel Vaz · noviembre de 2026</p>
+        <p class="lead">En Enviagora, dirigí la migración del Hub de RR. HH. a Google Cloud. Es un sistema en producción con datos de personas. Este texto cuenta las decisiones y el protocolo del corte. El volumen de datos, los nombres de las tablas y el procedimiento exacto quedan fuera, porque son internos.</p>
+        <h2>El problema</h2>
+        <p>En una migración de base de datos en producción, dos errores salen caros. El primero es un dato que llega distinto sin que nadie lo note: un registro de menos, una fecha con otra zona horaria, un texto recortado. El segundo es una ventana de interrupción que se alarga porque, a mitad del corte, nadie sabe con certeza si todavía se puede volver atrás.</p>
+        <p>Los dos aparecen cuando decisiones que debían probarse antes quedan para el día del corte. El trabajo consistió en sacar esas decisiones de ese día y llevarlas al código, a un ensayo y a criterios de verificación escritos.</p>
+
+        <h2>La restricción</h2>
+        <p>Los datos de RR. HH. son datos personales, y la ley brasileña de protección de datos (LGPD) se aplica a ellos. Eso descarta algunos atajos que resuelven el problema de hoy y dejan una puerta abierta: una base de datos con IP pública y una lista de direcciones permitidas, una clave de cuenta de servicio guardada como secreto en el CI, un despliegue directo de una rama a producción. La infraestructura nueva tenía que cerrar esas puertas desde el principio, no en una segunda etapa.</p>
+
+        <h2>La decisión: todo el destino en Terraform</h2>
+        <p>Uso Google Cloud con Terraform en todos los proyectos, y el Hub de RR. HH. entró de la misma forma. El destino quedó declarado en código:</p>
+        <dl class="pairs">
+          <div><dt>Cloud Run</dt><dd>Los servicios corren en contenedores, sin servidores que administrar. Una versión nueva es una imagen nueva, y volver atrás es apuntar a la anterior.</dd></div>
+          <div><dt>Cloud SQL con IP privada</dt><dd>La base de datos PostgreSQL no tiene dirección en internet. Solo llega a ella lo que está dentro de la red privada, así que una contraseña filtrada no alcanza por sí sola para conectarse.</dd></div>
+          <div><dt>Secret Manager</dt><dd>Las contraseñas y claves quedan fuera del código y fuera de variables sueltas del pipeline. El servicio lee el secreto cuando lo necesita, y el acceso a ese secreto tiene su propio permiso.</dd></div>
+          <div><dt>Load Balancer y Cloud DNS</dt><dd>La entrada pública está en un solo punto, y el DNS también es código. Cambiar la dirección del sistema es cambiar un archivo revisado, no hacer clic en un panel.</dd></div>
+        </dl>
+        <p>Con todo en Terraform, la infraestructura pasa por el mismo flujo de revisión que el código de la aplicación. Eso importa para el corte: un ensayo en QA solo sirve como prueba si se puede decir qué cambia entre QA y producción, y con la infraestructura escrita esa diferencia aparece en el diff.</p>
+
+        <h2>Despliegue sin clave fija y con aprobación</h2>
+        <p>El CI/CD corre en GitHub Actions y se autentica en Google Cloud con Workload Identity Federation. En cada ejecución, GitHub emite un token de corta duración, y Google lo cambia por una credencial temporal con los permisos de ese pipeline. No hay ningún archivo JSON de cuenta de servicio guardado como secreto. Sin clave fija, no hay clave que se filtre, que haya que rotar de vez en cuando o que quede olvidada en un fork.</p>
+        <p>El pipeline también ejecuta detección de secretos, y el despliegue a producción solo sale con aprobación. Esa compuerta separa dos cosas que suelen confundirse: un código aprobado en revisión y la autorización para cambiar producción. La fusión de la rama prueba lo primero. Lo segundo es una decisión aparte, que toma una persona.</p>
+
+        <h2>El protocolo del corte</h2>
+        <p class="flow-label">el corte, en orden</p>
+        <ol class="flow" aria-label="Protocolo del corte">
+          <li><span>Ensayo completo en QA</span></li>
+          <li><span>Conteo y checksum</span></li>
+          <li><span>Corte de ~45 min</span></li>
+          <li><span>Reversión lista</span></li>
+        </ol>
+        <h3>1. Ensayo completo en QA</h3>
+        <p>La migración entera corre antes en un entorno de QA, de principio a fin, con los mismos pasos que van a correr en producción. El ensayo es el lugar donde un error todavía no cuesta nada. También es donde se sabe, de antemano, cuánto tiempo pide el corte. Sin ensayo, la duración de la ventana de mantenimiento es una suposición.</p>
+        <h3>2. Validación por conteo y checksum</h3>
+        <p>El conteo de registros detecta lo que falta o lo que sobra. El checksum detecta lo que llegó alterado aunque el conteo coincida, como un campo con otra codificación de caracteres o un valor redondeado. Juntos responden la pregunta que define el final del corte: ¿lo que está en el destino es lo que estaba en el origen?</p>
+        <p>El criterio tiene que estar escrito antes de empezar. Decidir en el momento si una diferencia es aceptable, con el sistema detenido y gente esperando, es justamente la decisión que el ensayo existe para evitar.</p>
+        <h3>3. Un corte de unos 45 minutos</h3>
+        <p>El corte en producción duró unos 45 minutos, siguiendo los pasos que ya se habían ejecutado en el ensayo.</p>
+        <h3>4. Reversión lista</h3>
+        <p>El camino de vuelta estaba preparado antes de que empezara el corte. Una reversión en la que solo se piensa cuando algo falla, en la práctica, no existe: alguien termina improvisando con el sistema detenido.</p>
+
+        <h2>Lo que este protocolo no prueba</h2>
+        <p>El conteo y el checksum prueban que los datos llegaron iguales. No prueban que la aplicación se comporte igual en el entorno nuevo. Eso depende de las pruebas de la propia aplicación, y el ensayo en QA solo cubre lo que QA reproduce. Si QA no tiene el volumen ni las rarezas de los datos reales, el ensayo tampoco.</p>
+        <p>Los 45 minutos valen para este corte, con esta base de datos. No son una regla para la próxima migración. Lo que sí se puede reutilizar es el protocolo: ensayar todo, escribir la verificación antes de empezar y tener lista la vuelta.</p>
+
+        <h2>Después de la migración</h2>
+        <p>Hoy formo parte del equipo que construye EnviaMind, la plataforma única de Enviagora, que reúne RR. HH., operación, control de acceso, finanzas y dirección. La base es la misma del Hub: Terraform, Cloud Run, Cloud SQL con IP privada y CI/CD con Workload Identity Federation, en un monorepo con unos 20 sistemas importados con su historial. Los datos están en PostgreSQL por capas (raw, trusted y refined), con una clave universal de persona, RLS y RBAC calculado en el servidor.</p>
+        <section class="sources" aria-labelledby="fontes">
+          <h2 id="fontes">De dónde vienen los datos</h2>
+          <p>Todo lo que aparece en este texto también está en mi perfil público de LinkedIn (noviembre de 2026). No hay datos de clientes, de personas ni detalles internos de Enviagora. Las explicaciones sobre lo que garantiza cada pieza son mías.</p>
+        </section>
+      </article>
+      <nav class="more" aria-labelledby="mais">
+        <h2 id="mais">Otros artículos</h2>
+        <ul>
+          <li><a href="/artigos/ia-em-producao-com-prova/es/">IA en producción con pruebas: anclas, benchmarks y compuertas humanas</a></li>
+          <li><a href="/artigos/metodo-miguel/es/">Método Miguel: 9 skills reutilizables entre EnviaMind, Vell y Morada</a></li>
+        </ul>
+      </nav>
+    </main>
+    <footer class="site">
+      Escrito por <a href="/">Miguel Vaz</a>, desarrollador full stack. <a href="https://linkedin.com/in/miguelvzs" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/miguelvzs" rel="noopener noreferrer">GitHub</a>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IA em produção com prova: âncoras, benchmarks e portões humanos · Miguel Vaz</title>
+    <meta name="description" content="Como faço a saída de um modelo virar ação só com prova: contrato em Zod, âncora no trecho de origem, limiar de confiança, benchmark e aprovação humana, no EnviaMind e na Vell." />
+    <meta name="author" content="Miguel Vaz" />
+    <link rel="canonical" href="https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/" />
+    <link rel="alternate" hreflang="en" href="https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/en/" />
+    <link rel="alternate" hreflang="es" href="https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b2340" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Miguel Vaz" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/" />
+    <meta property="og:title" content="IA em produção com prova: âncoras, benchmarks e portões humanos" />
+    <meta property="og:description" content="Contrato, âncora no trecho de origem, limiar de confiança, benchmark e aprovação humana: o que uso para a saída de um modelo virar ação." />
+    <meta property="og:image" content="https://miguelvaz.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="IA em produção com prova: âncoras, benchmarks e portões humanos" />
+    <meta name="twitter:description" content="Contrato, âncora no trecho de origem, limiar de confiança, benchmark e aprovação humana: o que uso para a saída de um modelo virar ação." />
+    <meta name="twitter:image" content="https://miguelvaz.vercel.app/og-image.png" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme")
+        var dark = t === "dark" || t === "light" ? t === "dark" : !window.matchMedia("(prefers-color-scheme: light)").matches
+        document.documentElement.classList.toggle("dark", dark)
+        document.documentElement.style.colorScheme = dark ? "dark" : "light"
+        localStorage.setItem("locale", "pt")
+      } catch (e) {}
+    </script>
+    <link rel="preload" href="/artigos/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/artigos/artigo.css" />
+    <script defer src="/artigos/artigo.js"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IA em produção com prova: âncoras, benchmarks e portões humanos","description":"Como faço a saída de um modelo virar ação só com prova: contrato em Zod, âncora no trecho de origem, limiar de confiança, benchmark e aprovação humana, no EnviaMind e na Vell.","inLanguage":"pt-BR","datePublished":"2026-11-27","author":{"@type":"Person","name":"Miguel Vaz","url":"https://miguelvaz.vercel.app/"},"mainEntityOfPage":"https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/"}</script>
+  </head>
+  <body>
+    <a class="skip" href="#artigo">Pular para o artigo</a>
+    <header class="topbar">
+      <a class="back" href="/#notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Voltar ao portfólio</a>
+      <div class="tools">
+        <nav aria-label="Idioma do artigo"><ul class="langs"><li><a href="/artigos/ia-em-producao-com-prova/" hreflang="pt-BR" lang="pt-BR" data-locale="pt" aria-current="page">PT<span class="sr-only"> · Português</span></a></li><li><a href="/artigos/ia-em-producao-com-prova/en/" hreflang="en" lang="en" data-locale="en">EN<span class="sr-only"> · English</span></a></li><li><a href="/artigos/ia-em-producao-com-prova/es/" hreflang="es" lang="es" data-locale="es">ES<span class="sr-only"> · Español</span></a></li></ul></nav>
+        <button type="button" class="theme" data-theme-toggle data-label-light="Ativar tema claro" data-label-dark="Ativar tema escuro" aria-label="Ativar tema claro"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </header>
+    <main id="artigo">
+      <article>
+        <p class="eyebrow">Notas</p>
+        <h1>IA em produção com prova: âncoras, benchmarks e portões humanos</h1>
+        <p class="meta">Miguel Vaz · novembro de 2026</p>
+        <p class="lead">Um modelo de linguagem erra com a mesma confiança com que acerta. Em produção, o erro não fica numa tela de chat: vira uma tarefa no ClickUp, um cadastro de admissão, uma placa liberada na portaria ou um site com o telefone errado. Aqui junto o que uso para que a saída de um modelo só vire ação com prova, no EnviaMind, na Enviagora, e na Vell, minha agência de sites.</p>
+        <h2>O problema</h2>
+        <p>Uma resposta plausível não é uma resposta verificada. O modelo devolve um texto bem escrito mesmo quando inventou o conteúdo, e quem lê com pressa aprova. Por isso, em cada fluxo com IA, faço a mesma pergunta antes de escrever código: que prova essa saída precisa ter para virar ação, e quem dá essa prova?</p>
+        <p>A resposta quase sempre combina quatro peças. Nem todo fluxo usa as quatro, mas nenhum fluxo em produção fica sem nenhuma.</p>
+        <dl class="pairs">
+          <div><dt>Contrato</dt><dd>A saída tem formato fixo, validado por schema (Zod). JSON que não passa no schema não entra no sistema, por mais convincente que pareça.</dd></div>
+          <div><dt>Âncora</dt><dd>Cada item extraído traz o trecho de origem de onde saiu. Quem revisa confere em segundos, sem reler ou reouvir tudo.</dd></div>
+          <div><dt>Limiar de confiança</dt><dd>Abaixo de um valor mínimo, a saída nem chega a ser proposta.</dd></div>
+          <div><dt>Portão humano</dt><dd>Uma pessoa aprova antes do efeito externo. O modelo propõe, e a decisão fica com alguém que responde por ela.</dd></div>
+        </dl>
+
+        <h2>Gravador de reuniões: do áudio à tarefa aprovada</h2>
+        <p class="flow-label">o caminho de um compromisso</p>
+        <ol class="flow" aria-label="Fluxo do gravador de reuniões">
+          <li><span>Áudio em partes, com confirmação</span></li>
+          <li><span>Transcrição em streaming</span></li>
+          <li><span>Versão final com diarização</span></li>
+          <li><span>Revisão por um segundo modelo</span></li>
+          <li><span>Agente a cada 45 s</span></li>
+          <li class="mine"><span>Aprovação de uma pessoa</span></li>
+          <li><span>Tarefa no ClickUp</span></li>
+        </ol>
+        <p class="flow-legend"><i aria-hidden="true"></i>decisão humana</p>
+        <p>A primeira prova não tem nada de IA: é garantir que o áudio chegou. O gravador é um PWA local-first que envia o áudio em partes, e cada parte tem confirmação de recebimento (ACK). Um pedaço de áudio perdido vira um compromisso que some sem aviso, e nenhum modelo recupera o que não recebeu.</p>
+        <p>A transcrição sai em streaming (Gemini Live) durante a reunião e, no fim, numa versão final com diarização, que separa quem falou o quê. Um segundo modelo revisa essa transcrição contra uma base de conhecimento. Nomes e termos próprios da empresa são justamente onde um modelo genérico costuma errar.</p>
+        <p>A cada 45 segundos, um agente lê o trecho novo e procura compromissos assumidos na conversa. Cada compromisso sai como JSON validado por Zod, com o trecho da transcrição de onde veio e um nível de confiança. Abaixo do limiar, ele não é proposto. Acima, vai para uma pessoa, e só vira tarefa no ClickUp depois que ela aprova.</p>
+        <p>A âncora é o que torna essa aprovação rápida e honesta. Sem o trecho, quem aprova precisa confiar na paráfrase do modelo ou voltar ao áudio. Com o trecho, a pergunta fica simples: o que está escrito aqui sustenta essa tarefa?</p>
+
+        <h2>Escolher modelo por benchmark</h2>
+        <p>O gravador fala com os modelos por adapters, e trocar Claude por Gemini é uma mudança de variável. Isso parece detalhe de arquitetura, mas é o que torna a avaliação útil: se trocar de modelo custasse uma reescrita, o resultado do benchmark viraria um relatório na gaveta.</p>
+        <p>A troca de modelo por benchmark levou a taxa de erro de palavras (WER) de 13,4% para 7,6%. Em termos práticos, saiu de cerca de uma palavra errada a cada sete ou oito para cerca de uma a cada treze. A queda relativa é de mais ou menos 43%. Como a transcrição alimenta o agente de compromissos, cada palavra trocada a menos é uma chance a menos de o agente ancorar uma tarefa num trecho errado.</p>
+        <p>Nos outros fluxos de IA vale a mesma regra: nada fica preso a um provedor (Claude, Gemini e GPT via Vertex AI e OpenRouter), o custo de cada chamada é medido e o modelo é escolhido por avaliação.</p>
+
+        <h2>Admissão digital: o caminho barato primeiro</h2>
+        <p>Na admissão digital, a leitura de documentos usa primeiro o texto do próprio PDF, quando ele existe. Esse texto é exato e não custa uma chamada de modelo. Só quando o PDF não tem texto aproveitável a leitura recorre a modelos de visão, numa cadeia com fallback via OpenRouter.</p>
+        <p>A extração é estruturada por tipo de documento, e a normalização é determinística: formato de data, de número e de nome é resolvido por código, não pelo modelo. A mesma entrada gera sempre a mesma saída nessa etapa, o que facilita testar e explicar. Depois vem o cruzamento de identidade.</p>
+        <p>Os modelos foram comparados às cegas antes da escolha. Na avaliação cega, quem julga a saída não sabe qual modelo a gerou. Sem isso, a preferência por um provedor conhecido entra na nota sem ninguém perceber.</p>
+
+        <h2>Portaria: o formato como segunda opinião</h2>
+        <p>Na portaria, a leitura de placa usa visão (Claude no Vertex AI). Três coisas seguram a leitura antes de ela valer: um regex confere se o texto tem formato de placa, a confiança precisa passar de um mínimo e uma pessoa confirma. O regex é barato e não discute: uma leitura que não tem formato de placa não é placa, por mais segura que o modelo esteja.</p>
+
+        <h2>Vell: quem constrói não revisa</h2>
+        <p>Na Vell, cada prévia de site passa pelo mesmo fluxo, feito por um time de agentes de IA com quatro pontos em que eu decido.</p>
+        <p class="flow-label">o fluxo de uma prévia</p>
+        <ol class="flow" aria-label="Fluxo de uma prévia da Vell">
+          <li><span>Pesquisa e dossiê</span></li>
+          <li class="mine"><span>Alvo e direção</span></li>
+          <li><span>Construção</span></li>
+          <li class="mine"><span>Rascunho</span></li>
+          <li><span>QA automático</span></li>
+          <li><span>Revisão independente</span></li>
+          <li class="mine"><span>Versão final</span></li>
+          <li><span>Publicação</span></li>
+          <li class="mine"><span>Envio</span></li>
+        </ol>
+        <p class="flow-legend"><i aria-hidden="true"></i>decisão minha</p>
+        <p>Os agentes têm papéis separados, porque quem constrói não revisa. Um agente que revisa o próprio trabalho tende a repetir os pontos cegos que teve ao fazer. O revisor dá nota por critério e só aprova quando todos ficam em 8,5 ou mais. Uma média esconde um critério ruim atrás de dois bons, e a nota por critério não deixa.</p>
+        <p>O que dá para medir não fica na opinião de ninguém. O QA automático reprova sozinho a prévia que não passa em texto de 16 px, alvos de toque de 44 px, contraste AA e LCP abaixo de 2,5 s.</p>
+        <p>Nada é inventado: preço, nota, depoimento, telefone e horário só entram com fonte. É a mesma ideia da âncora do gravador, aplicada ao conteúdo de um site.</p>
+        <p>Os quatro portões ficam onde um erro sai caro: a direção, o rascunho, a versão final e o envio para alguém de fora. As regras ficam num arquivo único que todos os agentes leem antes de começar, e cada reprovação minha vira uma linha nova nesse arquivo. Até 12/11/2026 foram 12 prévias. Elas vão ao ar com noindex, só para quem tem o link.</p>
+
+        <h2>O que essas provas não garantem</h2>
+        <p>A âncora prova que o trecho existe. Não prova que a interpretação está certa, e é por isso que ainda existe uma pessoa no fim do fluxo.</p>
+        <p>A confiança que o modelo informa não é a probabilidade de acerto. Um limiar só funciona depois de conferido contra casos reais, e precisa ser revisto quando o modelo muda.</p>
+        <p>Um benchmark vale para o material em que foi medido. Outro tipo de reunião, outro microfone ou outro sotaque pedem uma nova medição antes de confiar no número.</p>
+        <p>E o portão humano cansa. Se tudo pede aprovação, a aprovação vira um clique automático. Por isso ele fica nos pontos em que o erro custa caro, e o resto é barrado antes por contrato, regex, limiar ou QA.</p>
+        <section class="sources" aria-labelledby="fontes">
+          <h2 id="fontes">De onde vêm os fatos</h2>
+          <p>Os fatos do EnviaMind estão no meu perfil público do LinkedIn (novembro de 2026), sem dado de cliente nem detalhe interno da Enviagora. Os da Vell vêm dos documentos do projeto, os mesmos do caso da Vell neste portfólio. As contas sobre o WER foram feitas a partir dos dois números publicados.</p>
+        </section>
+      </article>
+      <nav class="more" aria-labelledby="mais">
+        <h2 id="mais">Outros artigos</h2>
+        <ul>
+          <li><a href="/artigos/migracao-cloud-run/">Como migrei o Hub de RH para o Google Cloud</a></li>
+          <li><a href="/artigos/metodo-miguel/">Método Miguel: 9 skills reutilizáveis entre EnviaMind, Vell e Morada</a></li>
+        </ul>
+      </nav>
+    </main>
+    <footer class="site">
+      Escrito por <a href="/">Miguel Vaz</a>, desenvolvedor full stack. <a href="https://linkedin.com/in/miguelvzs" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/miguelvzs" rel="noopener noreferrer">GitHub</a>
+    </footer>
+  </body>
+</html>

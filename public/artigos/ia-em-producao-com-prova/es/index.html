@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IA en producción con pruebas: anclas, benchmarks y compuertas humanas · Miguel Vaz</title>
+    <meta name="description" content="Cómo hago que la salida de un modelo se convierta en acción solo con pruebas: contrato en Zod, ancla en el fragmento de origen, umbral de confianza, benchmarks y aprobación humana, en EnviaMind y en Vell." />
+    <meta name="author" content="Miguel Vaz" />
+    <link rel="canonical" href="https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/es/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/" />
+    <link rel="alternate" hreflang="en" href="https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/en/" />
+    <link rel="alternate" hreflang="es" href="https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b2340" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Miguel Vaz" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:url" content="https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/es/" />
+    <meta property="og:title" content="IA en producción con pruebas: anclas, benchmarks y compuertas humanas" />
+    <meta property="og:description" content="Contrato, ancla en el fragmento de origen, umbral de confianza, benchmarks y aprobación humana: lo que necesita la salida de un modelo antes de convertirse en acción." />
+    <meta property="og:image" content="https://miguelvaz.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="IA en producción con pruebas: anclas, benchmarks y compuertas humanas" />
+    <meta name="twitter:description" content="Contrato, ancla en el fragmento de origen, umbral de confianza, benchmarks y aprobación humana: lo que necesita la salida de un modelo antes de convertirse en acción." />
+    <meta name="twitter:image" content="https://miguelvaz.vercel.app/og-image.png" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme")
+        var dark = t === "dark" || t === "light" ? t === "dark" : !window.matchMedia("(prefers-color-scheme: light)").matches
+        document.documentElement.classList.toggle("dark", dark)
+        document.documentElement.style.colorScheme = dark ? "dark" : "light"
+        localStorage.setItem("locale", "es")
+      } catch (e) {}
+    </script>
+    <link rel="preload" href="/artigos/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/artigos/artigo.css" />
+    <script defer src="/artigos/artigo.js"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IA en producción con pruebas: anclas, benchmarks y compuertas humanas","description":"Cómo hago que la salida de un modelo se convierta en acción solo con pruebas: contrato en Zod, ancla en el fragmento de origen, umbral de confianza, benchmarks y aprobación humana, en EnviaMind y en Vell.","inLanguage":"es","datePublished":"2026-11-27","author":{"@type":"Person","name":"Miguel Vaz","url":"https://miguelvaz.vercel.app/"},"mainEntityOfPage":"https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/es/"}</script>
+  </head>
+  <body>
+    <a class="skip" href="#artigo">Saltar al artículo</a>
+    <header class="topbar">
+      <a class="back" href="/#notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Volver al portafolio</a>
+      <div class="tools">
+        <nav aria-label="Idioma del artículo"><ul class="langs"><li><a href="/artigos/ia-em-producao-com-prova/" hreflang="pt-BR" lang="pt-BR" data-locale="pt">PT<span class="sr-only"> · Português</span></a></li><li><a href="/artigos/ia-em-producao-com-prova/en/" hreflang="en" lang="en" data-locale="en">EN<span class="sr-only"> · English</span></a></li><li><a href="/artigos/ia-em-producao-com-prova/es/" hreflang="es" lang="es" data-locale="es" aria-current="page">ES<span class="sr-only"> · Español</span></a></li></ul></nav>
+        <button type="button" class="theme" data-theme-toggle data-label-light="Activar tema claro" data-label-dark="Activar tema oscuro" aria-label="Activar tema claro"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </header>
+    <main id="artigo">
+      <article>
+        <p class="eyebrow">Notas</p>
+        <h1>IA en producción con pruebas: anclas, benchmarks y compuertas humanas</h1>
+        <p class="meta">Miguel Vaz · noviembre de 2026</p>
+        <p class="lead">Un modelo de lenguaje se equivoca con la misma seguridad con la que acierta. En producción, el error no se queda en una ventana de chat: se convierte en una tarea en ClickUp, en un registro de alta de personal, en una placa autorizada en el control de acceso o en un sitio web con el teléfono equivocado. Aquí reúno lo que uso para que la salida de un modelo solo se convierta en acción con pruebas, en EnviaMind, en Enviagora, y en Vell, mi agencia de sitios web.</p>
+        <h2>El problema</h2>
+        <p>Una respuesta plausible no es una respuesta verificada. El modelo devuelve un texto bien escrito incluso cuando inventó el contenido, y quien lee con prisa lo aprueba. Por eso, en cada flujo con IA, me hago la misma pregunta antes de escribir código: ¿qué prueba necesita esta salida para convertirse en acción, y quién la aporta?</p>
+        <p>La respuesta casi siempre combina cuatro piezas. No todos los flujos usan las cuatro, pero ningún flujo en producción se queda sin ninguna.</p>
+        <dl class="pairs">
+          <div><dt>Contrato</dt><dd>La salida tiene un formato fijo, validado por un esquema (Zod). Un JSON que no pasa el esquema no entra al sistema, por convincente que parezca.</dd></div>
+          <div><dt>Ancla</dt><dd>Cada elemento extraído trae el fragmento de origen del que salió. Quien revisa lo verifica en segundos, sin volver a leer ni a escuchar todo.</dd></div>
+          <div><dt>Umbral de confianza</dt><dd>Por debajo de un valor mínimo, la salida ni siquiera se propone.</dd></div>
+          <div><dt>Compuerta humana</dt><dd>Una persona aprueba antes de cualquier efecto externo. El modelo propone, y la decisión queda en manos de alguien que responde por ella.</dd></div>
+        </dl>
+
+        <h2>Grabador de reuniones: del audio a la tarea aprobada</h2>
+        <p class="flow-label">el recorrido de un compromiso</p>
+        <ol class="flow" aria-label="Flujo del grabador de reuniones">
+          <li><span>Audio por partes, con confirmación</span></li>
+          <li><span>Transcripción en tiempo real</span></li>
+          <li><span>Versión final con diarización</span></li>
+          <li><span>Revisión por un segundo modelo</span></li>
+          <li><span>Agente cada 45 s</span></li>
+          <li class="mine"><span>Aprobación de una persona</span></li>
+          <li><span>Tarea en ClickUp</span></li>
+        </ol>
+        <p class="flow-legend"><i aria-hidden="true"></i>decisión humana</p>
+        <p>La primera prueba no tiene nada de IA: asegurar que el audio llegó. El grabador es una PWA que funciona primero en el dispositivo y envía el audio por partes, y cada parte recibe una confirmación de recepción (ACK). Un fragmento de audio perdido se convierte en un compromiso que desaparece sin aviso, y ningún modelo recupera lo que nunca recibió.</p>
+        <p>La transcripción se genera en tiempo real durante la reunión (Gemini Live) y, al final, en una versión con diarización, que separa quién dijo qué. Un segundo modelo revisa esa transcripción contra una base de conocimiento. Los nombres y términos propios de la empresa son justamente donde un modelo genérico suele equivocarse.</p>
+        <p>Cada 45 segundos, un agente lee el tramo nuevo y busca compromisos asumidos en la conversación. Cada compromiso sale como JSON validado por Zod, con el fragmento de la transcripción del que salió y un nivel de confianza. Por debajo del umbral, no se propone. Por encima, va a una persona, y solo se convierte en tarea en ClickUp después de que ella lo aprueba.</p>
+        <p>El ancla es lo que hace que esa aprobación sea rápida y honesta. Sin el fragmento, quien aprueba tiene que confiar en la paráfrasis del modelo o volver al audio. Con el fragmento, la pregunta es sencilla: ¿lo que está escrito aquí respalda esta tarea?</p>
+
+        <h2>Elegir modelo por benchmark</h2>
+        <p>El grabador se comunica con los modelos mediante adaptadores, y cambiar Claude por Gemini es cambiar una variable de configuración. Parece un detalle de arquitectura, pero es lo que vuelve útil la evaluación: si cambiar de modelo costara reescribir código, el resultado del benchmark terminaría como un informe archivado.</p>
+        <p>Cambiar de modelo por benchmark bajó la tasa de error de palabras (WER) del 13,4 % al 7,6 %. En la práctica, se pasó de más o menos una palabra equivocada cada siete u ocho a más o menos una cada trece, una caída relativa de cerca del 43 %. Como la transcripción alimenta al agente de compromisos, cada palabra bien transcrita es una oportunidad menos de que el agente ancle una tarea en el fragmento equivocado.</p>
+        <p>En los demás flujos con IA rige la misma regla: nada queda atado a un solo proveedor (Claude, Gemini y GPT vía Vertex AI y OpenRouter), se mide el costo de cada llamada y el modelo se elige por evaluación.</p>
+
+        <h2>Alta digital de personal: primero el camino barato</h2>
+        <p>En el alta digital, la lectura de documentos usa primero el texto del propio PDF, cuando existe. Ese texto es exacto y no cuesta una llamada al modelo. Solo cuando el PDF no tiene texto aprovechable, la lectura recurre a modelos de visión, en una cadena con respaldo vía OpenRouter.</p>
+        <p>La extracción está estructurada por tipo de documento, y la normalización es determinista: los formatos de fecha, número y nombre los resuelve el código, no el modelo. La misma entrada produce siempre la misma salida en esa etapa, lo que facilita probarla y explicarla. Después viene el cruce de identidad.</p>
+        <p>Los modelos se compararon a ciegas antes de elegir. En una evaluación a ciegas, quien juzga una salida no sabe qué modelo la generó. Sin eso, la preferencia por un proveedor conocido se cuela en la nota sin que nadie lo note.</p>
+
+        <h2>Control de acceso: el formato como segunda opinión</h2>
+        <p>En el control de acceso, la lectura de placas usa visión (Claude en Vertex AI). Tres cosas frenan la lectura antes de que valga: una expresión regular verifica que el texto tenga formato de placa, la confianza tiene que superar un mínimo y una persona confirma. La expresión regular es barata y no discute: una lectura sin formato de placa no es una placa, por seguro que esté el modelo.</p>
+
+        <h2>Vell: quien construye no revisa</h2>
+        <p>En Vell, cada vista previa de sitio pasa por el mismo flujo, a cargo de un equipo de agentes de IA, con cuatro puntos en los que decido yo.</p>
+        <p class="flow-label">el flujo de una vista previa</p>
+        <ol class="flow" aria-label="Flujo de una vista previa de Vell">
+          <li><span>Investigación y dossier</span></li>
+          <li class="mine"><span>Objetivo y dirección</span></li>
+          <li><span>Construcción</span></li>
+          <li class="mine"><span>Borrador</span></li>
+          <li><span>QA automático</span></li>
+          <li><span>Revisión independiente</span></li>
+          <li class="mine"><span>Versión final</span></li>
+          <li><span>Publicación</span></li>
+          <li class="mine"><span>Envío</span></li>
+        </ol>
+        <p class="flow-legend"><i aria-hidden="true"></i>decisión mía</p>
+        <p>Los agentes tienen roles separados, porque quien construye no revisa. Un agente que revisa su propio trabajo tiende a repetir los puntos ciegos que tuvo al hacerlo. El revisor califica cada criterio y solo aprueba cuando todos están en 8,5 o más. Un promedio esconde un criterio malo detrás de dos buenos, y la calificación por criterio no lo permite.</p>
+        <p>Lo que se puede medir no depende de la opinión de nadie. El QA automático rechaza por sí solo la vista previa que no cumpla texto de 16 px, áreas táctiles de 44 px, contraste AA y LCP por debajo de 2,5 s.</p>
+        <p>Nada se inventa: precios, calificaciones, testimonios, teléfonos y horarios solo entran con fuente. Es la misma idea del ancla del grabador, aplicada al contenido de un sitio.</p>
+        <p>Las cuatro compuertas están donde un error sale caro: la dirección, el borrador, la versión final y el envío a alguien externo. Las reglas están en un único archivo que todos los agentes leen antes de empezar, y cada rechazo mío se convierte en una línea nueva de ese archivo. Hasta el 12/11/2026 hubo 12 vistas previas. Se publican con noindex, solo para quien tiene el enlace.</p>
+
+        <h2>Lo que estas pruebas no garantizan</h2>
+        <p>El ancla prueba que el fragmento existe. No prueba que la interpretación sea correcta, y por eso todavía hay una persona al final del flujo.</p>
+        <p>La confianza que informa el modelo no es la probabilidad de acierto. Un umbral solo funciona después de contrastarlo con casos reales, y hay que revisarlo cuando cambia el modelo.</p>
+        <p>Un benchmark vale para el material con el que se midió. Otro tipo de reunión, otro micrófono u otro acento piden una nueva medición antes de confiar en el número.</p>
+        <p>Y la compuerta humana se cansa. Si todo pide aprobación, aprobar se vuelve un clic automático. Por eso está en los puntos donde el error sale caro, y lo demás se frena antes con un contrato, una expresión regular, un umbral o el QA.</p>
+        <section class="sources" aria-labelledby="fontes">
+          <h2 id="fontes">De dónde vienen los datos</h2>
+          <p>Los datos de EnviaMind están en mi perfil público de LinkedIn (noviembre de 2026), sin datos de clientes ni detalles internos de Enviagora. Los de Vell vienen de los documentos del proyecto, los mismos del caso de Vell en este portafolio. Las cuentas sobre el WER se hicieron a partir de los dos números publicados.</p>
+        </section>
+      </article>
+      <nav class="more" aria-labelledby="mais">
+        <h2 id="mais">Otros artículos</h2>
+        <ul>
+          <li><a href="/artigos/migracao-cloud-run/es/">Cómo migré el Hub de RR. HH. a Google Cloud</a></li>
+          <li><a href="/artigos/metodo-miguel/es/">Método Miguel: 9 skills reutilizables entre EnviaMind, Vell y Morada</a></li>
+        </ul>
+      </nav>
+    </main>
+    <footer class="site">
+      Escrito por <a href="/">Miguel Vaz</a>, desarrollador full stack. <a href="https://linkedin.com/in/miguelvzs" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/miguelvzs" rel="noopener noreferrer">GitHub</a>
+    </footer>
+  </body>
+</html>

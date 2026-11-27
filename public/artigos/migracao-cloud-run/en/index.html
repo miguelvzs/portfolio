@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>How I migrated the HR Hub to Google Cloud · Miguel Vaz</title>
+    <meta name="description" content="Terraform, private-IP Cloud SQL, deploys with no static key and a database cutover rehearsed in QA, checked by row counts and checksums, taking about 45 minutes with rollback ready." />
+    <meta name="author" content="Miguel Vaz" />
+    <link rel="canonical" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/en/" />
+    <link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/" />
+    <link rel="alternate" hreflang="en" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/en/" />
+    <link rel="alternate" hreflang="es" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#0b2340" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Miguel Vaz" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://miguelvaz.vercel.app/artigos/migracao-cloud-run/en/" />
+    <meta property="og:title" content="How I migrated the HR Hub to Google Cloud" />
+    <meta property="og:description" content="Infrastructure in Terraform, deploys with no static key and a database cutover rehearsed in QA, checked by row counts and checksums." />
+    <meta property="og:image" content="https://miguelvaz.vercel.app/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How I migrated the HR Hub to Google Cloud" />
+    <meta name="twitter:description" content="Infrastructure in Terraform, deploys with no static key and a database cutover rehearsed in QA, checked by row counts and checksums." />
+    <meta name="twitter:image" content="https://miguelvaz.vercel.app/og-image.png" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme")
+        var dark = t === "dark" || t === "light" ? t === "dark" : !window.matchMedia("(prefers-color-scheme: light)").matches
+        document.documentElement.classList.toggle("dark", dark)
+        document.documentElement.style.colorScheme = dark ? "dark" : "light"
+        localStorage.setItem("locale", "en")
+      } catch (e) {}
+    </script>
+    <link rel="preload" href="/artigos/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/artigos/artigo.css" />
+    <script defer src="/artigos/artigo.js"></script>
+    <script defer src="/_vercel/insights/script.js"></script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How I migrated the HR Hub to Google Cloud","description":"Terraform, private-IP Cloud SQL, deploys with no static key and a database cutover rehearsed in QA, checked by row counts and checksums, taking about 45 minutes with rollback ready.","inLanguage":"en","datePublished":"2026-11-27","author":{"@type":"Person","name":"Miguel Vaz","url":"https://miguelvaz.vercel.app/"},"mainEntityOfPage":"https://miguelvaz.vercel.app/artigos/migracao-cloud-run/en/"}</script>
+  </head>
+  <body>
+    <a class="skip" href="#artigo">Skip to the article</a>
+    <header class="topbar">
+      <a class="back" href="/#notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Back to the portfolio</a>
+      <div class="tools">
+        <nav aria-label="Article language"><ul class="langs"><li><a href="/artigos/migracao-cloud-run/" hreflang="pt-BR" lang="pt-BR" data-locale="pt">PT<span class="sr-only"> · Português</span></a></li><li><a href="/artigos/migracao-cloud-run/en/" hreflang="en" lang="en" data-locale="en" aria-current="page">EN<span class="sr-only"> · English</span></a></li><li><a href="/artigos/migracao-cloud-run/es/" hreflang="es" lang="es" data-locale="es">ES<span class="sr-only"> · Español</span></a></li></ul></nav>
+        <button type="button" class="theme" data-theme-toggle data-label-light="Switch to light theme" data-label-dark="Switch to dark theme" aria-label="Switch to light theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+      </div>
+    </header>
+    <main id="artigo">
+      <article>
+        <p class="eyebrow">Notes</p>
+        <h1>How I migrated the HR Hub to Google Cloud</h1>
+        <p class="meta">Miguel Vaz · November 2026</p>
+        <p class="lead">At Enviagora, I led the migration of the HR Hub to Google Cloud. It's a production system that holds people's data. This piece covers the decisions and the cutover protocol. Data volume, table names and the exact runbook are left out because they're internal.</p>
+        <h2>The problem</h2>
+        <p>In a production database migration, two mistakes are expensive. One is data that arrives different and nobody notices: a missing record, a date in the wrong time zone, a truncated string. The other is a downtime window that keeps stretching because, halfway through, nobody is sure you can still go back.</p>
+        <p>Both show up when decisions that should have been tested earlier get pushed to cutover day. The work was moving those decisions out of that day and into code, a rehearsal and written checks.</p>
+
+        <h2>The constraint</h2>
+        <p>HR data is personal data, and Brazil's data protection law (LGPD) applies to it. That rules out a few shortcuts that solve today's problem and leave a door open: a database with a public IP and an allowlist, a service account key stored as a CI secret, deploying straight from a branch to production. The new infrastructure had to close those doors from the start, not in a second phase.</p>
+
+        <h2>The decision: the whole target in Terraform</h2>
+        <p>I run every project on Google Cloud with Terraform, and the HR Hub went the same way. The target was declared in code:</p>
+        <dl class="pairs">
+          <div><dt>Cloud Run</dt><dd>Services run as containers, with no servers to manage. A new version is a new image, and going back means pointing at the previous one.</dd></div>
+          <div><dt>Cloud SQL with a private IP</dt><dd>The PostgreSQL database has no address on the internet. Only things inside the private network can reach it, so a leaked password alone isn't enough to connect.</dd></div>
+          <div><dt>Secret Manager</dt><dd>Passwords and keys stay out of the code and out of loose pipeline variables. The service reads a secret when it needs it, and access to that secret has its own permission.</dd></div>
+          <div><dt>Load Balancer and Cloud DNS</dt><dd>Public traffic enters through a single point, and DNS is code too. Changing the system's address means changing a reviewed file, not clicking through a console.</dd></div>
+        </dl>
+        <p>With everything in Terraform, infrastructure goes through the same review flow as application code. That matters for the cutover: a QA rehearsal only counts as evidence if you can say what differs between QA and production, and with the infrastructure written down, that difference shows up in the diff.</p>
+
+        <h2>Deploys with no static key, and with approval</h2>
+        <p>CI/CD runs on GitHub Actions and authenticates to Google Cloud through Workload Identity Federation. On each run, GitHub issues a short-lived token, and Google exchanges it for a temporary credential with that pipeline's permissions. There's no service account JSON file stored as a secret. With no long-lived key, there's no key to leak, to rotate every few months or to forget in a fork.</p>
+        <p>The pipeline also runs secret scanning, and production deploys only go out with approval. That gate separates two things that often get mixed up: code that passed review, and permission to change production. The merge proves the first. The second is a separate decision, made by a person.</p>
+
+        <h2>The cutover protocol</h2>
+        <p class="flow-label">the cutover, in order</p>
+        <ol class="flow" aria-label="Cutover protocol">
+          <li><span>Full rehearsal in QA</span></li>
+          <li><span>Row counts and checksums</span></li>
+          <li><span>~45 min cutover</span></li>
+          <li><span>Rollback ready</span></li>
+        </ol>
+        <h3>1. Full rehearsal in QA</h3>
+        <p>The whole migration runs first in a QA environment, start to finish, with the same steps that will run in production. The rehearsal is where a mistake still costs nothing. It's also where you find out, ahead of time, how long the cutover takes. Without it, the length of the maintenance window is a guess.</p>
+        <h3>2. Validation by row counts and checksums</h3>
+        <p>Row counts catch what's missing or extra. Checksums catch what arrived changed even when the count is right, like a field in a different character encoding or a rounded value. Together they answer the question that decides when the cutover is done: is what's in the target what was in the source?</p>
+        <p>The acceptance criteria have to be written down before the cutover starts. Deciding on the spot whether a difference is acceptable, with the system down and people waiting, is exactly the decision the rehearsal exists to avoid.</p>
+        <h3>3. A cutover of about 45 minutes</h3>
+        <p>The production cutover took about 45 minutes, following the steps that had already run in the rehearsal.</p>
+        <h3>4. Rollback ready</h3>
+        <p>The way back was prepared before the cutover began. A rollback that only gets thought about once something breaks doesn't really exist: someone ends up improvising while the system is down.</p>
+
+        <h2>What this protocol doesn't prove</h2>
+        <p>Row counts and checksums prove the data arrived intact. They don't prove the application behaves the same in the new environment. That depends on the application's own tests, and the QA rehearsal only covers what QA reproduces. If QA doesn't have the volume or the quirks of real data, neither does the rehearsal.</p>
+        <p>The 45 minutes apply to this cutover, with this database. They're not a rule for the next migration. What carries over is the protocol: rehearse the whole thing, write the checks before you start and have the way back ready.</p>
+
+        <h2>After the migration</h2>
+        <p>I'm now part of the team building EnviaMind, Enviagora's single platform for HR, operations, the gatehouse, finance and leadership. It sits on the same foundation as the Hub: Terraform, Cloud Run, private-IP Cloud SQL and CI/CD with Workload Identity Federation, in a monorepo with about 20 systems imported with their history. Data lives in PostgreSQL in layers (raw, trusted and refined), with a universal person key, RLS and server-side RBAC.</p>
+        <section class="sources" aria-labelledby="fontes">
+          <h2 id="fontes">Where the facts come from</h2>
+          <p>Everything in this piece is also on my public LinkedIn profile (November 2026). There's no client data, no personal data and no internal Enviagora detail. The explanations of what each piece guarantees are my own.</p>
+        </section>
+      </article>
+      <nav class="more" aria-labelledby="mais">
+        <h2 id="mais">Other articles</h2>
+        <ul>
+          <li><a href="/artigos/ia-em-producao-com-prova/en/">AI in production with proof: anchors, benchmarks and human gates</a></li>
+          <li><a href="/artigos/metodo-miguel/en/">The Miguel Method: 9 reusable skills across EnviaMind, Vell and Morada</a></li>
+        </ul>
+      </nav>
+    </main>
+    <footer class="site">
+      Written by <a href="/">Miguel Vaz</a>, full stack developer. <a href="https://linkedin.com/in/miguelvzs" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/miguelvzs" rel="noopener noreferrer">GitHub</a>
+    </footer>
+  </body>
+</html>
