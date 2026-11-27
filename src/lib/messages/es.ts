@@ -149,7 +149,7 @@ export const es: Messages = {
           "En beta pública. Dinero, documentos y plazos para quien vive en un país nuevo. Producto propio: aplicación, API, base de datos y puesta en producción, en portugués, español e inglés.",
         flowLabel: "las capas de la app",
         flow: [
-          { label: "App · Expo", note: "Una app nativa. Solo ella puede recordar un plazo con la app cerrada, y por eso la v1 no tiene versión web." },
+          { label: "App · Expo", note: "Una app nativa. En la v1 la elegí para los recordatorios de plazos y el uso con la app cerrada, y la versión web quedó fuera." },
           { label: "Caché · TanStack Query", note: "Guarda la última lectura: con mala conexión, la app muestra lo que ya había recibido." },
           { label: "Contrato · Zod", note: "El mismo esquema valida el formulario en la app y otra vez en la API." },
           { label: "API · Next.js", note: "El saldo, los totales y los estados se calculan solo aquí, para que la pantalla de inicio, las finanzas, el informe y el PDF siempre coincidan." },
@@ -159,7 +159,7 @@ export const es: Messages = {
           ["problema", "Quien acaba de llegar a un país nuevo usa el teléfono en la calle, muchas veces con una sola mano y con datos móviles limitados. Necesita saber cuánto ganó y gastó, quién todavía le debe y qué plazo de documento está por vencer."],
           ["restricao", "Privacidad y mala conexión. La app nunca habla con la base de datos ni con un proveedor externo y no guarda secretos; con mala conexión, muestra la última lectura. Y tres idiomas desde el primer día."],
           ["decisao", "Saldo, totales y estados se calculan solo en el servidor, para que la pantalla de inicio, las finanzas, el informe y el PDF siempre coincidan. El saldo muestra solo lo real: lo que está por cobrar o por pagar nunca entra en él. El mismo esquema Zod valida el formulario en la app y otra vez en la API."],
-          ["fora", "Una versión web en la v1, porque solo la app nativa puede recordarte algo con la app cerrada. El inicio de sesión solo con código por correo pasó a ser con contraseña, para entrar todos los días sin abrir el correo. Y el día de la contratación, el servidor de la UE estaba agotado: elegí Canadá y acepté unos 100 ms más por llamada."],
+          ["fora", "Una versión web en la v1: para los recordatorios de plazos y el uso con la app cerrada, opté por la app nativa. El inicio de sesión solo con código por correo pasó a ser con contraseña, para entrar todos los días sin abrir el correo. Y el día de la contratación, el servidor de la UE estaba agotado: elegí Canadá y acepté unos 100 ms más por llamada."],
           ["resultado", "Beta pública abierta en getmorada.app/beta, con versión de prueba en TestFlight desde el 26/10/2026 y los primeros usuarios de prueba externos ya registrados. La API supera las 1.100 pruebas."],
         ],
         image: { alt: "Pantalla de inicio de Morada: saludo para Ana en Valencia, saldo de € 682,60 con el equivalente en reales y los botones Recibí y Gasté.", caption: "La pantalla de inicio de la app, con los datos ficticios de las capturas de la tienda. La app aparece en portugués." },
@@ -230,7 +230,7 @@ export const es: Messages = {
         "validar-e-versionar": "dos pasadas y un veredicto con evidencia",
         "seguranca-e-integracoes": "límites de acceso y casos de rechazo",
         "implantar-e-pilotar": "entorno, autorización y camino de vuelta",
-        "coordenar-agentes": "roles, límites y archivo de retomada",
+        "coordenar-agentes": "roles, límites y registro para retomar el trabajo",
       },
       scenarios: [
         {
@@ -264,12 +264,12 @@ export const es: Messages = {
           tab: "Varios agentes en paralelo",
           skills: ["coordenar-agentes", "validar-e-versionar"],
           proof:
-            "Roles y responsabilidades separados, una revisión independiente hecha por otro modelo y un archivo de retomada con la versión, las verificaciones, los bloqueos y el próximo paso.",
+            "Roles y responsabilidades separados, una revisión independiente hecha por otro modelo y un registro para retomar el trabajo con la versión, las verificaciones, los bloqueos y el próximo paso.",
           blocks:
             "Dos frentes que escriben en el mismo archivo sin responsable, una acción externa asignada sin autoridad o una revisión sin versión definida.",
           where: [
             { text: "Vell: agentes con roles separados, quien construye no revisa y hay cuatro puntos en los que decido yo.", label: "ver el caso de Vell", href: "#vell" },
-            { text: "Este portafolio: un agente construye, otro de otra familia de modelos revisa, y cada entrega cierra con un archivo de retomada.", label: "leer en el artículo del método", href: "/artigos/metodo-miguel/es/" },
+            { text: "Este portafolio: un agente construye, otro de otra familia de modelos revisa, y cada entrega cierra con un registro para retomar el trabajo.", label: "leer en el artículo del método", href: "/artigos/metodo-miguel/es/" },
           ],
         },
         {
@@ -277,7 +277,7 @@ export const es: Messages = {
           tab: "Salir a producción o abrir un piloto",
           skills: ["implantar-e-pilotar", "validar-e-versionar"],
           proof:
-            "Un ensayo en homologación o QA, la autorización para promover, la verificación de la versión que realmente se sirve y la reversión lista.",
+            "Un ensayo en un entorno de pruebas o QA, la autorización para promover, la verificación de la versión que realmente se sirve y la reversión lista.",
           blocks:
             "Una promoción sin autorización, una versión servida distinta de la verificada, una ruta esencial rota o un cambio que puede perder datos sin camino de recuperación.",
           where: [

@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type KeyboardEvent } from "react"
+import { useId, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react"
 import { ArrowRight } from "lucide-react"
 import type { FlowStep } from "@/lib/copy-types"
 import { cn } from "@/lib/utils"
@@ -13,6 +13,15 @@ type Props = {
   defaultIndex?: number
 }
 
+// Mesmo ponto de quebra do Tailwind (sm = 640 px) que decide qual das duas notas aparece.
+const WIDE = "(min-width: 640px)"
+const subscribeWide = (onChange: () => void) => {
+  const mq = window.matchMedia(WIDE)
+  mq.addEventListener("change", onChange)
+  return () => mq.removeEventListener("change", onChange)
+}
+const isWide = () => window.matchMedia(WIDE).matches
+
 const NEXT_KEYS = ["ArrowRight", "ArrowDown"]
 const PREV_KEYS = ["ArrowLeft", "ArrowUp"]
 
@@ -26,6 +35,9 @@ export function PipelineDiagram({ steps, label, mineLabel, stepOfLabel, defaultI
   const uid = useId()
   const noteId = `${uid}-note`
   const noteIdMobile = `${uid}-note-m`
+  // aria-controls aponta para a nota que está de fato na tela nesta largura.
+  const wide = useSyncExternalStore(subscribeWide, isWide, () => true)
+  const visibleNoteId = wide ? noteId : noteIdMobile
 
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     let next = -1
@@ -81,7 +93,7 @@ export function PipelineDiagram({ steps, label, mineLabel, stepOfLabel, defaultI
                       buttons.current[i] = el
                     }}
                     aria-pressed={selected === i}
-                    aria-controls={noteId}
+                    aria-controls={visibleNoteId}
                     onClick={() => setSelected(i)}
                     onKeyDown={(e) => onKeyDown(e, i)}
                     className={cn(

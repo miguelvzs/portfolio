@@ -147,7 +147,7 @@ export const en: Messages = {
           "In public beta. Money, documents and deadlines for people living in a new country. My own product: app, API, database and deploy, in Portuguese, Spanish and English.",
         flowLabel: "the app's layers",
         flow: [
-          { label: "App · Expo", note: "A native app. Only the native app can remind you of a deadline while it's closed, which is why v1 has no web version." },
+          { label: "App · Expo", note: "A native app. For v1, I chose it for deadline reminders and use with the app closed, and the web version was left out." },
           { label: "Cache · TanStack Query", note: "It keeps the last reading: on a bad network, the app shows what it already had." },
           { label: "Contract · Zod", note: "The same schema validates the form in the app and again in the API." },
           { label: "API · Next.js", note: "Balance, totals and status are computed only here, so the home screen, finances, report and PDF always match." },
@@ -157,7 +157,7 @@ export const en: Messages = {
           ["problema", "People who just arrived in a new country use their phone on the street, often one-handed and on limited mobile data. They need to know how much they earned and spent, who still owes them and which document deadline is coming up."],
           ["restricao", "Privacy and bad networks. The app never talks to the database or an external provider and carries no secrets; on a bad network it shows the last reading. And three languages from day one."],
           ["decisao", "Balance, totals and status are computed only on the server, so the home screen, finances, report and PDF always match. The balance shows only what is real: money to receive or to pay never goes into it. The same Zod schema validates the form in the app and again in the API."],
-          ["fora", "A web version in v1, because only the native app can remind you with the app closed. Email-code-only login became a password, so people can sign in every day without opening their email. And on the day I signed up, the EU server was sold out: I chose Canada and accepted about 100 ms more per call."],
+          ["fora", "A web version in v1: for deadline reminders and use with the app closed, I chose the native app. Email-code-only login became a password, so people can sign in every day without opening their email. And on the day I signed up, the EU server was sold out: I chose Canada and accepted about 100 ms more per call."],
           ["resultado", "Public beta open at getmorada.app/beta, with a TestFlight build since 10/26/2026 and the first outside testers already signed up. The API has more than 1,100 tests."],
         ],
         image: { alt: "Morada home screen: a greeting for Ana in Valencia, a balance of € 682.60 with the amount in reais, and the Received and Spent buttons.", caption: "The app's home screen, with the fictional data used in the store screenshots. The app is shown in Portuguese." },
@@ -228,7 +228,7 @@ export const en: Messages = {
         "validar-e-versionar": "two passes and a verdict with evidence",
         "seguranca-e-integracoes": "access boundaries and refusal cases",
         "implantar-e-pilotar": "environment, authorization and a way back",
-        "coordenar-agentes": "roles, limits and a resume file",
+        "coordenar-agentes": "roles, limits and a handoff note",
       },
       scenarios: [
         {
@@ -262,12 +262,12 @@ export const en: Messages = {
           tab: "Several agents in parallel",
           skills: ["coordenar-agentes", "validar-e-versionar"],
           proof:
-            "Separate roles and authority, an independent review by another model and a resume file with the version, checks, blockers and next step.",
+            "Separate roles and authority, an independent review by another model and a handoff note with the version, checks, blockers and next step.",
           blocks:
             "Two workstreams writing to the same file with no owner, an external action assigned without authority or a review with no defined version.",
           where: [
             { text: "Vell: agents with separate roles, whoever builds doesn't review, and four points where I decide.", label: "see the Vell case", href: "#vell" },
-            { text: "This portfolio: one agent builds, another from a different model family reviews, and each slice closes with a resume file.", label: "read it in the method article", href: "/artigos/metodo-miguel/en/" },
+            { text: "This portfolio: one agent builds, another from a different model family reviews, and each slice closes with a handoff note.", label: "read it in the method article", href: "/artigos/metodo-miguel/en/" },
           ],
         },
         {

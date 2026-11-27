@@ -133,7 +133,7 @@ export default {
 <h3>implantar-e-pilotar</h3>
 <p>At EnviaMind, production deploys only go out with approval, and the HR Hub migration had a full rehearsal in QA, row count and checksum validation and rollback ready. Morada is in public beta, with a TestFlight build since 10/26/2026 and the first outside testers already signed up. Vell's previews go live with noindex, and the skill insists on calling that by its right name: an indexing policy, not access protection, since anyone with the link can open it.</p>
 <h3>coordenar-agentes</h3>
-<p>At Vell, each agent has a role, and whoever builds doesn't review. In this round of the portfolio, one agent orchestrates, another builds and a third, from a different model family, reviews. Each slice closes with a resume file: the current SHA, the checks that passed, the blockers and the next safe step. If work stops halfway, whoever picks it up checks that state before going on.</p>
+<p>At Vell, each agent has a role, and whoever builds doesn't review. In this round of the portfolio, one agent orchestrates, another builds and a third, from a different model family, reviews. Each slice closes with a handoff note: the current SHA, the checks that passed, the blockers and the next safe step. If work stops halfway, whoever picks it up checks that state before going on.</p>
 <h3>produzir-midia-com-prova</h3>
 <p>This one doesn't have a public example in these three projects yet. It exists for tutorials and video demos, where the most expensive mistake is rendering everything and only then finding out the text can't be read on a phone.</p>
 
@@ -168,7 +168,7 @@ export default {
   <div><dt>desenhar-jornadas</dt><dd>Diseñar recorridos. Alguien necesita terminar una tarea con menos esfuerzo. Prueba: las acciones preservadas y un flujo que se pueda probar.</dd></div>
   <div><dt>validar-e-versionar</dt><dd>Validar y versionar. Un diff o un artefacto necesita evaluación. Prueba: hallazgos reproducidos y un veredicto.</dd></div>
   <div><dt>seguranca-e-integracoes</dt><dd>Seguridad e integraciones. Datos, roles, automatización o integraciones con efectos. Prueba: los límites y los casos de rechazo.</dd></div>
-  <div><dt>implantar-e-pilotar</dt><dd>Implantar y pilotar. Abrir un entorno de homologación, un piloto, un despliegue gradual o una versión. Prueba: entorno, autorización y camino de recuperación.</dd></div>
+  <div><dt>implantar-e-pilotar</dt><dd>Implantar y pilotar. Abrir un entorno de pruebas, un piloto, un despliegue gradual o una versión. Prueba: entorno, autorización y camino de recuperación.</dd></div>
   <div><dt>coordenar-agentes</dt><dd>Coordinar agentes. Varias personas o agentes trabajando en paralelo. Prueba: responsables, límites y dependencias acordados.</dd></div>
   <div><dt>produzir-midia-com-prova</dt><dd>Producir contenido audiovisual con pruebas. Un tutorial, una demostración o una presentación con tiempo. Prueba: guion gráfico y una muestra aprobada en cada medio de exhibición.</dd></div>
 </dl>
@@ -204,7 +204,7 @@ export default {
 <h3>implantar-e-pilotar</h3>
 <p>En EnviaMind, el despliegue a producción solo sale con aprobación, y la migración del Hub de RR. HH. tuvo un ensayo completo en QA, validación por conteo y checksum y la reversión lista. Morada está en beta pública, con versión de prueba en TestFlight desde el 26/10/2026 y los primeros usuarios de prueba externos ya registrados. Las vistas previas de Vell se publican con noindex, y la skill obliga a llamarlo por su nombre: una política de indexación, no una protección de acceso, porque quien tiene el enlace la abre.</p>
 <h3>coordenar-agentes</h3>
-<p>En Vell, cada agente tiene un rol, y quien construye no revisa. En esta ronda del portafolio, un agente coordina, otro construye y un tercero, de otra familia de modelos, revisa. Cada entrega cierra con un archivo de retomada: el SHA actual, las verificaciones que pasaron, los bloqueos y el próximo paso seguro. Si el trabajo se detiene a mitad de camino, quien lo retoma verifica ese estado antes de seguir.</p>
+<p>En Vell, cada agente tiene un rol, y quien construye no revisa. En esta ronda del portafolio, un agente coordina, otro construye y un tercero, de otra familia de modelos, revisa. Cada entrega cierra con un registro para retomar el trabajo: el SHA actual, las verificaciones que pasaron, los bloqueos y el próximo paso seguro. Si el trabajo se detiene a mitad de camino, quien lo retoma verifica ese estado antes de seguir.</p>
 <h3>produzir-midia-com-prova</h3>
 <p>Esta todavía no tiene un ejemplo público en estos tres proyectos. Existe para tutoriales y demostraciones en video, donde el error más caro es renderizar todo y solo entonces descubrir que el texto no se lee en el teléfono.</p>
 

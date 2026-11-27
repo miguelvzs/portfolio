@@ -158,7 +158,7 @@ export const pt = {
           "Em beta público. Dinheiro, documentos e prazos para quem mora num país novo. Produto meu: app, API, banco e deploy, em português, espanhol e inglês.",
         flowLabel: "as camadas do app",
         flow: [
-          { label: "App · Expo", note: "App nativo. Só ele lembra um prazo com o app fechado, e por isso a v1 ficou sem versão web." },
+          { label: "App · Expo", note: "App nativo. Na v1, optei por ele para os lembretes de prazo e o uso com o app fechado, e a versão web ficou de fora." },
           { label: "Cache · TanStack Query", note: "Guarda a última leitura: com rede ruim, o app mostra o que já tinha recebido." },
           { label: "Contrato · Zod", note: "O mesmo schema valida o formulário no app e de novo na API." },
           { label: "API · Next.js", note: "Saldo, totais e status são calculados só aqui, para a tela inicial, as finanças, o relatório e o PDF sempre baterem." },
@@ -168,7 +168,7 @@ export const pt = {
           ["problema", "Quem chega a um país novo usa o celular na rua, muitas vezes com uma mão e com dados móveis limitados. Precisa saber quanto ganhou e gastou, quem ainda deve e qual prazo de documento vence."],
           ["restricao", "Privacidade e rede ruim. O app nunca fala com o banco nem com um provedor externo e não carrega segredo; com rede ruim, mostra a última leitura. E três idiomas desde o primeiro dia."],
           ["decisao", "Saldo, totais e status são calculados só no servidor, para a tela inicial, as finanças, o relatório e o PDF sempre baterem. O saldo mostra só o que é real: o que está a receber ou a pagar nunca entra nele. O mesmo schema Zod valida o formulário no app e de novo na API."],
-          ["fora", "Uma versão web na v1, porque só o app nativo dá lembrete com o app fechado. O login só por código no e-mail virou senha, para entrar todo dia sem abrir o e-mail. E no dia da contratação o servidor da UE estava esgotado: escolhi o Canadá e aceitei cerca de 100 ms a mais por chamada."],
+          ["fora", "Uma versão web na v1: para os lembretes de prazo e o uso com o app fechado, optei pelo app nativo. O login só por código no e-mail virou senha, para entrar todo dia sem abrir o e-mail. E no dia da contratação o servidor da UE estava esgotado: escolhi o Canadá e aceitei cerca de 100 ms a mais por chamada."],
           ["resultado", "Beta público aberto em getmorada.app/beta, com build no TestFlight desde 26/10/2026 e os primeiros testadores de fora já cadastrados. A API passa de 1.100 testes."],
         ],
         image: { alt: "Tela inicial do Morada: saudação para Ana em Valência, saldo de € 682,60 com o equivalente em reais e os botões Recebi e Gastei.", caption: "A tela inicial do app, com os dados fictícios usados nos prints da loja. O app está em português." },
