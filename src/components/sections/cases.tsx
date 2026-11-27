@@ -97,13 +97,18 @@ export function Cases() {
                         steps={item.flow}
                         label={t.aria.flow.replace("{name}", item.title)}
                         mineLabel={t.aria.mine}
+                        stepOfLabel={t.cases.stepOf}
+                        defaultIndex={item.flowStart}
                       />
-                      {item.flow.some((s) => s.mine) && (
-                        <p className="mt-2 flex items-center gap-2 text-base text-muted-foreground">
-                          <span aria-hidden="true" className="inline-block h-3 w-3 rounded-sm bg-brand" />
-                          {t.aria.mine}
-                        </p>
-                      )}
+                      <p className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-base text-muted-foreground">
+                        {item.flow.some((s) => s.mine) && (
+                          <span className="inline-flex items-center gap-2">
+                            <span aria-hidden="true" className="inline-block h-3 w-3 rounded-sm bg-brand" />
+                            {t.aria.mine}
+                          </span>
+                        )}
+                        {item.flow.some((s) => s.note) && <span>{t.cases.flowHint}</span>}
+                      </p>
                     </div>
                   )}
 

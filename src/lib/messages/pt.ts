@@ -7,7 +7,7 @@
 //   e a volta de Cortex, Modus, ELOS, IFSP, SAGA e OBA (sem datas, que só voltam com fonte);
 // - SPEC-RODADA.md (27/11/2026): Morada e Studoo em beta, Media Ops Hub e etiquetas de status fora,
 //   tela do site público da Vell (velldigital.vercel.app, capturada em 27/11/2026).
-import type { AiProjectCopy, ArcKey, CaseCopy, ExperienceCopy, NoteCopy, ProductCopy } from "@/lib/copy-types"
+import type { AiProjectCopy, ArcKey, CaseCopy, ExperienceCopy, NoteCopy, ProductCopy, SkillId } from "@/lib/copy-types"
 import type { ReasonCode } from "@/lib/validator"
 
 export const pt = {
@@ -118,6 +118,8 @@ export const pt = {
       fora: "O que ficou de fora",
       resultado: "Onde está",
     } as Record<ArcKey, string>,
+    stepOf: "etapa {n} de {total}",
+    flowHint: "Escolha uma etapa para ver o que acontece nela.",
     items: [
       {
         slug: "vell",
@@ -125,16 +127,17 @@ export const pt = {
         intro:
           "Cada prévia de site passa pelo mesmo fluxo, com um time de agentes de IA e quatro pontos em que eu decido. Nada sai 100% automático.",
         flowLabel: "o fluxo de uma prévia",
+        flowStart: 1,
         flow: [
-          { label: "Pesquisa e dossiê" },
-          { label: "Alvo e direção", mine: true },
-          { label: "Construção" },
-          { label: "Rascunho", mine: true },
-          { label: "QA automático" },
-          { label: "Revisão independente" },
-          { label: "Versão final", mine: true },
-          { label: "Publicação" },
-          { label: "Envio", mine: true },
+          { label: "Pesquisa e dossiê", note: "A pesquisa monta o dossiê do negócio. Preço, nota, depoimento, telefone e horário só entram com fonte." },
+          { label: "Alvo e direção", mine: true, note: "Eu aprovo o alvo e a direção antes de qualquer construção. Um rumo errado aqui se repete em todas as etapas seguintes." },
+          { label: "Construção", note: "Um agente constrói a prévia seguindo o arquivo único de regras que todos os agentes leem antes de começar." },
+          { label: "Rascunho", mine: true, note: "Eu vejo o rascunho antes do QA e da revisão. Ajustar o rumo aqui sai mais barato do que depois." },
+          { label: "QA automático", note: "Reprova sozinho o que não passa em texto de 16 px, alvos de 44 px, contraste AA e LCP abaixo de 2,5 s." },
+          { label: "Revisão independente", note: "Outro agente revisa, porque quem constrói não revisa. Ele dá nota por critério e só aprova com todos em 8,5 ou mais." },
+          { label: "Versão final", mine: true, note: "Eu aprovo a versão final. Cada reprovação minha vira uma linha nova no arquivo de regras." },
+          { label: "Publicação", note: "A prévia vai ao ar com noindex: fica fora da busca e abre para quem tem o link." },
+          { label: "Envio", mine: true, note: "É o único passo que chega a alguém de fora, e nenhuma prévia sai sem a minha aprovação." },
         ],
         arc: [
           ["problema", "Fazer uma prévia de site sob medida para cada negócio, rápido o bastante para ir no primeiro contato e sem cara de template."],
@@ -155,11 +158,11 @@ export const pt = {
           "Em beta público. Dinheiro, documentos e prazos para quem mora num país novo. Produto meu: app, API, banco e deploy, em português, espanhol e inglês.",
         flowLabel: "as camadas do app",
         flow: [
-          { label: "App · Expo" },
-          { label: "Cache · TanStack Query" },
-          { label: "Contrato · Zod" },
-          { label: "API · Next.js" },
-          { label: "Banco · PostgreSQL" },
+          { label: "App · Expo", note: "App nativo. Só ele lembra um prazo com o app fechado, e por isso a v1 ficou sem versão web." },
+          { label: "Cache · TanStack Query", note: "Guarda a última leitura: com rede ruim, o app mostra o que já tinha recebido." },
+          { label: "Contrato · Zod", note: "O mesmo schema valida o formulário no app e de novo na API." },
+          { label: "API · Next.js", note: "Saldo, totais e status são calculados só aqui, para a tela inicial, as finanças, o relatório e o PDF sempre baterem." },
+          { label: "Banco · PostgreSQL", note: "O app nunca fala com o banco nem com um provedor externo, e não carrega segredo: tudo passa pela API." },
         ],
         arc: [
           ["problema", "Quem chega a um país novo usa o celular na rua, muitas vezes com uma mão e com dados móveis limitados. Precisa saber quanto ganhou e gastou, quem ainda deve e qual prazo de documento vence."],
@@ -220,7 +223,80 @@ export const pt = {
         desc: "Deploy só com aprovação e sem chave estática; migração com ensaio em QA, contagem e checksum e rollback pronto. No Morada, saldo e totais são calculados só no servidor, e o app não carrega segredo.",
       },
     ],
-    methodLink: { label: "como esses hábitos viraram 9 skills", href: "/artigos/metodo-miguel/" },
+    explorer: {
+      title: "Explore o método por tipo de entrega",
+      intro:
+        "Escolha o que precisa ser feito. O método indica a menor sequência de skills (instruções reutilizáveis que eu e os agentes seguimos), a prova para avançar e o que trava a passagem.",
+      tabsLabel: "Tipos de entrega",
+      sequence: "Sequência mínima",
+      proof: "Prova para avançar",
+      blocks: "O que trava a passagem",
+      where: "Onde aparece",
+      skills: {
+        "especificar-e-planejar": "contratos e primeira fatia com aceite",
+        "refatorar-frontend": "base comparável e invariantes",
+        "desenhar-jornadas": "ações preservadas e fluxo testável",
+        "validar-e-versionar": "duas passadas e veredito com evidência",
+        "seguranca-e-integracoes": "fronteiras de acesso e casos de recusa",
+        "implantar-e-pilotar": "ambiente, autorização e caminho de volta",
+        "coordenar-agentes": "papéis, limites e arquivo de retomada",
+      } as Record<SkillId, string>,
+      scenarios: [
+        {
+          id: "frontend",
+          tab: "Mudar um frontend que já existe",
+          skills: ["refatorar-frontend", "validar-e-versionar"],
+          proof:
+            "Uma base comparável e as invariantes definidas antes de mexer. Depois, auditoria responsiva comparando antes e depois, e achados reproduzidos com veredito.",
+          blocks:
+            "Rota ou ação contratada quebrada, conteúdo inacessível, contraste abaixo do acordado ou um check exigido que falhou.",
+          where: [
+            { text: "Este portfólio: cada mudança é comparada à versão de outubro, nas mesmas larguras.", label: "ler no artigo do método", href: "/artigos/metodo-miguel/" },
+            { text: "Vell: o QA reprova sozinho o que não passa em 16 px, 44 px, contraste AA e LCP.", label: "ver o caso da Vell", href: "#vell" },
+          ],
+        },
+        {
+          id: "feature",
+          tab: "Feature nova ou integração com risco",
+          skills: ["especificar-e-planejar", "seguranca-e-integracoes", "desenhar-jornadas"],
+          proof:
+            "O contrato da primeira fatia com aceite claro, as fronteiras de acesso mapeadas e os casos de recusa testados, sem perder nenhuma ação da jornada.",
+          blocks:
+            "Implementação que depende de uma decisão aberta, campo exposto a um papel indevido, efeito externo sem autorização ou sugestão não confirmada gravada como fato.",
+          where: [
+            { text: "EnviaMind: RBAC calculado no servidor, RLS e outbox para ClickUp e ZapSign; no gravador, tarefa só depois de aprovação.", label: "ler sobre IA com prova", href: "/artigos/ia-em-producao-com-prova/" },
+            { text: "Morada: saldo calculado só no servidor, o mesmo schema Zod no app e na API e nenhum segredo no app.", label: "ver o caso do Morada", href: "#morada" },
+          ],
+        },
+        {
+          id: "agents",
+          tab: "Vários agentes em paralelo",
+          skills: ["coordenar-agentes", "validar-e-versionar"],
+          proof:
+            "Papéis e alçadas separados, revisão independente feita por outro modelo e um arquivo de retomada com versão, checks, bloqueios e próximo passo.",
+          blocks:
+            "Duas frentes escrevendo no mesmo arquivo sem dono, ação externa atribuída sem alçada ou revisão sem versão definida.",
+          where: [
+            { text: "Vell: agentes com papéis separados, quem constrói não revisa e quatro pontos de decisão minha.", label: "ver o caso da Vell", href: "#vell" },
+            { text: "Este portfólio: um agente constrói, outro de outra família de modelo revisa, e cada fatia fecha com um arquivo de retomada.", label: "ler no artigo do método", href: "/artigos/metodo-miguel/" },
+          ],
+        },
+        {
+          id: "release",
+          tab: "Subir para produção ou abrir piloto",
+          skills: ["implantar-e-pilotar", "validar-e-versionar"],
+          proof:
+            "Ensaio em homologação ou QA, autorização para promover, conferência da versão que está sendo servida e rollback pronto.",
+          blocks:
+            "Promoção sem autorização, versão servida diferente da conferida, rota essencial quebrada ou mudança que pode perder dados sem caminho de recuperação.",
+          where: [
+            { text: "Hub de RH: ensaio completo em QA, contagem e checksum e cutover de cerca de 45 minutos com rollback pronto.", label: "ler o artigo da migração", href: "/artigos/migracao-cloud-run/" },
+            { text: "Morada: beta público com build no TestFlight desde 26/10/2026 e os primeiros testadores de fora.", label: "ver o caso do Morada", href: "#morada" },
+          ],
+        },
+      ],
+    },
+    methodLink: { label: "ler o artigo completo sobre as 9 skills", href: "/artigos/metodo-miguel/" },
   },
   projects: {
     eyebrow: "Projetos",

@@ -109,6 +109,8 @@ export const es: Messages = {
       fora: "Lo que quedó fuera",
       resultado: "Dónde está",
     },
+    stepOf: "etapa {n} de {total}",
+    flowHint: "Elige una etapa para ver qué ocurre en ella.",
     items: [
       {
         slug: "vell",
@@ -116,16 +118,17 @@ export const es: Messages = {
         intro:
           "Cada vista previa de sitio pasa por el mismo flujo, con un equipo de agentes de IA y cuatro puntos en los que decido yo. Nada sale 100 % automático.",
         flowLabel: "el flujo de una vista previa",
+        flowStart: 1,
         flow: [
-          { label: "Investigación y dossier" },
-          { label: "Objetivo y dirección", mine: true },
-          { label: "Construcción" },
-          { label: "Borrador", mine: true },
-          { label: "QA automático" },
-          { label: "Revisión independiente" },
-          { label: "Versión final", mine: true },
-          { label: "Publicación" },
-          { label: "Envío", mine: true },
+          { label: "Investigación y dossier", note: "La investigación arma el dossier del negocio. Precios, calificaciones, testimonios, teléfonos y horarios solo entran con fuente." },
+          { label: "Objetivo y dirección", mine: true, note: "Apruebo el objetivo y la dirección antes de construir nada. Un rumbo equivocado aquí se repite en todas las etapas siguientes." },
+          { label: "Construcción", note: "Un agente construye la vista previa siguiendo el único archivo de reglas que todos los agentes leen antes de empezar." },
+          { label: "Borrador", mine: true, note: "Reviso el borrador antes del QA y de la revisión. Corregir el rumbo aquí cuesta menos que después." },
+          { label: "QA automático", note: "Rechaza por sí solo lo que no cumpla texto de 16 px, áreas táctiles de 44 px, contraste AA y LCP por debajo de 2,5 s." },
+          { label: "Revisión independiente", note: "Otro agente revisa, porque quien construye no revisa. Califica cada criterio y solo aprueba con todos en 8,5 o más." },
+          { label: "Versión final", mine: true, note: "Apruebo la versión final. Cada rechazo mío se convierte en una línea nueva del archivo de reglas." },
+          { label: "Publicación", note: "La vista previa se publica con noindex: queda fuera de los buscadores y la abre quien tiene el enlace." },
+          { label: "Envío", mine: true, note: "Es el único paso que llega a alguien externo, y ninguna vista previa sale sin mi aprobación." },
         ],
         arc: [
           ["problema", "Hacer una vista previa de sitio a medida para cada negocio, lo bastante rápido para enviarla en el primer contacto y sin cara de plantilla."],
@@ -146,11 +149,11 @@ export const es: Messages = {
           "En beta pública. Dinero, documentos y plazos para quien vive en un país nuevo. Producto propio: aplicación, API, base de datos y puesta en producción, en portugués, español e inglés.",
         flowLabel: "las capas de la app",
         flow: [
-          { label: "App · Expo" },
-          { label: "Caché · TanStack Query" },
-          { label: "Contrato · Zod" },
-          { label: "API · Next.js" },
-          { label: "Base de datos · PostgreSQL" },
+          { label: "App · Expo", note: "Una app nativa. Solo ella puede recordar un plazo con la app cerrada, y por eso la v1 no tiene versión web." },
+          { label: "Caché · TanStack Query", note: "Guarda la última lectura: con mala conexión, la app muestra lo que ya había recibido." },
+          { label: "Contrato · Zod", note: "El mismo esquema valida el formulario en la app y otra vez en la API." },
+          { label: "API · Next.js", note: "El saldo, los totales y los estados se calculan solo aquí, para que la pantalla de inicio, las finanzas, el informe y el PDF siempre coincidan." },
+          { label: "Base de datos · PostgreSQL", note: "La app nunca habla con la base de datos ni con un proveedor externo, y no guarda secretos: todo pasa por la API." },
         ],
         arc: [
           ["problema", "Quien acaba de llegar a un país nuevo usa el teléfono en la calle, muchas veces con una sola mano y con datos móviles limitados. Necesita saber cuánto ganó y gastó, quién todavía le debe y qué plazo de documento está por vencer."],
@@ -211,7 +214,80 @@ export const es: Messages = {
         desc: "Despliegue solo con aprobación y sin clave fija; migraciones con ensayo en QA, conteo y checksum y reversión lista. En Morada, el saldo y los totales se calculan solo en el servidor, y la app no guarda secretos.",
       },
     ],
-    methodLink: { label: "cómo estos hábitos se convirtieron en 9 skills", href: "/artigos/metodo-miguel/es/" },
+    explorer: {
+      title: "Explora el método por tipo de entrega",
+      intro:
+        "Elige lo que hay que hacer. El método indica la secuencia más corta de skills (instrucciones reutilizables que sigo junto con los agentes), la prueba para avanzar y lo que frena el traspaso.",
+      tabsLabel: "Tipos de entrega",
+      sequence: "Secuencia mínima",
+      proof: "Prueba para avanzar",
+      blocks: "Lo que frena el traspaso",
+      where: "Dónde aparece",
+      skills: {
+        "especificar-e-planejar": "contratos y una primera entrega parcial con aceptación",
+        "refatorar-frontend": "base comparable e invariantes",
+        "desenhar-jornadas": "acciones preservadas y un flujo que se puede probar",
+        "validar-e-versionar": "dos pasadas y un veredicto con evidencia",
+        "seguranca-e-integracoes": "límites de acceso y casos de rechazo",
+        "implantar-e-pilotar": "entorno, autorización y camino de vuelta",
+        "coordenar-agentes": "roles, límites y archivo de retomada",
+      },
+      scenarios: [
+        {
+          id: "frontend",
+          tab: "Cambiar un frontend que ya existe",
+          skills: ["refatorar-frontend", "validar-e-versionar"],
+          proof:
+            "Una base comparable y las invariantes definidas antes de tocar nada. Después, una auditoría responsiva que compara el antes y el después, con hallazgos reproducidos y un veredicto.",
+          blocks:
+            "Una ruta o acción contratada que se rompe, contenido inaccesible, contraste por debajo de lo acordado o una verificación exigida que falló.",
+          where: [
+            { text: "Este portafolio: cada cambio se compara con la versión de octubre, en los mismos anchos de pantalla.", label: "leer en el artículo del método", href: "/artigos/metodo-miguel/es/" },
+            { text: "Vell: el QA rechaza por sí solo lo que no cumple 16 px, 44 px, contraste AA y LCP.", label: "ver el caso de Vell", href: "#vell" },
+          ],
+        },
+        {
+          id: "feature",
+          tab: "Funcionalidad nueva o integración con riesgo",
+          skills: ["especificar-e-planejar", "seguranca-e-integracoes", "desenhar-jornadas"],
+          proof:
+            "El contrato de la primera entrega parcial con una aceptación clara, los límites de acceso mapeados y los casos de rechazo probados, sin perder ninguna acción del recorrido.",
+          blocks:
+            "Un desarrollo que depende de una decisión abierta, un campo expuesto a un rol indebido, un efecto externo sin autorización o una sugerencia no confirmada guardada como un hecho.",
+          where: [
+            { text: "EnviaMind: RBAC calculado en el servidor, RLS y outbox para ClickUp y ZapSign; en el grabador, la tarea solo se crea después de la aprobación.", label: "leer sobre IA con pruebas", href: "/artigos/ia-em-producao-com-prova/es/" },
+            { text: "Morada: el saldo se calcula solo en el servidor, el mismo esquema Zod valida en la app y en la API, y la app no guarda secretos.", label: "ver el caso de Morada", href: "#morada" },
+          ],
+        },
+        {
+          id: "agents",
+          tab: "Varios agentes en paralelo",
+          skills: ["coordenar-agentes", "validar-e-versionar"],
+          proof:
+            "Roles y responsabilidades separados, una revisión independiente hecha por otro modelo y un archivo de retomada con la versión, las verificaciones, los bloqueos y el próximo paso.",
+          blocks:
+            "Dos frentes que escriben en el mismo archivo sin responsable, una acción externa asignada sin autoridad o una revisión sin versión definida.",
+          where: [
+            { text: "Vell: agentes con roles separados, quien construye no revisa y hay cuatro puntos en los que decido yo.", label: "ver el caso de Vell", href: "#vell" },
+            { text: "Este portafolio: un agente construye, otro de otra familia de modelos revisa, y cada entrega cierra con un archivo de retomada.", label: "leer en el artículo del método", href: "/artigos/metodo-miguel/es/" },
+          ],
+        },
+        {
+          id: "release",
+          tab: "Salir a producción o abrir un piloto",
+          skills: ["implantar-e-pilotar", "validar-e-versionar"],
+          proof:
+            "Un ensayo en homologación o QA, la autorización para promover, la verificación de la versión que realmente se sirve y la reversión lista.",
+          blocks:
+            "Una promoción sin autorización, una versión servida distinta de la verificada, una ruta esencial rota o un cambio que puede perder datos sin camino de recuperación.",
+          where: [
+            { text: "Hub de RR. HH.: ensayo completo en QA, conteo y checksum y un corte de unos 45 minutos con la reversión lista.", label: "leer el artículo de la migración", href: "/artigos/migracao-cloud-run/es/" },
+            { text: "Morada: beta pública con versión de prueba en TestFlight desde el 26/10/2026 y los primeros usuarios de prueba externos.", label: "ver el caso de Morada", href: "#morada" },
+          ],
+        },
+      ],
+    },
+    methodLink: { label: "leer el artículo completo sobre las 9 skills", href: "/artigos/metodo-miguel/es/" },
   },
   projects: {
     eyebrow: "Proyectos",

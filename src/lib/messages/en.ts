@@ -107,6 +107,8 @@ export const en: Messages = {
       fora: "What was left out",
       resultado: "Where it stands",
     },
+    stepOf: "step {n} of {total}",
+    flowHint: "Pick a step to see what happens in it.",
     items: [
       {
         slug: "vell",
@@ -114,16 +116,17 @@ export const en: Messages = {
         intro:
           "Every website preview goes through the same flow, with a team of AI agents and four points where I decide. Nothing ships 100% automatically.",
         flowLabel: "the flow of a preview",
+        flowStart: 1,
         flow: [
-          { label: "Research and dossier" },
-          { label: "Target and direction", mine: true },
-          { label: "Build" },
-          { label: "Draft", mine: true },
-          { label: "Automated QA" },
-          { label: "Independent review" },
-          { label: "Final version", mine: true },
-          { label: "Publishing" },
-          { label: "Sending", mine: true },
+          { label: "Research and dossier", note: "Research builds the business dossier. Prices, ratings, testimonials, phone numbers and hours only go in with a source." },
+          { label: "Target and direction", mine: true, note: "I approve the target and the direction before anything is built. A wrong course here repeats in every step after it." },
+          { label: "Build", note: "An agent builds the preview following the single rules file every agent reads before starting." },
+          { label: "Draft", mine: true, note: "I look at the draft before QA and review. Changing course here costs less than later." },
+          { label: "Automated QA", note: "It rejects on its own anything that fails 16 px text, 44 px targets, AA contrast and LCP under 2.5 s." },
+          { label: "Independent review", note: "Another agent reviews, because whoever builds doesn't review. It scores each criterion and only approves with all of them at 8.5 or above." },
+          { label: "Final version", mine: true, note: "I approve the final version. Each of my rejections becomes a new line in the rules file." },
+          { label: "Publishing", note: "The preview goes live with noindex: it stays out of search and opens for anyone with the link." },
+          { label: "Sending", mine: true, note: "It's the only step that reaches someone outside, and no preview goes out without my approval." },
         ],
         arc: [
           ["problema", "Make a custom website preview for each business, fast enough to go with the first contact and without looking like a template."],
@@ -144,11 +147,11 @@ export const en: Messages = {
           "In public beta. Money, documents and deadlines for people living in a new country. My own product: app, API, database and deploy, in Portuguese, Spanish and English.",
         flowLabel: "the app's layers",
         flow: [
-          { label: "App · Expo" },
-          { label: "Cache · TanStack Query" },
-          { label: "Contract · Zod" },
-          { label: "API · Next.js" },
-          { label: "Database · PostgreSQL" },
+          { label: "App · Expo", note: "A native app. Only the native app can remind you of a deadline while it's closed, which is why v1 has no web version." },
+          { label: "Cache · TanStack Query", note: "It keeps the last reading: on a bad network, the app shows what it already had." },
+          { label: "Contract · Zod", note: "The same schema validates the form in the app and again in the API." },
+          { label: "API · Next.js", note: "Balance, totals and status are computed only here, so the home screen, finances, report and PDF always match." },
+          { label: "Database · PostgreSQL", note: "The app never talks to the database or an external provider and carries no secrets: everything goes through the API." },
         ],
         arc: [
           ["problema", "People who just arrived in a new country use their phone on the street, often one-handed and on limited mobile data. They need to know how much they earned and spent, who still owes them and which document deadline is coming up."],
@@ -209,7 +212,80 @@ export const en: Messages = {
         desc: "Deploys only with approval and no static key; migrations with a rehearsal in QA, row counts and checksums and rollback ready. In Morada, balance and totals are computed only on the server, and the app carries no secrets.",
       },
     ],
-    methodLink: { label: "how these habits became 9 skills", href: "/artigos/metodo-miguel/en/" },
+    explorer: {
+      title: "Explore the method by type of delivery",
+      intro:
+        "Pick what needs to be done. The method shows the shortest sequence of skills (reusable instructions the agents and I follow), the proof needed to move on and what blocks the handoff.",
+      tabsLabel: "Types of delivery",
+      sequence: "Minimum sequence",
+      proof: "Proof to move on",
+      blocks: "What blocks the handoff",
+      where: "Where it shows up",
+      skills: {
+        "especificar-e-planejar": "contracts and a first slice with acceptance",
+        "refatorar-frontend": "comparable baseline and invariants",
+        "desenhar-jornadas": "preserved actions and a testable flow",
+        "validar-e-versionar": "two passes and a verdict with evidence",
+        "seguranca-e-integracoes": "access boundaries and refusal cases",
+        "implantar-e-pilotar": "environment, authorization and a way back",
+        "coordenar-agentes": "roles, limits and a resume file",
+      },
+      scenarios: [
+        {
+          id: "frontend",
+          tab: "Change an existing frontend",
+          skills: ["refatorar-frontend", "validar-e-versionar"],
+          proof:
+            "A comparable baseline and the invariants defined before touching anything. Then a responsive audit comparing before and after, with reproduced findings and a verdict.",
+          blocks:
+            "A broken route or contracted action, inaccessible content, contrast below the agreed level or a required check that failed.",
+          where: [
+            { text: "This portfolio: every change is compared to the October version, at the same widths.", label: "read it in the method article", href: "/artigos/metodo-miguel/en/" },
+            { text: "Vell: QA rejects on its own anything that fails 16 px, 44 px, AA contrast and LCP.", label: "see the Vell case", href: "#vell" },
+          ],
+        },
+        {
+          id: "feature",
+          tab: "New feature or risky integration",
+          skills: ["especificar-e-planejar", "seguranca-e-integracoes", "desenhar-jornadas"],
+          proof:
+            "The first slice's contract with clear acceptance, mapped access boundaries and tested refusal cases, without losing any action from the journey.",
+          blocks:
+            "Work that depends on an open decision, a field exposed to the wrong role, an external effect without authorization or an unconfirmed suggestion saved as fact.",
+          where: [
+            { text: "EnviaMind: server-side RBAC, RLS and an outbox for ClickUp and ZapSign; in the recorder, a task only after approval.", label: "read about AI with proof", href: "/artigos/ia-em-producao-com-prova/en/" },
+            { text: "Morada: balance computed only on the server, the same Zod schema in the app and the API, and no secrets in the app.", label: "see the Morada case", href: "#morada" },
+          ],
+        },
+        {
+          id: "agents",
+          tab: "Several agents in parallel",
+          skills: ["coordenar-agentes", "validar-e-versionar"],
+          proof:
+            "Separate roles and authority, an independent review by another model and a resume file with the version, checks, blockers and next step.",
+          blocks:
+            "Two workstreams writing to the same file with no owner, an external action assigned without authority or a review with no defined version.",
+          where: [
+            { text: "Vell: agents with separate roles, whoever builds doesn't review, and four points where I decide.", label: "see the Vell case", href: "#vell" },
+            { text: "This portfolio: one agent builds, another from a different model family reviews, and each slice closes with a resume file.", label: "read it in the method article", href: "/artigos/metodo-miguel/en/" },
+          ],
+        },
+        {
+          id: "release",
+          tab: "Ship to production or open a pilot",
+          skills: ["implantar-e-pilotar", "validar-e-versionar"],
+          proof:
+            "A rehearsal in staging or QA, authorization to promote, a check of the version actually being served and rollback ready.",
+          blocks:
+            "Promotion without authorization, a served version that differs from the checked one, a broken essential route or a change that can lose data with no recovery path.",
+          where: [
+            { text: "HR Hub: a full rehearsal in QA, row counts and checksums, and a cutover of about 45 minutes with rollback ready.", label: "read the migration article", href: "/artigos/migracao-cloud-run/en/" },
+            { text: "Morada: public beta with a TestFlight build since 10/26/2026 and the first outside testers.", label: "see the Morada case", href: "#morada" },
+          ],
+        },
+      ],
+    },
+    methodLink: { label: "read the full article on the 9 skills", href: "/artigos/metodo-miguel/en/" },
   },
   projects: {
     eyebrow: "Projects",

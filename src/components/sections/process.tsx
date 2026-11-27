@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react"
 import { SectionHeading } from "@/components/section-heading"
 import { Reveal } from "@/components/reveal"
+import { MethodExplorer } from "@/components/method-explorer"
 import { useI18n } from "@/lib/i18n"
 
 export function Process() {
@@ -23,6 +24,10 @@ export function Process() {
             </li>
           ))}
         </ul>
+
+        <Reveal>
+          <MethodExplorer />
+        </Reveal>
 
         <Reveal>
           <a
