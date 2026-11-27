@@ -69,7 +69,7 @@
           <div><dt>Secret Manager</dt><dd>Senhas e chaves ficam fora do código e fora de variáveis soltas do pipeline. O serviço lê o segredo quando precisa, e o acesso a ele tem permissão própria.</dd></div>
           <div><dt>Load Balancer e Cloud DNS</dt><dd>A entrada pública fica num ponto só, e o DNS também é código. Quem muda o endereço do sistema muda um arquivo revisado, não um painel.</dd></div>
         </dl>
-        <p>Com tudo em Terraform, a infraestrutura entra no mesmo fluxo de revisão do código da aplicação. Isso importa para a virada: um ensaio em QA só serve de prova se der para dizer o que muda entre QA e produção, e com a infraestrutura escrita essa diferença aparece no diff.</p>
+        <p>Com tudo em Terraform, a infraestrutura entra no mesmo fluxo de revisão do código da aplicação. Isso ajuda na virada: com a infraestrutura escrita, comparar a configuração declarada de QA e de produção vira leitura de código. Essa comparação mostra o que foi declarado diferente. Ela não substitui conferir o ambiente que está de fato rodando.</p>
 
         <h2>Deploy sem chave estática e com aprovação</h2>
         <p>O CI/CD roda no GitHub Actions e se autentica no Google Cloud por Workload Identity Federation. A cada execução, o GitHub emite um token de curta duração, e o Google troca esse token por uma credencial temporária com as permissões daquele pipeline. Não existe arquivo JSON de conta de serviço guardado como segredo. Sem chave fixa, não há chave para vazar, para girar de tempos em tempos ou para esquecer num fork.</p>
@@ -84,9 +84,9 @@
           <li><span>Rollback pronto</span></li>
         </ol>
         <h3>1. Ensaio completo em QA</h3>
-        <p>A migração inteira roda antes num ambiente de QA, do começo ao fim, com os mesmos passos que vão rodar em produção. O ensaio é onde o erro ainda não custa nada. É também onde dá para saber, antes, quanto tempo a virada pede. Sem ensaio, a duração da janela de manutenção vira um palpite.</p>
+        <p>A migração inteira roda antes num ambiente de QA, do começo ao fim, com os mesmos passos que vão rodar em produção. O ensaio permite encontrar erros antes de eles afetarem a produção. É também onde dá para saber, antes, quanto tempo a virada pede. Sem ensaio, a duração da janela de manutenção vira um palpite.</p>
         <h3>2. Validação por contagem e checksum</h3>
-        <p>A contagem de registros pega o que falta ou o que sobrou. O checksum pega o que chegou alterado mesmo com a contagem certa, como um campo com outra codificação de caracteres ou um valor arredondado. Juntas, as duas respondem à pergunta que decide o fim da virada: o que está no destino é o que estava na origem?</p>
+        <p>A contagem de registros pega o que falta ou o que sobrou. O checksum pega o que chegou alterado mesmo com a contagem certa, como um campo com outra codificação de caracteres ou um valor arredondado. Juntas, as duas ajudam a responder à pergunta que decide o fim da virada: o que está no destino é o que estava na origem?</p>
         <p>O critério precisa estar escrito antes de a virada começar. Decidir na hora se uma diferença é aceitável, com o sistema parado e gente esperando, é exatamente a decisão que o ensaio existe para evitar.</p>
         <h3>3. Cutover de cerca de 45 minutos</h3>
         <p>A virada em produção levou cerca de 45 minutos, seguindo os passos que já tinham rodado no ensaio.</p>
@@ -94,7 +94,7 @@
         <p>O caminho de volta estava preparado antes de a virada começar. Um rollback que só é pensado quando algo dá errado, na prática, não existe: alguém vai improvisar com o sistema parado.</p>
 
         <h2>O que esse protocolo não prova</h2>
-        <p>Contagem e checksum provam que os dados chegaram iguais. Não provam que a aplicação se comporta igual no ambiente novo. Isso depende dos testes da própria aplicação, e o ensaio em QA só cobre o que o QA reproduz. Se o QA não tem o volume nem as esquisitices do dado real, o ensaio também não tem.</p>
+        <p>Contagem e checksum ajudam a verificar a integridade dos dados comparados, e a força dessa verificação depende do que entra na comparação. Elas não provam que a aplicação se comporta igual no ambiente novo. Isso depende dos testes da própria aplicação, e o ensaio em QA só cobre o que o QA reproduz. Se o QA não tem o volume nem as esquisitices do dado real, o ensaio também não tem.</p>
         <p>Os 45 minutos valem para esta virada, com este banco. Não são uma regra para a próxima migração. O que dá para reaproveitar é o protocolo: ensaiar inteiro, escrever o critério de conferência antes e ter a volta pronta.</p>
 
         <h2>Depois da migração</h2>

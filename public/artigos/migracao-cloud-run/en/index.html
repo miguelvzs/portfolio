@@ -69,7 +69,7 @@
           <div><dt>Secret Manager</dt><dd>Passwords and keys stay out of the code and out of loose pipeline variables. The service reads a secret when it needs it, and access to that secret has its own permission.</dd></div>
           <div><dt>Load Balancer and Cloud DNS</dt><dd>Public traffic enters through a single point, and DNS is code too. Changing the system's address means changing a reviewed file, not clicking through a console.</dd></div>
         </dl>
-        <p>With everything in Terraform, infrastructure goes through the same review flow as application code. That matters for the cutover: a QA rehearsal only counts as evidence if you can say what differs between QA and production, and with the infrastructure written down, that difference shows up in the diff.</p>
+        <p>With everything in Terraform, infrastructure goes through the same review flow as application code. That helps with the cutover: with the infrastructure written down, comparing the declared configuration of QA and production becomes a matter of reading code. That comparison shows what was declared differently. It doesn't replace checking the environment that is actually running.</p>
 
         <h2>Deploys with no static key, and with approval</h2>
         <p>CI/CD runs on GitHub Actions and authenticates to Google Cloud through Workload Identity Federation. On each run, GitHub issues a short-lived token, and Google exchanges it for a temporary credential with that pipeline's permissions. There's no service account JSON file stored as a secret. With no long-lived key, there's no key to leak, to rotate every few months or to forget in a fork.</p>
@@ -84,9 +84,9 @@
           <li><span>Rollback ready</span></li>
         </ol>
         <h3>1. Full rehearsal in QA</h3>
-        <p>The whole migration runs first in a QA environment, start to finish, with the same steps that will run in production. The rehearsal is where a mistake still costs nothing. It's also where you find out, ahead of time, how long the cutover takes. Without it, the length of the maintenance window is a guess.</p>
+        <p>The whole migration runs first in a QA environment, start to finish, with the same steps that will run in production. The rehearsal makes it possible to find mistakes before they affect production. It's also where you find out, ahead of time, how long the cutover takes. Without it, the length of the maintenance window is a guess.</p>
         <h3>2. Validation by row counts and checksums</h3>
-        <p>Row counts catch what's missing or extra. Checksums catch what arrived changed even when the count is right, like a field in a different character encoding or a rounded value. Together they answer the question that decides when the cutover is done: is what's in the target what was in the source?</p>
+        <p>Row counts catch what's missing or extra. Checksums catch what arrived changed even when the count is right, like a field in a different character encoding or a rounded value. Together they help answer the question that decides when the cutover is done: is what's in the target what was in the source?</p>
         <p>The acceptance criteria have to be written down before the cutover starts. Deciding on the spot whether a difference is acceptable, with the system down and people waiting, is exactly the decision the rehearsal exists to avoid.</p>
         <h3>3. A cutover of about 45 minutes</h3>
         <p>The production cutover took about 45 minutes, following the steps that had already run in the rehearsal.</p>
@@ -94,7 +94,7 @@
         <p>The way back was prepared before the cutover began. A rollback that only gets thought about once something breaks doesn't really exist: someone ends up improvising while the system is down.</p>
 
         <h2>What this protocol doesn't prove</h2>
-        <p>Row counts and checksums prove the data arrived intact. They don't prove the application behaves the same in the new environment. That depends on the application's own tests, and the QA rehearsal only covers what QA reproduces. If QA doesn't have the volume or the quirks of real data, neither does the rehearsal.</p>
+        <p>Row counts and checksums help verify the integrity of the data being compared, and how strong that check is depends on what goes into the comparison. They don't prove the application behaves the same in the new environment. That depends on the application's own tests, and the QA rehearsal only covers what QA reproduces. If QA doesn't have the volume or the quirks of real data, neither does the rehearsal.</p>
         <p>The 45 minutes apply to this cutover, with this database. They're not a rule for the next migration. What carries over is the protocol: rehearse the whole thing, write the checks before you start and have the way back ready.</p>
 
         <h2>After the migration</h2>

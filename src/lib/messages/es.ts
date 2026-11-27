@@ -332,7 +332,7 @@ export const es: Messages = {
         href: "/artigos/migracao-cloud-run/es/",
       },
       {
-        title: "IA en producción con pruebas: anclas, benchmarks y compuertas humanas",
+        title: "IA en producción con pruebas: anclas, benchmarks y puntos de aprobación humana",
         summary:
           "Cómo la salida de un modelo solo se convierte en acción con pruebas: un contrato en Zod, el fragmento de origen y la aprobación humana en el grabador de reuniones, el benchmark que bajó la tasa de error de palabras del 13,4 % al 7,6 % y la regla de Vell de que quien construye no revisa.",
         href: "/artigos/ia-em-producao-com-prova/es/",

@@ -69,11 +69,11 @@
           <div><dt>Secret Manager</dt><dd>Las contraseñas y claves quedan fuera del código y fuera de variables sueltas del pipeline. El servicio lee el secreto cuando lo necesita, y el acceso a ese secreto tiene su propio permiso.</dd></div>
           <div><dt>Load Balancer y Cloud DNS</dt><dd>La entrada pública está en un solo punto, y el DNS también es código. Cambiar la dirección del sistema es cambiar un archivo revisado, no hacer clic en un panel.</dd></div>
         </dl>
-        <p>Con todo en Terraform, la infraestructura pasa por el mismo flujo de revisión que el código de la aplicación. Eso importa para el corte: un ensayo en QA solo sirve como prueba si se puede decir qué cambia entre QA y producción, y con la infraestructura escrita esa diferencia aparece en el diff.</p>
+        <p>Con todo en Terraform, la infraestructura pasa por el mismo flujo de revisión que el código de la aplicación. Eso ayuda en el corte: con la infraestructura escrita, comparar la configuración declarada de QA y de producción se vuelve una lectura de código. Esa comparación muestra lo que se declaró distinto. No reemplaza verificar el entorno que está funcionando de verdad.</p>
 
         <h2>Despliegue sin clave fija y con aprobación</h2>
         <p>El CI/CD corre en GitHub Actions y se autentica en Google Cloud con Workload Identity Federation. En cada ejecución, GitHub emite un token de corta duración, y Google lo cambia por una credencial temporal con los permisos de ese pipeline. No hay ningún archivo JSON de cuenta de servicio guardado como secreto. Sin clave fija, no hay clave que se filtre, que haya que rotar de vez en cuando o que quede olvidada en un fork.</p>
-        <p>El pipeline también ejecuta detección de secretos, y el despliegue a producción solo sale con aprobación. Esa compuerta separa dos cosas que suelen confundirse: un código aprobado en revisión y la autorización para cambiar producción. La fusión de la rama prueba lo primero. Lo segundo es una decisión aparte, que toma una persona.</p>
+        <p>El pipeline también ejecuta detección de secretos, y el despliegue a producción solo sale con aprobación. Ese punto de aprobación separa dos cosas que suelen confundirse: un código aprobado en revisión y la autorización para cambiar producción. La fusión de la rama prueba lo primero. Lo segundo es una decisión aparte, que toma una persona.</p>
 
         <h2>El protocolo del corte</h2>
         <p class="flow-label">el corte, en orden</p>
@@ -84,9 +84,9 @@
           <li><span>Reversión lista</span></li>
         </ol>
         <h3>1. Ensayo completo en QA</h3>
-        <p>La migración entera corre antes en un entorno de QA, de principio a fin, con los mismos pasos que van a correr en producción. El ensayo es el lugar donde un error todavía no cuesta nada. También es donde se sabe, de antemano, cuánto tiempo pide el corte. Sin ensayo, la duración de la ventana de mantenimiento es una suposición.</p>
+        <p>La migración entera corre antes en un entorno de QA, de principio a fin, con los mismos pasos que van a correr en producción. El ensayo permite encontrar errores antes de que afecten a producción. También es donde se sabe, de antemano, cuánto tiempo pide el corte. Sin ensayo, la duración de la ventana de mantenimiento es una suposición.</p>
         <h3>2. Validación por conteo y checksum</h3>
-        <p>El conteo de registros detecta lo que falta o lo que sobra. El checksum detecta lo que llegó alterado aunque el conteo coincida, como un campo con otra codificación de caracteres o un valor redondeado. Juntos responden la pregunta que define el final del corte: ¿lo que está en el destino es lo que estaba en el origen?</p>
+        <p>El conteo de registros detecta lo que falta o lo que sobra. El checksum detecta lo que llegó alterado aunque el conteo coincida, como un campo con otra codificación de caracteres o un valor redondeado. Juntos ayudan a responder la pregunta que define el final del corte: ¿lo que está en el destino es lo que estaba en el origen?</p>
         <p>El criterio tiene que estar escrito antes de empezar. Decidir en el momento si una diferencia es aceptable, con el sistema detenido y gente esperando, es justamente la decisión que el ensayo existe para evitar.</p>
         <h3>3. Un corte de unos 45 minutos</h3>
         <p>El corte en producción duró unos 45 minutos, siguiendo los pasos que ya se habían ejecutado en el ensayo.</p>
@@ -94,7 +94,7 @@
         <p>El camino de vuelta estaba preparado antes de que empezara el corte. Una reversión en la que solo se piensa cuando algo falla, en la práctica, no existe: alguien termina improvisando con el sistema detenido.</p>
 
         <h2>Lo que este protocolo no prueba</h2>
-        <p>El conteo y el checksum prueban que los datos llegaron iguales. No prueban que la aplicación se comporte igual en el entorno nuevo. Eso depende de las pruebas de la propia aplicación, y el ensayo en QA solo cubre lo que QA reproduce. Si QA no tiene el volumen ni las rarezas de los datos reales, el ensayo tampoco.</p>
+        <p>El conteo y el checksum ayudan a verificar la integridad de los datos comparados, y la solidez de esa verificación depende de lo que entra en la comparación. No prueban que la aplicación se comporte igual en el entorno nuevo. Eso depende de las pruebas de la propia aplicación, y el ensayo en QA solo cubre lo que QA reproduce. Si QA no tiene el volumen ni las rarezas de los datos reales, el ensayo tampoco.</p>
         <p>Los 45 minutos valen para este corte, con esta base de datos. No son una regla para la próxima migración. Lo que sí se puede reutilizar es el protocolo: ensayar todo, escribir la verificación antes de empezar y tener lista la vuelta.</p>
 
         <h2>Después de la migración</h2>
@@ -107,7 +107,7 @@
       <nav class="more" aria-labelledby="mais">
         <h2 id="mais">Otros artículos</h2>
         <ul>
-          <li><a href="/artigos/ia-em-producao-com-prova/es/">IA en producción con pruebas: anclas, benchmarks y compuertas humanas</a></li>
+          <li><a href="/artigos/ia-em-producao-com-prova/es/">IA en producción con pruebas: anclas, benchmarks y puntos de aprobación humana</a></li>
           <li><a href="/artigos/metodo-miguel/es/">Método Miguel: 9 skills reutilizables entre EnviaMind, Vell y Morada</a></li>
         </ul>
       </nav>

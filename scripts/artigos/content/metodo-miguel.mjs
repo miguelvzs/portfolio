@@ -5,13 +5,13 @@ export default {
   pt: {
     title: "Método Miguel: 9 skills reutilizáveis entre EnviaMind, Vell e Morada",
     description:
-      "Nove skills que eu e os agentes com quem trabalho seguimos: como escolher a menor combinação útil de métodos, exigir prova para passar de fase e separar o observado do inferido e do decidido.",
+      "Nove skills, instruções reutilizáveis que eu e os agentes com quem trabalho seguimos: como escolher a menor combinação útil de métodos, exigir prova para passar de fase e separar o observado do inferido e do decidido.",
     ogDescription:
       "Como escolher a menor combinação útil de métodos, exigir prova para passar de fase e retomar trabalho sem perder o fio.",
     date: "novembro de 2026",
     isoDate: "2026-11-27",
     lead:
-      "No EnviaMind, na Vell e no Morada apareceram os mesmos tropeços: começar sem contrato, mudar uma tela sem ter com o que comparar, publicar sem saber como voltar. Escrevi o que funcionou como nove skills, instruções curtas que eu e os agentes de IA com quem trabalho seguimos. Uma delas, a metodo-miguel, decide quais das outras oito entram em cada entrega.",
+      "No EnviaMind, na Vell e no Morada apareceram os mesmos tropeços: começar sem contrato, mudar uma tela sem ter com o que comparar, publicar sem saber como voltar. Escrevi o que funcionou como nove skills. Uma skill é uma instrução escrita e reutilizável: diz quando usar um método, em que ordem trabalhar e que prova exigir. Eu e os agentes de IA com quem trabalho seguimos as mesmas. Uma delas, a metodo-miguel, decide quais das outras oito entram em cada entrega.",
     body: `
 <h2>O problema</h2>
 <p>Existem dois jeitos de errar com método. O primeiro é não ter nenhum, e cada projeto reinventa a ordem das coisas. O segundo é aplicar todos sempre: uma correção de texto passa por especificação, piloto e revisão em duas passadas, e o processo pesa mais do que a entrega.</p>
@@ -76,13 +76,13 @@ export default {
   en: {
     title: "The Miguel Method: 9 reusable skills across EnviaMind, Vell and Morada",
     description:
-      "Nine skills that I and the AI agents I work with follow: how to pick the smallest useful combination of methods, require proof before moving to the next phase and keep what was observed apart from what was inferred or decided.",
+      "Nine skills, reusable instructions that I and the AI agents I work with follow: how to pick the smallest useful combination of methods, require proof before moving to the next phase and keep what was observed apart from what was inferred or decided.",
     ogDescription:
       "How to pick the smallest useful combination of methods, require proof before moving on and resume work without losing the thread.",
     date: "November 2026",
     isoDate: "2026-11-27",
     lead:
-      "EnviaMind, Vell and Morada kept tripping over the same things: starting without a contract, changing a screen with nothing to compare it to, shipping without knowing how to roll back. I wrote down what worked as nine skills, short instructions that I and the AI agents I work with follow. One of them, metodo-miguel, decides which of the other eight go into each delivery.",
+      "EnviaMind, Vell and Morada kept tripping over the same things: starting without a contract, changing a screen with nothing to compare it to, shipping without knowing how to roll back. I wrote down what worked as nine skills. A skill is a written, reusable instruction: it says when to use a method, in what order to work and what proof to require. The AI agents I work with and I follow the same ones. One of them, metodo-miguel, decides which of the other eight go into each delivery.",
     body: `
 <h2>The problem</h2>
 <p>There are two ways to get method wrong. The first is having none, so every project reinvents the order of things. The second is applying all of them every time: a copy fix goes through a spec, a pilot and a two-pass review, and the process weighs more than the delivery.</p>
@@ -147,13 +147,13 @@ export default {
   es: {
     title: "Método Miguel: 9 skills reutilizables entre EnviaMind, Vell y Morada",
     description:
-      "Nueve skills que sigo junto con los agentes de IA con los que trabajo: cómo elegir la menor combinación útil de métodos, exigir pruebas para pasar de fase y separar lo observado de lo inferido y lo decidido.",
+      "Nueve skills, instrucciones reutilizables que sigo junto con los agentes de IA con los que trabajo: cómo elegir la menor combinación útil de métodos, exigir pruebas para pasar de fase y separar lo observado de lo inferido y lo decidido.",
     ogDescription:
       "Cómo elegir la menor combinación útil de métodos, exigir pruebas para pasar de fase y retomar el trabajo sin perder el hilo.",
     date: "noviembre de 2026",
     isoDate: "2026-11-27",
     lead:
-      "En EnviaMind, en Vell y en Morada aparecieron los mismos tropiezos: empezar sin contrato, cambiar una pantalla sin nada con qué compararla, publicar sin saber cómo volver atrás. Escribí lo que funcionó como nueve skills, instrucciones breves que sigo junto con los agentes de IA con los que trabajo. Una de ellas, metodo-miguel, decide cuáles de las otras ocho entran en cada entrega.",
+      "En EnviaMind, en Vell y en Morada aparecieron los mismos tropiezos: empezar sin contrato, cambiar una pantalla sin nada con qué compararla, publicar sin saber cómo volver atrás. Escribí lo que funcionó como nueve skills. Una skill es una instrucción escrita y reutilizable: dice cuándo usar un método, en qué orden trabajar y qué prueba exigir. Los agentes de IA con los que trabajo y yo seguimos las mismas. Una de ellas, metodo-miguel, decide cuáles de las otras ocho entran en cada entrega.",
     body: `
 <h2>El problema</h2>
 <p>Hay dos formas de equivocarse con el método. La primera es no tener ninguno, y cada proyecto reinventa el orden de las cosas. La segunda es aplicarlos todos siempre: una corrección de texto pasa por especificación, piloto y revisión en dos pasadas, y el proceso pesa más que la entrega.</p>

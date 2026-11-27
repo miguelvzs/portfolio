@@ -11,7 +11,7 @@ export default {
     date: "novembro de 2026",
     isoDate: "2026-11-27",
     lead:
-      "Um modelo de linguagem erra com a mesma confiança com que acerta. Em produção, o erro não fica numa tela de chat: vira uma tarefa no ClickUp, um cadastro de admissão, uma placa liberada na portaria ou um site com o telefone errado. Aqui junto o que uso para que a saída de um modelo só vire ação com prova, no EnviaMind, na Enviagora, e na Vell, minha agência de sites.",
+      "Um modelo de linguagem erra com a mesma confiança com que acerta. Em produção, o erro não fica numa tela de chat: vira uma tarefa no ClickUp, um cadastro de admissão, uma leitura de placa proposta à pessoa da portaria ou um site com o telefone errado. Aqui junto o que uso para que a saída de um modelo só vire ação com prova, no EnviaMind, na Enviagora, e na Vell, minha agência de sites.",
     body: `
 <h2>O problema</h2>
 <p>Uma resposta plausível não é uma resposta verificada. O modelo devolve um texto bem escrito mesmo quando inventou o conteúdo, e quem lê com pressa aprova. Por isso, em cada fluxo com IA, faço a mesma pergunta antes de escrever código: que prova essa saída precisa ter para virar ação, e quem dá essa prova?</p>
@@ -92,7 +92,7 @@ export default {
     date: "November 2026",
     isoDate: "2026-11-27",
     lead:
-      "A language model is wrong with the same confidence it has when it's right. In production, the mistake doesn't stay in a chat window: it becomes a ClickUp task, an onboarding record, a plate let through at the gatehouse or a website with the wrong phone number. This piece collects what I use so a model's output only becomes an action with proof, at EnviaMind, at Enviagora, and at Vell, my website studio.",
+      "A language model is wrong with the same confidence it has when it's right. In production, the mistake doesn't stay in a chat window: it becomes a ClickUp task, an onboarding record, a plate reading put in front of the gatehouse staff or a website with the wrong phone number. This piece collects what I use so a model's output only becomes an action with proof, at EnviaMind, at Enviagora, and at Vell, my website studio.",
     body: `
 <h2>The problem</h2>
 <p>A plausible answer isn't a verified answer. A model returns well-written text even when it made the content up, and someone reading in a hurry approves it. So for every AI flow, I ask the same question before writing code: what proof does this output need before it becomes an action, and who provides that proof?</p>
@@ -165,7 +165,7 @@ export default {
   },
 
   es: {
-    title: "IA en producción con pruebas: anclas, benchmarks y compuertas humanas",
+    title: "IA en producción con pruebas: anclas, benchmarks y puntos de aprobación humana",
     description:
       "Cómo hago que la salida de un modelo se convierta en acción solo con pruebas: contrato en Zod, ancla en el fragmento de origen, umbral de confianza, benchmarks y aprobación humana, en EnviaMind y en Vell.",
     ogDescription:
@@ -173,7 +173,7 @@ export default {
     date: "noviembre de 2026",
     isoDate: "2026-11-27",
     lead:
-      "Un modelo de lenguaje se equivoca con la misma seguridad con la que acierta. En producción, el error no se queda en una ventana de chat: se convierte en una tarea en ClickUp, en un registro de alta de personal, en una placa autorizada en el control de acceso o en un sitio web con el teléfono equivocado. Aquí reúno lo que uso para que la salida de un modelo solo se convierta en acción con pruebas, en EnviaMind, en Enviagora, y en Vell, mi agencia de sitios web.",
+      "Un modelo de lenguaje se equivoca con la misma seguridad con la que acierta. En producción, el error no se queda en una ventana de chat: se convierte en una tarea en ClickUp, en un registro de alta de personal, en una lectura de placa propuesta a la persona del control de acceso o en un sitio web con el teléfono equivocado. Aquí reúno lo que uso para que la salida de un modelo solo se convierta en acción con pruebas, en EnviaMind, en Enviagora, y en Vell, mi agencia de sitios web.",
     body: `
 <h2>El problema</h2>
 <p>Una respuesta plausible no es una respuesta verificada. El modelo devuelve un texto bien escrito incluso cuando inventó el contenido, y quien lee con prisa lo aprueba. Por eso, en cada flujo con IA, me hago la misma pregunta antes de escribir código: ¿qué prueba necesita esta salida para convertirse en acción, y quién la aporta?</p>
@@ -182,7 +182,7 @@ export default {
   <div><dt>Contrato</dt><dd>La salida tiene un formato fijo, validado por un esquema (Zod). Un JSON que no pasa el esquema no entra al sistema, por convincente que parezca.</dd></div>
   <div><dt>Ancla</dt><dd>Cada elemento extraído trae el fragmento de origen del que salió. Quien revisa lo verifica en segundos, sin volver a leer ni a escuchar todo.</dd></div>
   <div><dt>Umbral de confianza</dt><dd>Por debajo de un valor mínimo, la salida ni siquiera se propone.</dd></div>
-  <div><dt>Compuerta humana</dt><dd>Una persona aprueba antes de cualquier efecto externo. El modelo propone, y la decisión queda en manos de alguien que responde por ella.</dd></div>
+  <div><dt>Aprobación humana</dt><dd>Una persona aprueba antes de cualquier efecto externo. El modelo propone, y la decisión queda en manos de alguien que responde por ella.</dd></div>
 </dl>
 
 <h2>Grabador de reuniones: del audio a la tarea aprobada</h2>
@@ -233,13 +233,13 @@ export default {
 <p>Los agentes tienen roles separados, porque quien construye no revisa. Un agente que revisa su propio trabajo tiende a repetir los puntos ciegos que tuvo al hacerlo. El revisor califica cada criterio y solo aprueba cuando todos están en 8,5 o más. Un promedio esconde un criterio malo detrás de dos buenos, y la calificación por criterio no lo permite.</p>
 <p>Lo que se puede medir no depende de la opinión de nadie. El QA automático rechaza por sí solo la vista previa que no cumpla texto de 16 px, áreas táctiles de 44 px, contraste AA y LCP por debajo de 2,5 s.</p>
 <p>Nada se inventa: precios, calificaciones, testimonios, teléfonos y horarios solo entran con fuente. Es la misma idea del ancla del grabador, aplicada al contenido de un sitio.</p>
-<p>Las cuatro compuertas están donde un error sale caro: la dirección, el borrador, la versión final y el envío a alguien externo. Las reglas están en un único archivo que todos los agentes leen antes de empezar, y cada rechazo mío se convierte en una línea nueva de ese archivo. Hasta el 12/11/2026 hubo 12 vistas previas. Se publican con noindex, solo para quien tiene el enlace.</p>
+<p>Los cuatro puntos de aprobación están donde un error sale caro: la dirección, el borrador, la versión final y el envío a alguien externo. Las reglas están en un único archivo que todos los agentes leen antes de empezar, y cada rechazo mío se convierte en una línea nueva de ese archivo. Hasta el 12/11/2026 hubo 12 vistas previas. Se publican con noindex, solo para quien tiene el enlace.</p>
 
 <h2>Lo que estas pruebas no garantizan</h2>
 <p>El ancla prueba que el fragmento existe. No prueba que la interpretación sea correcta, y por eso todavía hay una persona al final del flujo.</p>
 <p>La confianza que informa el modelo no es la probabilidad de acierto. Un umbral solo funciona después de contrastarlo con casos reales, y hay que revisarlo cuando cambia el modelo.</p>
 <p>Un benchmark vale para el material con el que se midió. Otro tipo de reunión, otro micrófono u otro acento piden una nueva medición antes de confiar en el número.</p>
-<p>Y la compuerta humana se cansa. Si todo pide aprobación, aprobar se vuelve un clic automático. Por eso está en los puntos donde el error sale caro, y lo demás se frena antes con un contrato, una expresión regular, un umbral o el QA.</p>
+<p>Y la aprobación humana pierde eficacia si se exige para todo: aprobar se vuelve un clic automático. Por eso está en los puntos donde el error sale caro, y lo demás se frena antes con un contrato, una expresión regular, un umbral o el QA.</p>
 `,
     sources:
       "Los datos de EnviaMind están en mi perfil público de LinkedIn (noviembre de 2026), sin datos de clientes ni detalles internos de Enviagora. Los de Vell vienen de los documentos del proyecto, los mismos del caso de Vell en este portafolio. Las cuentas sobre el WER se hicieron a partir de los dos números publicados.",
