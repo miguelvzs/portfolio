@@ -1,22 +1,19 @@
-import { useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useRef, useState } from "react"
 import { Menu, Moon, Sun } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import {
-  Sheet,
-  SheetClose,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from "@/components/ui/sheet"
 import { LanguageSwitcher } from "@/components/language-switcher"
 import { useTheme } from "@/lib/theme"
 import { useI18n } from "@/lib/i18n"
+
+const MobileMenu = lazy(() => import("@/components/mobile-menu"))
 
 export function Navbar() {
   const { theme, toggleTheme } = useTheme()
   const { t, content } = useI18n()
   const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuMounted, setMenuMounted] = useState(false)
+  const menuTriggerRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -67,30 +64,34 @@ export function Navbar() {
             {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
           </Button>
 
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon-sm" className="size-11 lg:hidden" aria-label={t.aria.openMenu}>
-                <Menu className="size-4" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" closeLabel={t.aria.closeMenu}>
-              <SheetHeader>
-                <SheetTitle>{content.profile.name}</SheetTitle>
-              </SheetHeader>
-              <nav aria-label={t.aria.mobileNav} className="flex flex-col gap-1 px-4 pb-4">
-                {content.nav.map((item) => (
-                  <SheetClose asChild key={item.href}>
-                    <a
-                      href={item.href}
-                      className="flex min-h-11 items-center rounded-md px-3 text-base text-foreground hover:bg-muted"
-                    >
-                      {item.label}
-                    </a>
-                  </SheetClose>
-                ))}
-              </nav>
-            </SheetContent>
-          </Sheet>
+          <Button
+            ref={menuTriggerRef}
+            variant="ghost"
+            size="icon-sm"
+            className="size-11 lg:hidden"
+            aria-label={t.aria.openMenu}
+            aria-expanded={menuOpen}
+            aria-haspopup="dialog"
+            onClick={() => {
+              setMenuMounted(true)
+              setMenuOpen(true)
+            }}
+          >
+            <Menu className="size-4" />
+          </Button>
+          {menuMounted && (
+            <Suspense fallback={null}>
+              <MobileMenu
+                open={menuOpen}
+                onOpenChange={setMenuOpen}
+                triggerRef={menuTriggerRef}
+                title={content.profile.name}
+                navLabel={t.aria.mobileNav}
+                closeLabel={t.aria.closeMenu}
+                items={content.nav}
+              />
+            </Suspense>
+          )}
         </div>
       </div>
     </header>

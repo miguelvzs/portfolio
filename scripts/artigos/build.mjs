@@ -132,7 +132,7 @@ ${alternates}
         localStorage.setItem("locale", "${locale}")
       } catch (e) {}
     </script>
-    <link rel="preload" href="/artigos/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/artigos/artigo.css" />
     <script defer src="/artigos/artigo.js"></script>
     <script defer src="/_vercel/insights/script.js"></script>

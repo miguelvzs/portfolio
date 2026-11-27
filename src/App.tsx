@@ -1,29 +1,21 @@
-import { useEffect } from "react"
+import { lazy, Suspense, useEffect } from "react"
 import { ThemeProvider } from "@/lib/theme"
 import { LocaleProvider, useI18n } from "@/lib/i18n"
 import { ScrollProgress } from "@/components/scroll-progress"
 import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
 import { Hero } from "@/components/sections/hero"
-import { About } from "@/components/sections/about"
-import { Experience } from "@/components/sections/experience"
-import { Cases } from "@/components/sections/cases"
-import { Process } from "@/components/sections/process"
-import { Credentials } from "@/components/sections/credentials"
-import { Projects } from "@/components/sections/projects"
-import { Notes } from "@/components/sections/notes"
-import { Contact } from "@/components/sections/contact"
+
+// O pedido do pacote abaixo da dobra sai assim que este módulo roda, em paralelo com a primeira pintura.
+const belowFold = import("@/components/below-fold")
+const BelowFold = lazy(() => belowFold)
+const BelowFoldFooter = lazy(() => belowFold.then((m) => ({ default: m.BelowFoldFooter })))
 
 function AppShell() {
   const { t } = useI18n()
 
-  // A home é montada no navegador: quando alguém chega por /#notes (a volta dos artigos),
-  // a âncora ainda não existia na hora em que o navegador tentou rolar até ela.
+  // Build de captura (npm run generate:cn): o menu e a capa já montaram; o resto não entra na tabela.
   useEffect(() => {
-    const id = decodeURIComponent(window.location.hash.slice(1))
-    if (!id) return
-    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
-    return () => cancelAnimationFrame(frame)
+    if (import.meta.env.VITE_CN_CAPTURE) (window as unknown as { __cnStop?: boolean }).__cnStop = true
   }, [])
 
   return (
@@ -40,17 +32,15 @@ function AppShell() {
 
       <main id="main-content">
         <Hero />
-        <About />
-        <Experience />
-        <Cases />
-        <Process />
-        <Projects />
-        <Notes />
-        <Credentials />
-        <Contact />
+        {/* Reserva uma tela de altura: o rodapé não aparece colado na capa e nada visível se desloca. */}
+        <Suspense fallback={<div aria-hidden="true" className="min-h-screen" />}>
+          <BelowFold />
+        </Suspense>
       </main>
 
-      <Footer />
+      <Suspense fallback={null}>
+        <BelowFoldFooter />
+      </Suspense>
     </>
   )
 }
