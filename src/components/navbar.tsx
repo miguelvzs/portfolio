@@ -34,7 +34,7 @@ export function Navbar() {
           : "border-transparent bg-transparent")
       }
     >
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6 md:grid md:grid-cols-[1fr_auto_1fr]">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
         <a
           href="#hero"
           className="justify-self-start rounded-sm py-3 font-mono text-sm tracking-tight text-brand focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
@@ -42,7 +42,7 @@ export function Navbar() {
           miguelvzs
         </a>
 
-        <nav aria-label={t.aria.mainNav} className="hidden items-center gap-6 md:flex">
+        <nav aria-label={t.aria.mainNav} className="hidden items-center gap-6 lg:flex">
           {content.nav.map((item) => (
             <a
               key={item.href}
@@ -69,7 +69,7 @@ export function Navbar() {
 
           <Sheet>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon-sm" className="size-11 md:hidden" aria-label={t.aria.openMenu}>
+              <Button variant="ghost" size="icon-sm" className="size-11 lg:hidden" aria-label={t.aria.openMenu}>
                 <Menu className="size-4" />
               </Button>
             </SheetTrigger>
@@ -82,7 +82,7 @@ export function Navbar() {
                   <SheetClose asChild key={item.href}>
                     <a
                       href={item.href}
-                      className="rounded-md px-3 py-2.5 text-sm text-foreground hover:bg-muted"
+                      className="flex min-h-11 items-center rounded-md px-3 text-base text-foreground hover:bg-muted"
                     >
                       {item.label}
                     </a>
