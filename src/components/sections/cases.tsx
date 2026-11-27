@@ -6,27 +6,55 @@ import { Card } from "@/components/ui/card"
 import { useI18n } from "@/lib/i18n"
 import moradaSaldo from "@/assets/morada-saldo.webp"
 import vellSite from "@/assets/vell-site.webp"
+import vellSiteMobile from "@/assets/vell-site-mobile.webp"
 
 // Imagens reais dos produtos, com dados fictícios ou públicos (nunca de cliente).
 // "wide": tela de desktop, que ocupa a largura do card; sem ele, tela de celular na coluna lateral.
-type CaseImage = { src: string; width: number; height: number; wide?: boolean }
+// "mobile": captura da mesma página em 390 px, servida abaixo de 640 px para o texto continuar legível.
+type CaseImage = {
+  src: string
+  width: number
+  height: number
+  wide?: boolean
+  mobile?: { src: string; width: number; height: number }
+}
 const IMAGES: Record<string, CaseImage> = {
   morada: { src: moradaSaldo, width: 640, height: 858 },
-  vell: { src: vellSite, width: 1600, height: 900, wide: true },
+  vell: {
+    src: vellSite,
+    width: 1600,
+    height: 900,
+    wide: true,
+    mobile: { src: vellSiteMobile, width: 640, height: 1129 },
+  },
 }
 
 function CaseFigure({ image, alt, caption, className }: { image: CaseImage; alt: string; caption: string; className?: string }) {
   return (
     <figure className={className}>
-      <img
-        src={image.src}
-        alt={alt}
-        width={image.width}
-        height={image.height}
-        loading="lazy"
-        decoding="async"
-        className={(image.wide ? "rounded-xl" : "rounded-2xl") + " w-full border border-border shadow-lg shadow-black/20"}
-      />
+      <picture>
+        {image.mobile && (
+          <source
+            media="(max-width: 639px)"
+            srcSet={image.mobile.src}
+            width={image.mobile.width}
+            height={image.mobile.height}
+          />
+        )}
+        <img
+          src={image.src}
+          alt={alt}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+          className={
+            (image.wide ? "rounded-xl" : "rounded-2xl") +
+            " w-full border border-border shadow-lg shadow-black/20" +
+            (image.mobile ? " max-sm:max-w-80" : "")
+          }
+        />
+      </picture>
       <figcaption className="mt-3 text-base leading-relaxed text-muted-foreground">{caption}</figcaption>
     </figure>
   )

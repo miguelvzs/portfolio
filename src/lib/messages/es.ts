@@ -55,7 +55,7 @@ export const es: Messages = {
       "Soy desarrollador full stack en Enviagora. Allí uso Google Cloud con Terraform en todos los proyectos y formo parte del equipo que construye EnviaMind, la plataforma única que reúne RR. HH., operación, control de acceso, finanzas y dirección.",
       "En IA, construyo flujos pensados para producción. Lo que extrae el modelo pasa por validación, un umbral de confianza o la aprobación de una persona antes de convertirse en una acción. No me ato a un solo proveedor (Claude, Gemini y GPT vía Vertex AI y OpenRouter), mido el costo de cada llamada y elijo el modelo por evaluación.",
       "Antes del software, pasé por la industria: técnico en Desarrollo de Sistemas por el SENAI, dibujo técnico mecánico, mantenimiento electromecánico y pasos por Panasonic, Hutchinson y el área de I+D de Soft Film. Hoy estudio Análisis y Desarrollo de Sistemas en el IFSP.",
-      "Fuera del trabajo, tengo dos productos en beta: Morada, una app para inmigrantes que construí de la app al deploy, y Studoo, una app de estudio con IA hecha con el equipo Ponto e Vírgula, del que formo parte.",
+      "Fuera del trabajo, tengo dos productos en beta: Morada, una app para inmigrantes que construí desde la aplicación hasta la puesta en producción, y Studoo, una app de estudio con IA hecha con el equipo Ponto e Vírgula, del que formo parte.",
     ],
     stackLabel: "Stack",
     stack:
@@ -143,7 +143,7 @@ export const es: Messages = {
         slug: "morada",
         title: "Morada, una app para inmigrantes",
         intro:
-          "En beta pública. Dinero, documentos y plazos para quien vive en un país nuevo. Producto propio: app, API, base de datos y deploy, en portugués, español e inglés.",
+          "En beta pública. Dinero, documentos y plazos para quien vive en un país nuevo. Producto propio: aplicación, API, base de datos y puesta en producción, en portugués, español e inglés.",
         flowLabel: "las capas de la app",
         flow: [
           { label: "App · Expo" },
@@ -157,7 +157,7 @@ export const es: Messages = {
           ["restricao", "Privacidad y mala conexión. La app nunca habla con la base de datos ni con un proveedor externo y no guarda secretos; con mala conexión, muestra la última lectura. Y tres idiomas desde el primer día."],
           ["decisao", "Saldo, totales y estados se calculan solo en el servidor, para que la pantalla de inicio, las finanzas, el informe y el PDF siempre coincidan. El saldo muestra solo lo real: lo que está por cobrar o por pagar nunca entra en él. El mismo esquema Zod valida el formulario en la app y otra vez en la API."],
           ["fora", "Una versión web en la v1, porque solo la app nativa puede recordarte algo con la app cerrada. El inicio de sesión solo con código por correo pasó a ser con contraseña, para entrar todos los días sin abrir el correo. Y el día de la contratación, el servidor de la UE estaba agotado: elegí Canadá y acepté unos 100 ms más por llamada."],
-          ["resultado", "Beta pública abierta en getmorada.app/beta, con build en TestFlight desde el 26/10/2026 y los primeros usuarios de prueba externos ya registrados. La API supera las 1.100 pruebas."],
+          ["resultado", "Beta pública abierta en getmorada.app/beta, con versión de prueba en TestFlight desde el 26/10/2026 y los primeros usuarios de prueba externos ya registrados. La API supera las 1.100 pruebas."],
         ],
         image: { alt: "Pantalla de inicio de Morada: saludo para Ana en Valencia, saldo de € 682,60 con el equivalente en reales y los botones Recibí y Gasté.", caption: "La pantalla de inicio de la app, con los datos ficticios de las capturas de la tienda. La app aparece en portugués." },
         link: { href: "https://getmorada.app/beta", label: "getmorada.app/beta" },
@@ -166,11 +166,11 @@ export const es: Messages = {
         slug: "studoo",
         title: "Studoo, una app de estudio con IA",
         intro:
-          "En beta. Hecha con el equipo Ponto e Vírgula, del que formo parte, para aprender cualquier tema rápido y de forma dinámica.",
+          "En beta. Hecha con el equipo Ponto e Vírgula, del que formo parte.",
         arc: [
-          ["problema", "Aprender cualquier tema rápido y de forma dinámica, a partir del material que la persona ya tiene."],
+          ["problema", "Quien trabaja y estudia al mismo tiempo tiene ratos cortos, como 15 minutos en el autobús o en el almuerzo, y un examen que se acerca. Necesita ir a lo esencial y saber que entendió, no otro lugar más donde guardar PDF."],
           ["restricao", "La IA sugiere, pero no decide: nada de lo que genera entra al plan sin la aceptación explícita de la persona."],
-          ["decisao", "Un plan de estudio construido sobre el propio material, con lecciones cortas, ejercicios, repaso espaciado y foco."],
+          ["decisao", "La persona dice qué quiere aprender, y la IA propone un plan sobre su propio material: lecciones cortas, un ejercicio justo después, repaso espaciado y concentración."],
           ["resultado", "Ya está en beta, todavía sin enlace público."],
         ],
       },
@@ -225,12 +225,12 @@ export const es: Messages = {
     products: {
       morada: {
         description:
-          "En beta pública, con build en TestFlight desde el 26/10/2026. Dinero, documentos y plazos para quien vive en un país nuevo, en portugués, español e inglés.",
-        role: "Producto propio: app, API, base de datos y deploy.",
+          "En beta pública, con versión de prueba en TestFlight desde el 26/10/2026. Dinero, documentos y plazos para quien vive en un país nuevo, en portugués, español e inglés.",
+        role: "Producto propio: aplicación, API, base de datos y puesta en producción.",
       },
       studoo: {
         description:
-          "En beta. Aprender cualquier tema rápido y de forma dinámica, con IA: un plan de estudio sobre el propio material, lecciones cortas, ejercicios, repaso espaciado y foco. Nada generado entra al plan sin la aceptación de la persona.",
+          "En beta. Una app de estudio con IA para quien tiene poco tiempo: un plan sobre el propio material, lecciones cortas, ejercicios, repaso espaciado y concentración. Nada de lo que genera la IA entra al plan sin la aceptación de la persona.",
         role: "Hecho con el equipo Ponto e Vírgula, del que formo parte.",
       },
       vellfinancing: {

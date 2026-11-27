@@ -102,7 +102,7 @@ export function ValidatorDemo() {
             onChange={(e) => setCsv(e.target.value)}
             spellCheck={false}
             rows={8}
-            className="w-full resize-y rounded-lg border border-border bg-background p-3 font-mono text-[13px] leading-relaxed text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:text-[15px]"
+            className="w-full resize-y rounded-lg border border-border bg-background p-3 font-mono text-base leading-relaxed text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
           />
         </label>
 

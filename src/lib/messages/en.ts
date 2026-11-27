@@ -164,11 +164,11 @@ export const en: Messages = {
         slug: "studoo",
         title: "Studoo, a study app with AI",
         intro:
-          "In beta. Built with the Ponto e Vírgula team, which I'm part of, to learn any subject fast and in a dynamic way.",
+          "In beta. Built with the Ponto e Vírgula team, which I'm part of.",
         arc: [
-          ["problema", "Learn any subject fast and in a dynamic way, starting from the material the person already has."],
+          ["problema", "People who work and study at the same time get short windows, like 15 minutes on the bus or at lunch, with an exam coming up. They need to get to the essentials and know they understood, not one more place to store PDFs."],
           ["restricao", "The AI suggests, it doesn't decide: nothing it generates goes into the plan without the person's explicit acceptance."],
-          ["decisao", "A study plan built on the person's own material, with short lessons, exercises, spaced review and focus."],
+          ["decisao", "The person says what they want to learn, and the AI proposes a plan built on their own material: short lessons, an exercise right after, spaced review and focus."],
           ["resultado", "Already in beta, with no public link yet."],
         ],
       },
@@ -228,7 +228,7 @@ export const en: Messages = {
       },
       studoo: {
         description:
-          "In beta. Learn any subject fast and in a dynamic way, with AI: a study plan built on your own material, short lessons, exercises, spaced review and focus. Nothing generated goes into the plan without the person's acceptance.",
+          "In beta. A study app with AI for people short on time: a plan built on your own material, short lessons, exercises, spaced review and focus. Nothing the AI generates goes into the plan without the person's acceptance.",
         role: "Built with the Ponto e Vírgula team, which I'm part of.",
       },
       vellfinancing: {

@@ -175,11 +175,11 @@ export const pt = {
         slug: "studoo",
         title: "Studoo, app de estudos com IA",
         intro:
-          "Em beta. Feito com o time Ponto e Vírgula, do qual faço parte, para aprender qualquer assunto rápido e de forma dinâmica.",
+          "Em beta. Feito com o time Ponto e Vírgula, do qual faço parte.",
         arc: [
-          ["problema", "Aprender qualquer assunto rápido e de forma dinâmica, partindo do material que a própria pessoa já tem."],
+          ["problema", "Quem trabalha e estuda ao mesmo tempo tem janelas curtas, como 15 minutos no ônibus ou no almoço, e uma prova chegando. Precisa ir ao essencial e saber que entendeu, não de mais um lugar para guardar PDF."],
           ["restricao", "A IA sugere, mas não decide: nada do que ela gera entra no plano sem o aceite explícito da pessoa."],
-          ["decisao", "Um plano de estudo montado sobre o próprio material, com lições curtas, exercícios, revisão espaçada e foco."],
+          ["decisao", "A pessoa diz o que quer aprender, e a IA propõe um plano sobre o próprio material: lições curtas, exercício logo depois, revisão espaçada e foco."],
           ["resultado", "Já está em beta, ainda sem link público."],
         ],
       },
@@ -239,7 +239,7 @@ export const pt = {
       },
       studoo: {
         description:
-          "Em beta. Aprender qualquer assunto rápido e de forma dinâmica, com IA: plano de estudo sobre o próprio material, lições curtas, exercícios, revisão espaçada e foco. Nada gerado entra no plano sem o aceite da pessoa.",
+          "Em beta. App de estudos com IA para quem tem pouco tempo: plano sobre o próprio material, lições curtas, exercícios, revisão espaçada e foco. Nada do que a IA gera entra no plano sem o aceite da pessoa.",
         role: "Feito com o time Ponto e Vírgula, do qual faço parte.",
       },
       vellfinancing: {
