@@ -1,3 +1,4 @@
+import { useEffect } from "react"
 import { ThemeProvider } from "@/lib/theme"
 import { LocaleProvider, useI18n } from "@/lib/i18n"
 import { ScrollProgress } from "@/components/scroll-progress"
@@ -15,6 +16,15 @@ import { Contact } from "@/components/sections/contact"
 
 function AppShell() {
   const { t } = useI18n()
+
+  // A home é montada no navegador: quando alguém chega por /#notes (a volta dos artigos),
+  // a âncora ainda não existia na hora em que o navegador tentou rolar até ela.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (!id) return
+    const frame = requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   return (
     <>
