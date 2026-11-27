@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react"
 import { SectionHeading } from "@/components/section-heading"
 import { Reveal } from "@/components/reveal"
 import { useI18n } from "@/lib/i18n"
@@ -22,6 +23,16 @@ export function Process() {
             </li>
           ))}
         </ul>
+
+        <Reveal>
+          <a
+            href={t.process.methodLink.href}
+            className="mt-8 inline-flex min-h-11 items-center gap-1 text-base text-brand underline-offset-4 hover:underline"
+          >
+            {t.process.methodLink.label}
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </a>
+        </Reveal>
       </div>
     </section>
   )

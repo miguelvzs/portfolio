@@ -196,21 +196,22 @@ export const es: Messages = {
     items: [
       {
         title: "Especificación antes del código",
-        desc: "Cada entrega empieza con una especificación, y las decisiones quedan registradas en ADRs. Cuando alguien pregunta por qué algo es así, la respuesta está escrita.",
+        desc: "Cada entrega empieza con una especificación y una primera entrega parcial con criterios de aceptación. Las decisiones quedan registradas en ADRs, y lo que todavía no se decidió queda escrito como abierto, en lugar de convertirse en una suposición.",
       },
       {
-        title: "Agentes en el desarrollo, revisión en cada PR",
-        desc: "Desarrollo con Claude Code y Cursor. En Enviagora, cada PR pasa por pruebas automatizadas (Vitest, Playwright) y revisión antes de salir a producción.",
+        title: "Quien construye no revisa",
+        desc: "Desarrollo con agentes (Claude Code, Cursor), y la revisión queda a cargo de otro. En Enviagora, cada PR pasa por Vitest, Playwright y revisión. En Vell, un agente revisor califica cada criterio y solo aprueba con todos en 8,5 o más.",
       },
       {
-        title: "Modelos elegidos por evaluación",
-        desc: "Comparo modelos a ciegas con el mismo material y mido el costo de cada llamada. En el grabador de reuniones, cambiar de modelo por benchmark bajó la tasa de error de palabras del 13,4 % al 7,6 %.",
+        title: "La salida de un modelo solo se convierte en acción con pruebas",
+        desc: "Un esquema en Zod, el fragmento de origen, un umbral de confianza y la aprobación de una persona antes de cualquier efecto externo. El modelo se elige por benchmark: en el grabador de reuniones, la tasa de error de palabras bajó del 13,4 % al 7,6 %.",
       },
       {
-        title: "Producción con red de seguridad",
-        desc: "Deploy a producción solo con aprobación, secretos fuera del código y detección de secretos en el CI. En la migración del Hub de RR. HH., ensayo general completo en QA y rollback listo antes del cutover.",
+        title: "Producción con camino de vuelta",
+        desc: "Despliegue solo con aprobación y sin clave fija; migraciones con ensayo en QA, conteo y checksum y reversión lista. En Morada, el saldo y los totales se calculan solo en el servidor, y la app no guarda secretos.",
       },
     ],
+    methodLink: { label: "cómo estos hábitos se convirtieron en 9 skills", href: "/artigos/metodo-miguel/es/" },
   },
   projects: {
     eyebrow: "Proyectos",
@@ -322,23 +323,25 @@ export const es: Messages = {
   notes: {
     eyebrow: "Notas",
     title: "Lo que escribo sobre el trabajo",
-    read: "leer el artículo (en portugués)",
+    read: "leer el artículo",
     items: [
       {
-        title: "Cómo migré la base de datos del Hub de RR. HH. a Google Cloud",
+        title: "Cómo migré el Hub de RR. HH. a Google Cloud",
         summary:
-          "Ensayo general completo en QA, validación por conteo y checksum y un cutover de unos 45 minutos, con rollback listo.",
-        href: "/artigos/migracao-cloud-run/",
+          "Terraform, Cloud SQL con IP privada y despliegues sin clave fija. En el corte, un ensayo completo en QA, conteo y checksum y unos 45 minutos con la reversión lista. Y lo que ese protocolo no prueba.",
+        href: "/artigos/migracao-cloud-run/es/",
       },
       {
-        title: "La salida de un modelo solo vale con el fragmento de origen",
+        title: "IA en producción con pruebas: anclas, benchmarks y compuertas humanas",
         summary:
-          "En el grabador de reuniones, el agente solo propone un compromiso si trae consigo el fragmento de la transcripción del que salió, y solo por encima de un umbral de confianza. Aun así, quien lo convierte en tarea es una persona. El ancla en el texto es lo que permite verificar si el modelo inventó algo.",
+          "Cómo la salida de un modelo solo se convierte en acción con pruebas: un contrato en Zod, el fragmento de origen y la aprobación humana en el grabador de reuniones, el benchmark que bajó la tasa de error de palabras del 13,4 % al 7,6 % y la regla de Vell de que quien construye no revisa.",
+        href: "/artigos/ia-em-producao-com-prova/es/",
       },
       {
-        title: "El punto de partida de Quebra-Gelo",
+        title: "Método Miguel: 9 skills reutilizables entre EnviaMind, Vell y Morada",
         summary:
-          "En Quebra-Gelo, el punto de partida fue el momento en que decidimos que el juego podía tratarse del evento mismo, y no de una situación cualquiera. La regla del juego quedó así: la mascota solo crece cuando hablas de verdad con alguien ahí.",
+          "Cómo elijo la menor combinación útil de métodos para cada entrega, exijo pruebas para pasar de fase y separo lo observado de lo inferido o decidido, con ejemplos públicos de los tres proyectos.",
+        href: "/artigos/metodo-miguel/es/",
       },
     ],
   },

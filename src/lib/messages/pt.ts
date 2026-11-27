@@ -205,21 +205,22 @@ export const pt = {
     items: [
       {
         title: "Especificação antes do código",
-        desc: "Cada entrega começa por uma especificação, e as decisões ficam registradas em ADRs. Quando alguém pergunta por que algo é assim, a resposta está escrita.",
+        desc: "Cada entrega começa por uma especificação e uma primeira fatia com critério de aceite. As decisões ficam registradas em ADRs, e o que ainda não foi decidido fica escrito como aberto, em vez de virar suposição.",
       },
       {
-        title: "Agentes no desenvolvimento, revisão em todo PR",
-        desc: "Desenvolvo com Claude Code e Cursor. Na Enviagora, todo PR passa por teste automatizado (Vitest, Playwright) e revisão antes de ir ao ar.",
+        title: "Quem constrói não revisa",
+        desc: "Desenvolvo com agentes (Claude Code, Cursor), e a revisão fica com outro. Na Enviagora, todo PR passa por Vitest, Playwright e revisão. Na Vell, um agente revisor dá nota por critério e só aprova com todos em 8,5 ou mais.",
       },
       {
-        title: "Modelo escolhido por avaliação",
-        desc: "Comparo modelos às cegas no mesmo material e meço o custo de cada chamada. No gravador de reuniões, a troca de modelo por benchmark levou o erro de palavras de 13,4% para 7,6%.",
+        title: "Saída de modelo só vira ação com prova",
+        desc: "Schema em Zod, trecho de origem, limiar de confiança e aprovação de uma pessoa antes do efeito externo. O modelo é escolhido por benchmark: no gravador de reuniões, o erro de palavras caiu de 13,4% para 7,6%.",
       },
       {
-        title: "Produção com rede de segurança",
-        desc: "Deploy em produção só com aprovação, segredos fora do código e varredura no CI. Na migração do Hub de RH, ensaio completo em QA e rollback pronto antes do cutover.",
+        title: "Produção com caminho de volta",
+        desc: "Deploy só com aprovação e sem chave estática; migração com ensaio em QA, contagem e checksum e rollback pronto. No Morada, saldo e totais são calculados só no servidor, e o app não carrega segredo.",
       },
     ],
+    methodLink: { label: "como esses hábitos viraram 9 skills", href: "/artigos/metodo-miguel/" },
   },
   projects: {
     eyebrow: "Projetos",
@@ -335,20 +336,22 @@ export const pt = {
     read: "ler o artigo",
     items: [
       {
-        title: "Como migrei o banco do Hub de RH para o Google Cloud",
+        title: "Como migrei o Hub de RH para o Google Cloud",
         summary:
-          "Ensaio completo em QA, validação por contagem e checksum e um cutover de cerca de 45 minutos, com rollback pronto.",
+          "Terraform, Cloud SQL com IP privado e deploy sem chave estática. Na virada, ensaio completo em QA, contagem e checksum e um cutover de cerca de 45 minutos com rollback pronto. E o que esse protocolo não prova.",
         href: "/artigos/migracao-cloud-run/",
       },
       {
-        title: "Saída de modelo só vale com o trecho de origem",
+        title: "IA em produção com prova: âncoras, benchmarks e portões humanos",
         summary:
-          "No gravador de reuniões, o agente só propõe um compromisso se trouxer junto o trecho da transcrição de onde ele saiu, e só acima de um limiar de confiança. Mesmo assim, quem transforma em tarefa é uma pessoa. A âncora no texto é o que deixa conferir se o modelo inventou.",
+          "Como a saída de um modelo só vira ação com prova: contrato em Zod, trecho de origem e aprovação humana no gravador de reuniões, o benchmark que levou o erro de palavras de 13,4% para 7,6% e a regra da Vell de que quem constrói não revisa.",
+        href: "/artigos/ia-em-producao-com-prova/",
       },
       {
-        title: "O ponto de partida do Quebra-Gelo",
+        title: "Método Miguel: 9 skills reutilizáveis entre EnviaMind, Vell e Morada",
         summary:
-          "No Quebra-Gelo, o ponto de partida foi o momento em que decidimos que o jogo podia ser sobre o evento, e não sobre uma situação qualquer. A regra do jogo ficou assim: o pet só cresce quando você conversa com alguém de verdade ali.",
+          "Como escolho a menor combinação útil de métodos para cada entrega, exijo prova para passar de fase e separo o que foi observado do que foi inferido ou decidido, com exemplos públicos dos três projetos.",
+        href: "/artigos/metodo-miguel/",
       },
     ] as NoteCopy[],
   },

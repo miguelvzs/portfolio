@@ -194,21 +194,22 @@ export const en: Messages = {
     items: [
       {
         title: "Spec before code",
-        desc: "Every delivery starts with a spec, and decisions are recorded in ADRs. When someone asks why something is the way it is, the answer is written down.",
+        desc: "Every delivery starts with a spec and a first slice with acceptance criteria. Decisions are recorded in ADRs, and anything not decided yet is written down as open instead of becoming an assumption.",
       },
       {
-        title: "Agents in development, review on every PR",
-        desc: "I build with Claude Code and Cursor. At Enviagora, every PR goes through automated tests (Vitest, Playwright) and review before it ships.",
+        title: "Whoever builds doesn't review",
+        desc: "I build with agents (Claude Code, Cursor), and someone else does the review. At Enviagora, every PR goes through Vitest, Playwright and review. At Vell, a reviewer agent scores each criterion and only approves with all of them at 8.5 or above.",
       },
       {
-        title: "Models picked by evaluation",
-        desc: "I compare models blind on the same material and track the cost of every call. In the meeting recorder, switching models by benchmark took the word error rate from 13.4% to 7.6%.",
+        title: "Model output becomes an action only with proof",
+        desc: "A Zod schema, the source excerpt, a confidence threshold and a person's approval before any external effect. Models are picked by benchmark: in the meeting recorder, the word error rate went from 13.4% to 7.6%.",
       },
       {
-        title: "Production with a safety net",
-        desc: "Production deploys only with approval, secrets out of the code and scanning in CI. In the HR Hub migration, a full rehearsal in QA and rollback ready before the cutover.",
+        title: "Production with a way back",
+        desc: "Deploys only with approval and no static key; migrations with a rehearsal in QA, row counts and checksums and rollback ready. In Morada, balance and totals are computed only on the server, and the app carries no secrets.",
       },
     ],
+    methodLink: { label: "how these habits became 9 skills", href: "/artigos/metodo-miguel/en/" },
   },
   projects: {
     eyebrow: "Projects",
@@ -320,23 +321,25 @@ export const en: Messages = {
   notes: {
     eyebrow: "Notes",
     title: "What I write about the work",
-    read: "read the article (in Portuguese)",
+    read: "read the article",
     items: [
       {
-        title: "How I migrated the HR Hub database to Google Cloud",
+        title: "How I migrated the HR Hub to Google Cloud",
         summary:
-          "A full rehearsal in QA, row count and checksum validation and a cutover of about 45 minutes, with rollback ready.",
-        href: "/artigos/migracao-cloud-run/",
+          "Terraform, private-IP Cloud SQL and deploys with no static key. For the cutover, a full rehearsal in QA, row counts and checksums and about 45 minutes with rollback ready. And what that protocol doesn't prove.",
+        href: "/artigos/migracao-cloud-run/en/",
       },
       {
-        title: "Model output only counts with its source excerpt",
+        title: "AI in production with proof: anchors, benchmarks and human gates",
         summary:
-          "In the meeting recorder, the agent only proposes a commitment if it brings the transcript excerpt it came from, and only above a confidence threshold. Even then, a person is the one who turns it into a task. The anchor in the text is what lets you check whether the model made it up.",
+          "How a model's output only becomes an action with proof: a Zod contract, the source excerpt and human approval in the meeting recorder, the benchmark that took the word error rate from 13.4% to 7.6%, and Vell's rule that whoever builds doesn't review.",
+        href: "/artigos/ia-em-producao-com-prova/en/",
       },
       {
-        title: "Where Quebra-Gelo started",
+        title: "The Miguel Method: 9 reusable skills across EnviaMind, Vell and Morada",
         summary:
-          "In Quebra-Gelo, the starting point was the moment we decided the game could be about the event itself, not about just any situation. The rule of the game became: the pet only grows when you actually talk to someone there.",
+          "How I pick the smallest useful combination of methods for each delivery, require proof before moving on and keep what was observed apart from what was inferred or decided, with public examples from all three projects.",
+        href: "/artigos/metodo-miguel/en/",
       },
     ],
   },
