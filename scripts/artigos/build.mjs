@@ -96,7 +96,6 @@ function page(slug, locale) {
     description: a.description,
     inLanguage: ui.htmlLang,
     datePublished: a.isoDate,
-    image: { "@type": "ImageObject", url: seo.ogImage, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT },
     author: { "@type": "Person", "@id": PERSON_ID, name: "Miguel Vaz", url: SITE + "/" },
     publisher: { "@id": PERSON_ID },
     isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "Miguel Vaz" },

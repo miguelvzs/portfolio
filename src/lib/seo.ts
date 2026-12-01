@@ -59,7 +59,7 @@ export const SEO: Record<SeoLocale, SeoMeta> = {
     ogLocale: "en_US",
     title: "Miguel Vaz · Full Stack Developer · AI Engineering",
     description:
-      "Miguel Vaz, full stack developer: Google Cloud, PostgreSQL and TypeScript, with AI applied to systems that reach production. Cases, projects and contact.",
+      "Miguel Vaz, full stack developer: Google Cloud, PostgreSQL and TypeScript, with AI applied to systems that reach production. Case studies, projects and contact.",
     ogDescription:
       "Full stack developer. I take systems to production, with AI built in where it solves a real problem.",
     twitterDescription: "Full stack developer · AI Engineering.",

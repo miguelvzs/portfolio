@@ -16,12 +16,11 @@ const FILES = ["favicon.svg", "icon-small.svg", "icon-standard.svg", "icon-maska
 
 const from = process.argv[2]
 if (from) {
+  // Confere os 4 SVGs antes de copiar qualquer um: pasta incompleta não altera scripts/icons/ nem public/.
+  const missing = FILES.filter((f) => !fs.existsSync(path.resolve(from, f)))
+  if (missing.length) throw new Error(`Faltam em ${from}: ${missing.join(", ")}. Nada foi alterado.`)
   fs.mkdirSync(SRC, { recursive: true })
-  for (const f of FILES) {
-    const file = path.resolve(from, f)
-    if (!fs.existsSync(file)) throw new Error(`Falta ${f} em ${from}`)
-    fs.copyFileSync(file, path.join(SRC, f))
-  }
+  for (const f of FILES) fs.copyFileSync(path.resolve(from, f), path.join(SRC, f))
   console.log(`SVGs copiados de ${from} para scripts/icons/`)
 }
 for (const f of FILES) if (!fs.existsSync(path.join(SRC, f))) throw new Error(`Falta scripts/icons/${f}`)
