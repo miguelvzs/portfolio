@@ -1,17 +1,6 @@
 import type { Locale } from "@/lib/i18n-types"
 
 export const firstFoldPt = {
-  meta: {
-    title: "Miguel Vaz · Desenvolvedor Full Stack · AI Engineering",
-    description:
-      "Miguel Vaz, desenvolvedor full stack: Google Cloud, PostgreSQL e TypeScript, com IA aplicada a sistemas que vão para produção. Casos, projetos e contato.",
-    ogDescription:
-      "Desenvolvedor full stack. Levo sistemas à produção, com IA integrada onde ela resolve problema de verdade.",
-    twitterDescription: "Desenvolvedor full stack · AI Engineering.",
-    siteName: "Portfólio Miguel Vaz",
-    jobTitle: "Desenvolvedor Full Stack",
-    knowsAboutAi: "Inteligência Artificial",
-  },
   aria: {
     skipToContent: "Pular para o conteúdo",
     mainNav: "Navegação principal",
@@ -51,17 +40,6 @@ export const firstFoldPt = {
 export type FirstFoldMessages = typeof firstFoldPt
 
 export const firstFoldEn: FirstFoldMessages = {
-  meta: {
-    title: "Miguel Vaz · Full Stack Developer · AI Engineering",
-    description:
-      "Miguel Vaz, full stack developer: Google Cloud, PostgreSQL and TypeScript, with AI applied to systems that reach production. Cases, projects and contact.",
-    ogDescription:
-      "Full stack developer. I take systems to production, with AI built in where it solves a real problem.",
-    twitterDescription: "Full stack developer · AI Engineering.",
-    siteName: "Miguel Vaz Portfolio",
-    jobTitle: "Full Stack Developer",
-    knowsAboutAi: "Artificial Intelligence",
-  },
   aria: {
     skipToContent: "Skip to content",
     mainNav: "Main navigation",
@@ -99,17 +77,6 @@ export const firstFoldEn: FirstFoldMessages = {
 }
 
 export const firstFoldEs: FirstFoldMessages = {
-  meta: {
-    title: "Miguel Vaz · Desarrollador Full Stack · AI Engineering",
-    description:
-      "Miguel Vaz, desarrollador full stack: Google Cloud, PostgreSQL y TypeScript, con IA aplicada a sistemas que llegan a producción. Casos, proyectos y contacto.",
-    ogDescription:
-      "Desarrollador full stack. Llevo sistemas a producción, con IA integrada donde resuelve un problema real.",
-    twitterDescription: "Desarrollador full stack · AI Engineering.",
-    siteName: "Portafolio de Miguel Vaz",
-    jobTitle: "Desarrollador Full Stack",
-    knowsAboutAi: "Inteligencia Artificial",
-  },
   aria: {
     skipToContent: "Saltar al contenido",
     mainNav: "Navegación principal",

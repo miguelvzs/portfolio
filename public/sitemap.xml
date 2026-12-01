@@ -1,52 +1,110 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://miguelvaz.io/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://miguelvaz.io/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://miguelvaz.io/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miguelvaz.io/" />
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://miguelvaz.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://miguelvaz.io/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://miguelvaz.io/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miguelvaz.io/" />
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://miguelvaz.io/es/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.io/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://miguelvaz.io/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://miguelvaz.io/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miguelvaz.io/" />
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://miguelvaz.io/artigos/migracao-cloud-run/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.io/artigos/migracao-cloud-run/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://miguelvaz.io/artigos/migracao-cloud-run/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://miguelvaz.io/artigos/migracao-cloud-run/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miguelvaz.io/artigos/migracao-cloud-run/" />
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://miguelvaz.io/artigos/migracao-cloud-run/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.io/artigos/migracao-cloud-run/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://miguelvaz.io/artigos/migracao-cloud-run/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://miguelvaz.io/artigos/migracao-cloud-run/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miguelvaz.io/artigos/migracao-cloud-run/" />
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://miguelvaz.io/artigos/migracao-cloud-run/es/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.io/artigos/migracao-cloud-run/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://miguelvaz.io/artigos/migracao-cloud-run/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://miguelvaz.io/artigos/migracao-cloud-run/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miguelvaz.io/artigos/migracao-cloud-run/" />
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://miguelvaz.io/artigos/ia-em-producao-com-prova/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/" />
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://miguelvaz.io/artigos/ia-em-producao-com-prova/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/" />
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://miguelvaz.io/artigos/ia-em-producao-com-prova/es/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/" />
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://miguelvaz.io/artigos/metodo-miguel/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.io/artigos/metodo-miguel/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://miguelvaz.io/artigos/metodo-miguel/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://miguelvaz.io/artigos/metodo-miguel/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miguelvaz.io/artigos/metodo-miguel/" />
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://miguelvaz.io/artigos/metodo-miguel/en/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.io/artigos/metodo-miguel/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://miguelvaz.io/artigos/metodo-miguel/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://miguelvaz.io/artigos/metodo-miguel/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miguelvaz.io/artigos/metodo-miguel/" />
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://miguelvaz.io/artigos/metodo-miguel/es/</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://miguelvaz.io/artigos/metodo-miguel/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://miguelvaz.io/artigos/metodo-miguel/en/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://miguelvaz.io/artigos/metodo-miguel/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://miguelvaz.io/artigos/metodo-miguel/" />
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>

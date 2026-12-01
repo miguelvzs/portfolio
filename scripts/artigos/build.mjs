@@ -4,8 +4,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
-
-const SITE = "https://miguelvaz.io"
+import { ICON_TAGS, OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, PERSON_ID, SEO, SITE, WEBSITE_ID, homePath, homeUrl } from "../../src/lib/seo.ts"
 const ROOT = path.resolve(import.meta.dirname, "../../public/artigos")
 const ORDER = ["migracao-cloud-run", "ia-em-producao-com-prova", "metodo-miguel"]
 const LOCALES = ["pt", "en", "es"]
@@ -88,16 +87,24 @@ function page(slug, locale) {
   const others = ORDER.filter((s) => s !== slug)
     .map((s) => `<li><a href="${urlFor(s, locale)}">${articles[s][locale].title}</a></li>`)
     .join("\n          ")
+  const seo = SEO[locale]
   const ld = {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${url}#article`,
     headline: a.title,
     description: a.description,
     inLanguage: ui.htmlLang,
     datePublished: a.isoDate,
-    author: { "@type": "Person", name: "Miguel Vaz", url: SITE + "/" },
+    image: { "@type": "ImageObject", url: seo.ogImage, width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT },
+    author: { "@type": "Person", "@id": PERSON_ID, name: "Miguel Vaz", url: SITE + "/" },
+    publisher: { "@id": PERSON_ID },
+    isPartOf: { "@type": "WebSite", "@id": WEBSITE_ID, url: SITE + "/", name: "Miguel Vaz" },
     mainEntityOfPage: url,
   }
+  const ogAlternates = LOCALES.filter((l) => l !== locale)
+    .map((l) => `    <meta property="og:locale:alternate" content="${UI[l].ogLocale}" />`)
+    .join("\n")
 
   return `<!doctype html>
 <html lang="${ui.htmlLang}" class="dark">
@@ -110,25 +117,33 @@ function page(slug, locale) {
     <link rel="canonical" href="${url}" />
 ${alternates}
     <link rel="alternate" hreflang="x-default" href="${SITE + urlFor(slug, "pt")}" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0b2340" />
+${ICON_TAGS.map((tag) => "    " + tag).join("\n")}
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Miguel Vaz" />
     <meta property="og:locale" content="${ui.ogLocale}" />
+${ogAlternates}
     <meta property="og:url" content="${url}" />
     <meta property="og:title" content="${esc(a.title)}" />
     <meta property="og:description" content="${esc(a.ogDescription ?? a.description)}" />
-    <meta property="og:image" content="${SITE}/og-image.png" />
+    <meta property="og:image" content="${seo.ogImage}" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="${OG_IMAGE_WIDTH}" />
+    <meta property="og:image:height" content="${OG_IMAGE_HEIGHT}" />
+    <meta property="og:image:alt" content="${esc(seo.ogImageAlt)}" />
+    <meta property="article:published_time" content="${a.isoDate}" />
+    <meta property="article:author" content="${SITE}/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${esc(a.title)}" />
     <meta name="twitter:description" content="${esc(a.ogDescription ?? a.description)}" />
-    <meta name="twitter:image" content="${SITE}/og-image.png" />
+    <meta name="twitter:image" content="${seo.ogImage}" />
+    <meta name="twitter:image:alt" content="${esc(seo.ogImageAlt)}" />
     <script>
       try {
         var t = localStorage.getItem("theme")
         var dark = t === "dark" || t === "light" ? t === "dark" : !window.matchMedia("(prefers-color-scheme: light)").matches
         document.documentElement.classList.toggle("dark", dark)
         document.documentElement.style.colorScheme = dark ? "dark" : "light"
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (n) { n.setAttribute("content", dark ? "#0b2340" : "#f2efe7") })
         localStorage.setItem("locale", "${locale}")
       } catch (e) {}
     </script>
@@ -136,12 +151,12 @@ ${alternates}
     <link rel="stylesheet" href="/artigos/artigo.css" />
     <script defer src="/artigos/artigo.js"></script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script type="application/ld+json">${JSON.stringify(ld)}</script>
+    <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>
   </head>
   <body>
     <a class="skip" href="#artigo">${ui.skip}</a>
     <header class="topbar">
-      <a class="back" href="/#notes">${ARROW_LEFT}${ui.back}</a>
+      <a class="back" href="${homePath(locale)}#notes">${ARROW_LEFT}${ui.back}</a>
       <div class="tools">
         <nav aria-label="${ui.langNav}"><ul class="langs">${langLinks}</ul></nav>
         <button type="button" class="theme" data-theme-toggle data-label-light="${ui.themeLight}" data-label-dark="${ui.themeDark}" aria-label="${ui.themeLight}">${SUN}${MOON}</button>
@@ -167,7 +182,7 @@ ${a.body.trim().replace(/^(?=.)/gm, "        ")}
       </nav>
     </main>
     <footer class="site">
-      ${ui.footer} <a href="/">Miguel Vaz</a>, ${ui.role}. <a href="https://linkedin.com/in/miguelvzs" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/miguelvzs" rel="noopener noreferrer">GitHub</a>
+      ${ui.footer} <a href="${homePath(locale)}">Miguel Vaz</a>, ${ui.role}. <a href="https://linkedin.com/in/miguelvzs" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/miguelvzs" rel="noopener noreferrer">GitHub</a>
     </footer>
   </body>
 </html>
@@ -188,20 +203,24 @@ for (const slug of ORDER) {
   }
 }
 
-// Sitemap: home + 9 artigos.
-const urls = ["/", ...ORDER.flatMap((s) => LOCALES.map((l) => urlFor(s, l)))]
+// Sitemap: as 3 homes + os 9 artigos, cada URL com as versões nos outros idiomas (hreflang).
+const groups = [LOCALES.map((l) => homeUrl(l)), ...ORDER.map((slug) => LOCALES.map((l) => SITE + urlFor(slug, l)))]
+const entry = (loc, group, isHome) => {
+  const links = [
+    ...LOCALES.map((l, i) => `    <xhtml:link rel="alternate" hreflang="${UI[l].htmlLang}" href="${group[i]}" />`),
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${group[0]}" />`,
+  ].join("\n")
+  return `  <url>
+    <loc>${loc}</loc>
+${links}
+    <changefreq>${isHome ? "monthly" : "yearly"}</changefreq>
+    <priority>${isHome ? "1.0" : "0.7"}</priority>
+  </url>`
+}
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls
-  .map(
-    (u) => `  <url>
-    <loc>${SITE + u}</loc>
-    <changefreq>${u === "/" ? "monthly" : "yearly"}</changefreq>
-    <priority>${u === "/" ? "1.0" : "0.7"}</priority>
-  </url>`,
-  )
-  .join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${groups.flatMap((group, g) => group.map((loc) => entry(loc, group, g === 0))).join("\n")}
 </urlset>
 `
 fs.writeFileSync(path.resolve(ROOT, "../sitemap.xml"), sitemap)
-console.log(`${count} páginas de artigo e sitemap gerados.`)
+console.log(`${count} páginas de artigo e sitemap (${groups.flat().length} URLs) gerados.`)

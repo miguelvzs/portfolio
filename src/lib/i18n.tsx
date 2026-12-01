@@ -7,10 +7,11 @@ import {
   useState,
   type ReactNode,
 } from "react"
-import { localeMeta, LOCALES, type Locale, type Messages, type NavId } from "@/lib/i18n-types"
+import type { Locale, Messages, NavId } from "@/lib/i18n-types"
 import { FIRST_FOLD_MESSAGES, type FirstFoldMessages } from "@/lib/messages/first-fold"
 import { navItems, profile } from "@/lib/first-fold-content"
 import type { LocalizedContent } from "@/lib/content"
+import { SEO, homeJsonLd, homeMetaEntries, homePath, jsonForScript, localeFromPath } from "@/lib/seo"
 
 const STORAGE_KEY = "locale"
 
@@ -52,83 +53,51 @@ function isLocale(value: string | null): value is Locale {
   return value === "pt" || value === "en" || value === "es"
 }
 
-function localeFromNavigator(): Locale {
-  if (typeof navigator === "undefined") return "pt"
-  const lang = (navigator.language || "").toLowerCase()
-  if (lang.startsWith("en")) return "en"
-  if (lang.startsWith("es")) return "es"
-  return "pt"
-}
-
+// A URL manda: /en/ e /es/ abrem nesses idiomas, para visitante e buscador verem o idioma do endereço.
+// Na raiz (/), vale a última escolha salva; sem ela, português. Mesma regra do script inline do index.html.
 function getInitialLocale(): Locale {
   if (typeof window === "undefined") return "pt"
+  const fromUrl = localeFromPath(window.location.pathname)
+  if (fromUrl) return fromUrl
   try {
     const stored = window.localStorage.getItem(STORAGE_KEY)
     if (isLocale(stored)) return stored
   } catch {
     // localStorage can throw in private mode
   }
-  return localeFromNavigator()
+  return "pt"
 }
 
-type JsonLdPerson = {
-  jobTitle?: string
-  knowsAbout?: string[]
-}
-
-function applyDocumentMeta(locale: Locale, t: FirstFoldMessages) {
-  const meta = localeMeta[locale]
-  document.documentElement.lang = meta.htmlLang
-  document.title = t.meta.title
-
-  const setNamed = (name: string, value: string) => {
-    document.querySelector(`meta[name="${name}"]`)?.setAttribute("content", value)
-  }
-  const setProperty = (property: string, value: string) => {
-    document.querySelector(`meta[property="${property}"]`)?.setAttribute("content", value)
-  }
-
-  setNamed("description", t.meta.description)
-  setNamed("twitter:title", t.meta.title)
-  setNamed("twitter:description", t.meta.twitterDescription)
-  setProperty("og:title", t.meta.title)
-  setProperty("og:description", t.meta.ogDescription)
-  setProperty("og:locale", meta.ogLocale)
-  setProperty("og:site_name", t.meta.siteName)
-
-  const existingAlternates = document.querySelectorAll('meta[property="og:locale:alternate"]')
-  existingAlternates.forEach((node) => node.remove())
+// Troca de idioma sem recarregar: o <head> passa a descrever a home do novo idioma.
+function applyDocumentMeta(locale: Locale) {
+  const e = homeMetaEntries(locale)
   const head = document.head
-  for (const other of LOCALES) {
-    if (other === locale) continue
-    const tag = document.createElement("meta")
-    tag.setAttribute("property", "og:locale:alternate")
-    tag.setAttribute("content", localeMeta[other].ogLocale)
-    head.appendChild(tag)
-  }
+  document.documentElement.lang = SEO[locale].htmlLang
+  document.title = e.title
+  head.querySelector('link[rel="canonical"]')?.setAttribute("href", e.canonical)
+  for (const [name, content] of e.named) head.querySelector(`meta[name="${name}"]`)?.setAttribute("content", content)
+  for (const [property, content] of e.property) head.querySelector(`meta[property="${property}"]`)?.setAttribute("content", content)
 
-  const script = document.querySelector('script[type="application/ld+json"]')
+  const alternates = head.querySelectorAll('meta[property="og:locale:alternate"]')
+  e.alternates.forEach((value, i) => alternates[i]?.setAttribute("content", value))
+
+  const script = head.querySelector('script[type="application/ld+json"]')
   if (!script?.textContent) return
   try {
-    const data = JSON.parse(script.textContent) as JsonLdPerson
-    data.jobTitle = t.meta.jobTitle
-    data.knowsAbout = [
-      "TypeScript",
-      "Node.js",
-      "React",
-      "Next.js",
-      "PostgreSQL",
-      "Google Cloud",
-      "Python",
-      t.meta.knowsAboutAi,
-      "LLMs",
-      "OpenRouter",
-      "MCP",
-    ]
-    script.textContent = JSON.stringify(data)
+    const graph = (JSON.parse(script.textContent) as { "@graph"?: { "@type"?: string; image?: string }[] })["@graph"]
+    const image = graph?.find((node) => node["@type"] === "Person")?.image
+    script.textContent = jsonForScript(homeJsonLd(locale, image))
   } catch {
     // keep existing JSON-LD if parsing fails
   }
+}
+
+// Mantém o endereço em /, /en/ ou /es/ conforme o idioma, preservando busca e âncora (#notes etc.).
+function syncUrl(locale: Locale) {
+  const target = homePath(locale)
+  const { pathname, search, hash } = window.location
+  if (pathname === target) return
+  window.history.replaceState(window.history.state, "", target + search + hash)
 }
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
@@ -149,8 +118,9 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     } catch {
       // ignore quota / privacy errors
     }
-    applyDocumentMeta(locale, t)
-  }, [locale, t])
+    syncUrl(locale)
+    applyDocumentMeta(locale)
+  }, [locale])
 
   const setLocale = useCallback((next: Locale) => {
     setLocaleState(next)

@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react"
+import { THEME_COLOR } from "@/lib/seo"
 
 type Theme = "dark" | "light"
 
@@ -25,9 +26,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     root.style.colorScheme = theme
     window.localStorage.setItem("theme", theme)
 
+    // As duas metas (clara e escura por media query) seguem o tema escolhido no site.
     document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#0b2340" : "#f2efe7")
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((node) => node.setAttribute("content", THEME_COLOR[theme]))
   }, [theme])
 
   const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"))

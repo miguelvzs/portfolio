@@ -3,45 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Miguel Vaz · Desenvolvedor Full Stack · AI Engineering</title>
-
-    <meta
-      name="description"
-      content="Miguel Vaz, desenvolvedor full stack: TypeScript, Node.js, React, Next.js, PostgreSQL e Google Cloud, com IA aplicada a sistemas reais. Veja experiência e projetos."
-    />
-    <meta name="author" content="Miguel Vaz" />
-    <meta name="theme-color" content="#0b2340" />
-    <link rel="canonical" href="https://miguelvaz.io/" />
-
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- SEO, ícones e JSON-LD por idioma: gerados no build a partir de src/lib/seo.ts (vite.config.ts). -->
+    <!--seo-head-->
 
     <!-- Primeira dobra: fontes e foto pedidas junto com o JS, e não depois dele. -->
     <link rel="preload" href="/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/geist-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/src/assets/avatar.webp" as="image" type="image/webp" fetchpriority="high" />
-
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://miguelvaz.io/" />
-    <meta property="og:title" content="Miguel Vaz · Desenvolvedor Full Stack · AI Engineering" />
-    <meta
-      property="og:description"
-      content="Desenvolvedor full stack com IA aplicada a sistemas reais. Veja experiência e projetos."
-    />
-    <meta property="og:image" content="https://miguelvaz.io/og-image.png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="Portfólio Miguel Vaz" />
-
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Miguel Vaz · Desenvolvedor Full Stack · AI Engineering" />
-    <meta
-      name="twitter:description"
-      content="Desenvolvedor full stack · AI Engineering."
-    />
-    <meta name="twitter:image" content="https://miguelvaz.io/og-image.png" />
 
     <script>
       try {
@@ -51,47 +19,20 @@
           : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
         document.documentElement.classList.toggle('dark', theme === 'dark')
         document.documentElement.style.colorScheme = theme
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (n) {
+          n.setAttribute('content', theme === 'dark' ? '#0b2340' : '#f2efe7')
+        })
       } catch (e) {}
       try {
+        // A URL manda: /en/ e /es/ abrem nesses idiomas. Na raiz, vale a última escolha salva; sem ela, português.
+        var m = /^\/(en|es)(\/|\/index\.html)?$/.exec(location.pathname)
         var storedLocale = localStorage.getItem('locale')
-        var locale = storedLocale === 'en' || storedLocale === 'es' || storedLocale === 'pt'
-          ? storedLocale
-          : ((navigator.language || '').toLowerCase().indexOf('en') === 0
-              ? 'en'
-              : ((navigator.language || '').toLowerCase().indexOf('es') === 0 ? 'es' : 'pt'))
+        var locale = m ? m[1] : (storedLocale === 'en' || storedLocale === 'es' ? storedLocale : 'pt')
         document.documentElement.lang = locale === 'pt' ? 'pt-BR' : locale
       } catch (e) {}
     </script>
 
     <script defer src="/_vercel/insights/script.js"></script>
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Miguel Vaz",
-        "url": "https://miguelvaz.io/",
-        "jobTitle": "Desenvolvedor Full Stack",
-        "email": "mailto:miguelsouza7970@gmail.com",
-        "sameAs": [
-          "https://github.com/miguelvzs",
-          "https://linkedin.com/in/miguelvzs"
-        ],
-        "knowsAbout": [
-          "TypeScript",
-          "Node.js",
-          "React",
-          "Next.js",
-          "PostgreSQL",
-          "Google Cloud",
-          "Python",
-          "Inteligência Artificial",
-          "LLMs",
-          "OpenRouter",
-          "MCP"
-        ]
-      }
-    </script>
   </head>
   <body>
     <div id="root"></div>

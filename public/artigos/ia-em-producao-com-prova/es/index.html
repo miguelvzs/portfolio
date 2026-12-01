@@ -11,25 +11,41 @@
     <link rel="alternate" hreflang="en" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/en/" />
     <link rel="alternate" hreflang="es" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/es/" />
     <link rel="alternate" hreflang="x-default" href="https://miguelvaz.io/artigos/ia-em-producao-com-prova/" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#0b2340" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#f2efe7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b2340" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Miguel Vaz" />
     <meta property="og:locale" content="es_ES" />
+    <meta property="og:locale:alternate" content="pt_BR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:url" content="https://miguelvaz.io/artigos/ia-em-producao-com-prova/es/" />
     <meta property="og:title" content="IA en producción con pruebas: anclas, benchmarks y puntos de aprobación humana" />
     <meta property="og:description" content="Contrato, ancla en el fragmento de origen, umbral de confianza, benchmarks y aprobación humana: lo que necesita la salida de un modelo antes de convertirse en acción." />
-    <meta property="og:image" content="https://miguelvaz.io/og-image.png" />
+    <meta property="og:image" content="https://miguelvaz.io/og-image-es.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Foto y nombre de Miguel Vaz, desarrollador full stack, con la dirección miguelvaz.io" />
+    <meta property="article:published_time" content="2026-11-27" />
+    <meta property="article:author" content="https://miguelvaz.io/" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="IA en producción con pruebas: anclas, benchmarks y puntos de aprobación humana" />
     <meta name="twitter:description" content="Contrato, ancla en el fragmento de origen, umbral de confianza, benchmarks y aprobación humana: lo que necesita la salida de un modelo antes de convertirse en acción." />
-    <meta name="twitter:image" content="https://miguelvaz.io/og-image.png" />
+    <meta name="twitter:image" content="https://miguelvaz.io/og-image-es.png" />
+    <meta name="twitter:image:alt" content="Foto y nombre de Miguel Vaz, desarrollador full stack, con la dirección miguelvaz.io" />
     <script>
       try {
         var t = localStorage.getItem("theme")
         var dark = t === "dark" || t === "light" ? t === "dark" : !window.matchMedia("(prefers-color-scheme: light)").matches
         document.documentElement.classList.toggle("dark", dark)
         document.documentElement.style.colorScheme = dark ? "dark" : "light"
+        document.querySelectorAll('meta[name="theme-color"]').forEach(function (n) { n.setAttribute("content", dark ? "#0b2340" : "#f2efe7") })
         localStorage.setItem("locale", "es")
       } catch (e) {}
     </script>
@@ -37,12 +53,12 @@
     <link rel="stylesheet" href="/artigos/artigo.css" />
     <script defer src="/artigos/artigo.js"></script>
     <script defer src="/_vercel/insights/script.js"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"IA en producción con pruebas: anclas, benchmarks y puntos de aprobación humana","description":"Cómo hago que la salida de un modelo se convierta en acción solo con pruebas: contrato en Zod, ancla en el fragmento de origen, umbral de confianza, benchmarks y aprobación humana, en EnviaMind y en Vell.","inLanguage":"es","datePublished":"2026-11-27","author":{"@type":"Person","name":"Miguel Vaz","url":"https://miguelvaz.io/"},"mainEntityOfPage":"https://miguelvaz.io/artigos/ia-em-producao-com-prova/es/"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","@id":"https://miguelvaz.io/artigos/ia-em-producao-com-prova/es/#article","headline":"IA en producción con pruebas: anclas, benchmarks y puntos de aprobación humana","description":"Cómo hago que la salida de un modelo se convierta en acción solo con pruebas: contrato en Zod, ancla en el fragmento de origen, umbral de confianza, benchmarks y aprobación humana, en EnviaMind y en Vell.","inLanguage":"es","datePublished":"2026-11-27","image":{"@type":"ImageObject","url":"https://miguelvaz.io/og-image-es.png","width":1200,"height":630},"author":{"@type":"Person","@id":"https://miguelvaz.io/#person","name":"Miguel Vaz","url":"https://miguelvaz.io/"},"publisher":{"@id":"https://miguelvaz.io/#person"},"isPartOf":{"@type":"WebSite","@id":"https://miguelvaz.io/#website","url":"https://miguelvaz.io/","name":"Miguel Vaz"},"mainEntityOfPage":"https://miguelvaz.io/artigos/ia-em-producao-com-prova/es/"}</script>
   </head>
   <body>
     <a class="skip" href="#artigo">Saltar al artículo</a>
     <header class="topbar">
-      <a class="back" href="/#notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Volver al portafolio</a>
+      <a class="back" href="/es/#notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Volver al portafolio</a>
       <div class="tools">
         <nav aria-label="Idioma del artículo"><ul class="langs"><li><a href="/artigos/ia-em-producao-com-prova/" hreflang="pt-BR" lang="pt-BR" data-locale="pt">PT<span class="sr-only"> · Português</span></a></li><li><a href="/artigos/ia-em-producao-com-prova/en/" hreflang="en" lang="en" data-locale="en">EN<span class="sr-only"> · English</span></a></li><li><a href="/artigos/ia-em-producao-com-prova/es/" hreflang="es" lang="es" data-locale="es" aria-current="page">ES<span class="sr-only"> · Español</span></a></li></ul></nav>
         <button type="button" class="theme" data-theme-toggle data-label-light="Activar tema claro" data-label-dark="Activar tema oscuro" aria-label="Activar tema claro"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
@@ -133,7 +149,7 @@
       </nav>
     </main>
     <footer class="site">
-      Escrito por <a href="/">Miguel Vaz</a>, desarrollador full stack. <a href="https://linkedin.com/in/miguelvzs" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/miguelvzs" rel="noopener noreferrer">GitHub</a>
+      Escrito por <a href="/es/">Miguel Vaz</a>, desarrollador full stack. <a href="https://linkedin.com/in/miguelvzs" rel="noopener noreferrer">LinkedIn</a> · <a href="https://github.com/miguelvzs" rel="noopener noreferrer">GitHub</a>
     </footer>
   </body>
 </html>
