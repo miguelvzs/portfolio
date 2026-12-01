@@ -9,6 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "generate:og": "node scripts/generate-og-image.mjs",
+    "generate:icons": "node scripts/generate-icons.mjs",
     "generate:articles": "node scripts/artigos/build.mjs",
     "generate:cn": "node scripts/cn-primeira-dobra.mjs"
   },
