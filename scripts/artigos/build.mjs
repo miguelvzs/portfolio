@@ -5,7 +5,7 @@ import fs from "node:fs"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 
-const SITE = "https://miguelvaz.vercel.app"
+const SITE = "https://miguelvaz.io"
 const ROOT = path.resolve(import.meta.dirname, "../../public/artigos")
 const ORDER = ["migracao-cloud-run", "ia-em-producao-com-prova", "metodo-miguel"]
 const LOCALES = ["pt", "en", "es"]

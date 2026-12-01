@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://miguelvaz.vercel.app/sitemap.xml
+Sitemap: https://miguelvaz.io/sitemap.xml

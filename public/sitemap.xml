@@ -1,52 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://miguelvaz.vercel.app/</loc>
+    <loc>https://miguelvaz.io/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://miguelvaz.vercel.app/artigos/migracao-cloud-run/</loc>
+    <loc>https://miguelvaz.io/artigos/migracao-cloud-run/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://miguelvaz.vercel.app/artigos/migracao-cloud-run/en/</loc>
+    <loc>https://miguelvaz.io/artigos/migracao-cloud-run/en/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://miguelvaz.vercel.app/artigos/migracao-cloud-run/es/</loc>
+    <loc>https://miguelvaz.io/artigos/migracao-cloud-run/es/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/</loc>
+    <loc>https://miguelvaz.io/artigos/ia-em-producao-com-prova/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/en/</loc>
+    <loc>https://miguelvaz.io/artigos/ia-em-producao-com-prova/en/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://miguelvaz.vercel.app/artigos/ia-em-producao-com-prova/es/</loc>
+    <loc>https://miguelvaz.io/artigos/ia-em-producao-com-prova/es/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://miguelvaz.vercel.app/artigos/metodo-miguel/</loc>
+    <loc>https://miguelvaz.io/artigos/metodo-miguel/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://miguelvaz.vercel.app/artigos/metodo-miguel/en/</loc>
+    <loc>https://miguelvaz.io/artigos/metodo-miguel/en/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://miguelvaz.vercel.app/artigos/metodo-miguel/es/</loc>
+    <loc>https://miguelvaz.io/artigos/metodo-miguel/es/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>

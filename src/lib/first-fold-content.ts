@@ -5,7 +5,7 @@ export const profile = {
   email: "miguelsouza7970@gmail.com",
   github: "https://github.com/miguelvzs",
   linkedin: "https://linkedin.com/in/miguelvzs",
-  url: "https://miguelvaz.vercel.app",
+  url: "https://miguelvaz.io",
 }
 
 export const navItems: { id: NavId; href: string }[] = [
