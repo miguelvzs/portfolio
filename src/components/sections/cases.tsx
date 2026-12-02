@@ -110,16 +110,21 @@ export function Cases() {
                     </div>
                   )}
 
-                  {item.link && (
-                    <a
-                      href={item.link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 w-fit items-center gap-1 text-base text-muted-foreground underline-offset-4 transition-colors hover:text-brand hover:underline"
-                    >
-                      {item.link.label}
-                      <ArrowUpRight className="size-4" aria-hidden="true" />
-                    </a>
+                  {item.links && item.links.length > 0 && (
+                    <div className="flex flex-wrap gap-x-6">
+                      {item.links.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-11 w-fit items-center gap-1 text-base text-muted-foreground underline-offset-4 transition-colors hover:text-brand hover:underline"
+                        >
+                          {link.label}
+                          <ArrowUpRight className="size-4" aria-hidden="true" />
+                        </a>
+                      ))}
+                    </div>
                   )}
                 </Card>
               </Reveal>

@@ -64,24 +64,25 @@ export function AiProjectCard({ project, index }: { project: AiProject; index: n
         </ul>
 
         <div className="mt-auto flex flex-wrap gap-x-6">
-          <a
-            href={project.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-1 text-base text-muted-foreground transition-colors hover:text-brand"
-          >
-            {t.projects.viewRepo}
-            <ArrowUpRight className="size-4" aria-hidden="true" />
-          </a>
-          {project.slug === "validador-registros-tabulares" && (
-            <a
-              href="#demo"
-              className="inline-flex min-h-11 items-center gap-1 text-base text-muted-foreground transition-colors hover:text-brand"
-            >
-              {t.projects.tryDemo}
-              <ArrowDown className="size-4" aria-hidden="true" />
-            </a>
-          )}
+          {project.links.map((link) => {
+            const internal = link.href.startsWith("#")
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                {...(internal ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+                className="inline-flex min-h-11 items-center gap-1 text-base text-muted-foreground transition-colors hover:text-brand"
+              >
+                {link.label}
+                <span className="sr-only"> · {project.name}</span>
+                {internal ? (
+                  <ArrowDown className="size-4" aria-hidden="true" />
+                ) : (
+                  <ArrowUpRight className="size-4" aria-hidden="true" />
+                )}
+              </a>
+            )
+          })}
         </div>
       </Card>
     </Reveal>

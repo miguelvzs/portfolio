@@ -22,8 +22,8 @@ export const pt = {
     paragraphs: [
       "Sou desenvolvedor full stack na Enviagora. Lá, uso o Google Cloud com Terraform em todos os projetos e faço parte do time que constrói o EnviaMind, a plataforma única que reúne RH, operação, portaria, financeiro e diretoria.",
       "Em IA, construo fluxos feitos para produção. O que o modelo extrai passa por validação, limiar de confiança ou aprovação de uma pessoa antes de virar ação. Não fico preso a um provedor (Claude, Gemini e GPT via Vertex AI e OpenRouter), meço o custo de cada chamada e escolho o modelo por avaliação.",
-      "Antes do software, passei pela indústria: técnico em Desenvolvimento de Sistemas pelo SENAI, desenho técnico mecânico, manutenção eletromecânica e passagens por Panasonic, Hutchinson e P&D na Soft Film. Hoje curso Análise e Desenvolvimento de Sistemas no IFSP.",
-      "Fora do trabalho, tenho dois produtos em beta: o Morada, app para imigrantes que construí do app ao deploy, e o Studoo, app de estudos com IA feito com o time Ponto e Vírgula, do qual faço parte.",
+      "Sou de Extrema, em Minas Gerais. Antes do software, passei pela indústria: técnico em Desenvolvimento de Sistemas pelo SENAI, desenho técnico mecânico, manutenção eletromecânica e passagens por Panasonic, Hutchinson e P&D na Soft Film. Hoje curso Análise e Desenvolvimento de Sistemas no IFSP.",
+      "Fora do trabalho, tenho dois produtos em beta: o Morada, app para imigrantes que construí do app ao deploy, e o Studoo, app de estudos com IA feito com o time Ponto e Vírgula, do qual faço parte. Também desenvolvo para o CRIE, a APAE de Extrema, que atende pessoas com deficiência: o site da instituição e, num projeto de extensão do IFSP, um sistema de demandas da equipe.",
     ],
     stackLabel: "Stack",
     stack:
@@ -126,10 +126,12 @@ export const pt = {
             },
           ],
         },
-        link: {
-          href: "https://velldigital.com.br",
-          label: "site da Vell",
-        },
+        links: [
+          {
+            href: "https://velldigital.com.br",
+            label: "site da Vell",
+          },
+        ],
       },
       {
         slug: "morada",
@@ -145,10 +147,10 @@ export const pt = {
         ],
         arc: [
           ["problema", "Quem chega a um país novo usa o celular na rua, muitas vezes com uma mão e com dados móveis limitados. Precisa saber quanto ganhou e gastou, quem ainda deve e qual prazo de documento vence."],
-          ["fiz", "Construí o Morada do app ao deploy: o app nativo em Expo, a API em Next.js, o banco em PostgreSQL e as três línguas. O app registra o que entra e o que sai, separa o que é real do que está a receber ou a pagar, e guarda uma Jornada de documentos, com o próximo passo, o prazo e o que costuma ser pedido em cada trâmite."],
-          ["decisoes", "Saldo, totais e status são calculados só no servidor, para a tela inicial, as finanças, o relatório e o PDF sempre baterem. O saldo mostra só o que é real: o que está a receber ou a pagar nunca entra nele. O mesmo schema Zod valida o formulário no app e de novo na API. O app acessa o PostgreSQL só pela API, sem carregar segredos de banco no aparelho; com rede ruim, mostra a última leitura."],
+          ["fiz", "Construí o Morada do app ao deploy: o app nativo em Expo, a API em Next.js, o banco em PostgreSQL e as três línguas. O app registra o que entra e o que sai, separa o que é real do que está a receber ou a pagar, e guarda uma Jornada de documentos, com o próximo passo, o prazo e o que costuma ser pedido em cada trâmite. O lançamento é planejado para Espanha, Portugal, Irlanda e Estados Unidos, e o conteúdo de cada país vem de arquivos configuráveis, não do código da interface."],
+          ["decisoes", "Saldo, totais e status são calculados só no servidor, para a tela inicial, as finanças, o relatório e o PDF sempre baterem. O saldo mostra só o que é real: o que está a receber ou a pagar nunca entra nele. O mesmo schema Zod valida o formulário no app e de novo na API. O app acessa o PostgreSQL só pela API, sem carregar segredos de banco no aparelho; com rede ruim, mostra a última leitura. Etapa da Jornada sem fonte oficial e data de verificação não é publicada, e nenhuma diz \"obrigatório\". A política de privacidade e os termos de uso existem em português, espanhol e inglês, e um teste automatizado barra qualquer diferença de itens entre as três versões; havendo divergência, vale o português."],
           ["fora", "Uma versão web na v1: para os lembretes de prazo e o uso com o app fechado, optei pelo app nativo. O login só por código no e-mail virou senha, para entrar todo dia sem abrir o e-mail. E no dia da contratação o servidor da UE estava esgotado: escolhi o Canadá e aceitei cerca de 100 ms a mais por chamada."],
-          ["resultado", "Beta público aberto em getmorada.app/beta, com build no TestFlight desde 26/10/2026 e os primeiros testadores de fora já cadastrados. A API passa de 1.100 testes."],
+          ["resultado", "Beta público aberto em getmorada.app/beta, com build no TestFlight desde 26/10/2026 e os primeiros testadores de fora já cadastrados. A API passa de 1.100 testes. O site do produto está em getmorada.app."],
         ],
         gallery: {
           label: "Telas do app Morada, com dados fictícios",
@@ -170,15 +172,21 @@ export const pt = {
             },
           ],
         },
-        link: {
-          href: "https://getmorada.app/beta",
-          label: "getmorada.app/beta",
-        },
+        links: [
+          {
+            href: "https://getmorada.app",
+            label: "site do Morada",
+          },
+          {
+            href: "https://getmorada.app/beta",
+            label: "beta público",
+          },
+        ],
       },
       {
         slug: "studoo",
         title: "Studoo, app de estudos com IA",
-        intro: "Em beta na web, no Android e no iPhone. Feito com o time Ponto e Vírgula, com Julio Akamine.",
+        intro: "Em beta na web, no Android e no iPhone. Feito com o time Ponto e Vírgula, com Julio Akamine, para o Hack Brasil 2026, na trilha Acesso à educação.",
         flowLabel: "o caminho de uma lição",
         flow: [
           {
@@ -199,11 +207,11 @@ export const pt = {
           },
         ],
         arc: [
-          ["problema", "Quem estuda sozinho, sobretudo pelo celular, encontra vídeo e PDF de sobra, mas trava na hora de fazer. O gabarito diz que errou e não diz onde o raciocínio desviou. O que essa pessoa tem à mão é o caderno, a apostila e o telefone: no Brasil, 87% dos usuários de internet das classes D e E acessam só pelo celular (TIC Domicílios 2025)."],
+          ["problema", "Quem estuda sozinho, sobretudo pelo celular, encontra vídeo e PDF de sobra, mas trava na hora de fazer. O gabarito diz que errou e não diz onde o raciocínio desviou. O que essa pessoa tem à mão é o caderno, a apostila e o telefone. No Brasil, 87% dos usuários de internet das classes D e E acessam só pelo celular (TIC Domicílios 2025), e só 5,2% dos estudantes do 3º ano do ensino médio da rede pública aprendem o esperado em matemática (Saeb 2023)."],
           ["fizemos", "O estudante escreve um assunto ou envia a foto do caderno, um PDF, um DOCX ou um CSV, e recebe uma trilha de lições curtas com exercícios. Cada lição feita do material mostra o trecho literal e a página de onde saiu. Quando ele erra, a IA localiza onde o raciocínio desviou e monta uma Ponte de 3 passos: outro caminho para entender a ideia, um exemplo novo e um desafio. Depois ele volta ao exercício. No fim da lição, explica o que entendeu ao Stu, por texto ou voz, e recebe um retorno em quatro partes: o que fez sentido, o que revisar, uma pergunta para levar a ideia adiante e o próximo passo."],
           ["decisoes", "A IA sugere, mas não decide: nada do que ela gera entra sem controle explícito da pessoa. O servidor procura a citação na página indicada; se não encontra, mostra a página e avisa que o trecho não foi localizado. A IA fica atrás de uma fronteira única no servidor, com saída estruturada e triagem de segurança, e o texto do estudante é tratado como dado, nunca como instrução. Web e app usam o mesmo contrato, e o progresso fica no servidor, para a mesma conta continuar nas três plataformas. O arquivo enviado não é gravado, e o texto lido expira em 24 horas."],
           ["fora", "O app ainda está fora das lojas: no Android a instalação é por APK, e no iPhone pelo TestFlight. A citação prova que o trecho existe no material, não que a explicação da IA está certa."],
-          ["resultado", "Em beta na web, no Android (7 ou mais novo) e no iPhone. É grátis, em português e abre sem cadastro. O CI roda 1.587 testes automatizados, sem falhas (execução de 29/11/2026, commit cfe19cf). Numa medição na produção em 30/11/2026, 21 de 22 lições geradas de materiais enviados citaram um trecho que o servidor localizou na página indicada. A amostra é pequena: 6 materiais em DOCX, escritos por nós, em uma execução."],
+          ["resultado", "Em beta na web, no Android (7 ou mais novo) e no iPhone. É grátis, em português e abre sem cadastro. O CI roda 1.587 testes automatizados, sem falhas (execução de 29/11/2026, commit cfe19cf). Numa medição na produção em 30/11/2026, 21 de 22 lições geradas de materiais enviados citaram um trecho que o servidor localizou na página indicada. A amostra é pequena: 6 materiais em DOCX, escritos por nós, em uma execução. O código, a demo e um vídeo de 3 minutos são públicos."],
         ],
         gallery: {
           label: "Telas do Studoo na web",
@@ -225,6 +233,24 @@ export const pt = {
             },
           ],
         },
+        links: [
+          {
+            href: "https://hellostudoo.com.br",
+            label: "site do Studoo",
+          },
+          {
+            href: "https://app.hellostudoo.com.br",
+            label: "demo sem conta",
+          },
+          {
+            href: "https://github.com/team-ponto-virgula/studoo-hack-brasil",
+            label: "código no GitHub",
+          },
+          {
+            href: "https://youtu.be/lGHuugtIjQU",
+            label: "vídeo de 3 min",
+          },
+        ],
       },
       {
         slug: "quebra-gelo",
@@ -282,6 +308,12 @@ export const pt = {
             },
           ],
         },
+        links: [
+          {
+            href: "https://github.com/JulioAkaminee/devday-hackathon",
+            label: "código no GitHub",
+          },
+        ],
       },
     ] as CaseCopy[],
   },
@@ -394,22 +426,53 @@ export const pt = {
     noLink: "sem link público",
     products: {
       morada: {
-        description: "App para imigrantes: saldo real, Jornada de documentos e resumo mensal de finanças. Beta público, em português, espanhol e inglês.",
+        description: "App para imigrantes: saldo real, Jornada de documentos e resumo mensal de finanças. Beta público, pensado para Espanha, Portugal, Irlanda e Estados Unidos, com a interface e os textos legais em português, espanhol e inglês.",
         role: "Produto meu: app, API, banco e deploy.",
-        thumbAlt: "Tela inicial do Morada com o saldo em euros e o equivalente em reais.",
+        thumbAlt: "Imagem de divulgação do Morada em português, sobre fundo escuro: o logo e o nome \"morada\" no topo, o título \"O melhor amigo do imigrante.\", a linha \"Dinheiro, documentos e gente do seu lado no país novo. Em português, español e English.\" e o símbolo da casa em roxo e branco à direita.",
+        ogVariant: "pt",
+        links: [
+          {
+            href: "https://getmorada.app",
+            label: "site",
+          },
+          {
+            href: "https://getmorada.app/beta",
+            label: "beta público",
+          },
+        ],
       },
       studoo: {
-        description: "App de estudos com IA: a foto do caderno vira trilha de lições com citação de página, o erro vira uma ponte de 3 passos e o estudante ensina ao Stu. Em beta na web, no Android e no iPhone.",
+        description: "App de estudos com IA: a foto do caderno vira trilha de lições com citação de página, o erro vira uma ponte de 3 passos e o estudante ensina ao Stu. Em beta na web, no Android e no iPhone. Feito para o Hack Brasil 2026, trilha Acesso à educação.",
         role: "Feito com o time Ponto e Vírgula, com Julio Akamine.",
-        thumbAlt: "Mapa da trilha do Studoo, com lições em sequência.",
+        thumbAlt: "Imagem de divulgação do Studoo: o título \"Seu caderno vira lição.\", a frase \"O Stu cria lições curtas e explica de outro jeito quando você erra.\", o endereço hellostudoo.com.br e o mascote Stu, azul, de óculos, com mochila e livro, cercado pelas formas de começar uma lição: foto do caderno, PDF ou documento, ou só o assunto.",
+        links: [
+          {
+            href: "https://hellostudoo.com.br",
+            label: "site",
+          },
+          {
+            href: "https://app.hellostudoo.com.br",
+            label: "demo sem conta",
+          },
+        ],
       },
       vellfinancing: {
         problem: "Planilha de controle financeiro quebra em três pontos: não sincroniza entre dispositivos, não importa o extrato do banco e não sobrevive a um arquivo corrompido.",
-        did: "Controle financeiro pessoal em pt-BR: lançamentos, orçamento por categoria, metas e investimentos, com importação de extrato OFX ou CSV, categorização por descrição e deduplicação por hash. Exporta em Excel, PDF e backup em JSON.",
+        did: "Controle financeiro pessoal em pt-BR, em sete telas: Visão Geral, A Pagar, Histórico, Orçamento, Metas, Investimentos e Configurações. Registra receitas e despesas, importa extrato OFX ou CSV com categorização por descrição e deduplicação por hash, e exporta em Excel, PDF e backup em JSON. Entra com e-mail e senha ou com Google (Google Identity Services, com o ID token verificado no backend).",
         decision: "Os dados saíram de um blob JSON num KV para tabelas relacionais no PostgreSQL, e toda consulta é escopada pelo usuário do token. O frontend usa scripts clássicos, sem etapa de build, e um teste falha se algum handler referenciado não existir. Custo aceito: sem tree-shaking.",
-        result: "30 testes automatizados e CI com lint e testes em todo push. Limites conhecidos: um CSV separado por vírgula com decimal em vírgula só é lido com o delimitador ;, e a edição do mesmo registro em dois dispositivos ao mesmo tempo vale a última gravação.",
+        result: "30 testes automatizados e CI com lint e testes em todo push. A demo abre em modo somente leitura, sem conta e com dados fictícios, pelo parâmetro ?demo. Limites conhecidos: um CSV separado por vírgula com decimal em vírgula só é lido com o delimitador ;, e a edição do mesmo registro em dois dispositivos ao mesmo tempo vale a última gravação.",
         role: "Desenvolvimento completo, do zero.",
-        thumbAlt: "Esquema do MV Financing: o extrato importado vira lançamentos, orçamento por categoria, meta e investimentos.",
+        thumbAlt: "Painel Visão Geral do MV Financing (no app, Vell Financing) em modo demonstração, no tema escuro: os cartões de receita, gastos pagos, a pagar e saldo livre de dezembro de 2026, as listas de receitas e despesas, o gráfico por categoria e o aviso \"Modo demonstração · dados fictícios · somente leitura\".",
+        links: [
+          {
+            href: "https://vellfinancing.vercel.app/?demo",
+            label: "ver a demo (somente leitura)",
+          },
+          {
+            href: "https://github.com/miguelvzs/vellfinancing",
+            label: "ver repositório",
+          },
+        ],
       },
     } as Record<"morada" | "studoo" | "vellfinancing", ProductCopy>,
     olderHeading: "Projetos anteriores (web)",
@@ -433,7 +496,34 @@ export const pt = {
         role: "Desenvolvimento front-end completo, do zero.",
         thumbAlt: "Tela inicial do ELOS, com os módulos de usuários, endereços, estabelecimentos e mensagens.",
       },
-    } as Record<"cortex" | "modus" | "elos", ProductCopy>,
+      assistenteEstudos: {
+        title: "Assistente de Estudos",
+        description: "Chat de estudos em React que consulta a API da OpenAI por uma função no servidor. Mantém as mensagens da sessão, envia as últimas três trocas como contexto e aplica um limite diário de uso. A chave fica só no servidor.",
+        role: "Trabalho individual de Desenvolvimento Web Front End, no IFSP: front-end em React e a função de integração.",
+        thumbAlt: "Tela inicial do Assistente de Estudos (IFAI, IFSP Bragança Paulista): a pergunta \"Vamos estudar?\", filtros por matéria, seis perguntas sugeridas e a caixa para perguntar sobre os estudos.",
+        links: [
+          {
+            href: "https://assistente-estudos-three.vercel.app",
+            label: "abrir o site",
+          },
+          {
+            href: "https://github.com/miguelvzs/assistente-estudos",
+            label: "ver repositório",
+          },
+        ],
+      },
+      tocaAi: {
+        title: "Toca Aí",
+        description: "Player e gerenciador de músicas no terminal, em Python com orientação a objetos e SQLite3. Guarda artistas, álbuns, músicas e playlists em 6 tabelas e toca com fila, modo aleatório e repetição, além de histórico e relatórios. Cada ação passa por menu, repositório e uma única classe de banco, e há testes automáticos.",
+        role: "Atividade de Programação Orientada a Objetos no IFSP: do modelo de dados ao menu.",
+        links: [
+          {
+            href: "https://github.com/miguelvzs/player-musicas-terminal",
+            label: "ver repositório",
+          },
+        ],
+      },
+    } as Record<"cortex" | "modus" | "elos" | "assistenteEstudos" | "tocaAi", ProductCopy>,
     ai: {
       "validador-registros-tabulares": {
         description:
@@ -443,6 +533,7 @@ export const pt = {
           "5 de 10 pedidos rejeitados recuperados pelo agente, no lote de exemplo",
           "processamento em menos de 1 s",
           "13 verificações de ponta a ponta, incluindo o MCP via JSON-RPC",
+          "9 regras de validação, com todos os motivos de cada registro numa só passada",
         ],
         diagramSteps: [
           "Planilha de pedidos",
@@ -452,27 +543,121 @@ export const pt = {
           "Registros recuperados",
         ],
         problem: "Planilhas de pedidos chegam com ID vazio ou duplicado, e-mail inválido, total que não confere e prazo vencido.",
-        decision: "As regras de negócio rodam sem IA. O agente só vê o que foi rejeitado e só corrige o que dá para deduzir dos outros campos do pedido: cliente, SKU, ID e prazo nunca são inventados. Um servidor MCP expõe as ferramentas a outros agentes.",
+        decision: "As regras de negócio rodam sem IA e vivem em config.yaml: trocar de domínio é editar YAML, não código. O agente só vê o que foi rejeitado e só corrige o que dá para deduzir dos outros campos do pedido: cliente, SKU, ID e prazo nunca são inventados, e cada correção fica assinada na planilha. O mesmo núcleo é exposto por três superfícies, sem regra duplicada: o terminal, a API HTTP em FastAPI e um servidor MCP que fala JSON-RPC.",
         diagramAlt: "Fluxo do validador: planilha de pedidos, API em FastAPI, regra de negócio, agente que relê os rejeitados e registros recuperados.",
+        links: [
+          {
+            href: "#demo",
+            label: "testar aqui embaixo",
+          },
+          {
+            href: "https://github.com/miguelvzs/validador-registros-tabulares",
+            label: "ver repositório",
+          },
+        ],
       },
       "pipeline-tendencia-conteudo": {
         description:
-          "Pipeline que ingere dados de APIs externas, filtra, classifica com um agente de LLM e executa o fluxo completo sem intervenção humana.",
-        role: "Pipeline, integração com o agente e deploy.",
-        highlights: ["publicado em contêiner na Fly.io"],
+          "Lê o que o Brasil está pesquisando no feed público do Google Trends, decide o que pode virar estampa de capinha, escreve o texto, cria a arte, compõe o produto, monta o vídeo vertical, publica no TikTok e confirma o resultado. Do sinal ao post publicado, sem ninguém no meio.",
+        role: "Pipeline, integração com o agente e deploy. Feito como case de um processo seletivo de estágio em RPA.",
+        highlights: [
+          "0 de 10 tendências aprovadas na leitura real do Google Trends Brasil",
+          "3 de 7 aprovadas na lista injetada com casos válidos",
+          "8 a 15 s na etapa de triagem",
+          "82 s do sinal ao post confirmado numa execução medida, e na prática de 1,5 a 3 min, porque o processamento do TikTok varia",
+          "3 formas de disparo: n8n, API HTTP em FastAPI e terminal",
+          "contêiner na Fly.io, com a documentação da API ao vivo em /docs",
+        ],
         diagramSteps: ["Sinal externo (API)", "Ingestão", "Agente classifica", "Fluxo executado", "Publicação"],
         diagram: {
-          alt: "Diagrama de cinco etapas em sequência: APIs externas, ingestão e filtro, classificação por um agente de LLM, execução sem intervenção humana e publicação em contêiner na Fly.io.",
+          alt: "Diagrama de seis etapas em sequência: o radar lê o Google Trends e faz a triagem, texto e arte vetorial são criados em paralelo, a arte é composta por código no produto, o vídeo vertical é montado, o post é publicado no TikTok com a marcação de conteúdo gerado por IA e a confirmação acompanha o estado até o fim.",
+          caption: "As seis etapas de cada execução, do sinal ao post confirmado.",
           legends: [
-            "APIs externas",
-            "Ingestão e filtro",
-            "Classificação por um agente de LLM",
-            "Execução sem intervenção humana",
-            "Publicação em contêiner na Fly.io",
+            "Radar: Google Trends e triagem",
+            "Criação em paralelo: texto e arte vetorial",
+            "Composição por código no produto",
+            "Vídeo 9:16 (1080×1920)",
+            "Publicação no TikTok, com marcação de IA",
+            "Confirmação assíncrona",
           ],
         },
+        problem: "Uma fábrica sob demanda não tem estoque para escoar: se uma estética viraliza na terça, ela pode estar impressa numa capinha na terça. O gargalo é o marketing. Entre perceber a tendência e ter o post no ar há briefing, designer, aprovação e fila, e a janela de atenção já fechou.",
+        decision: "O radar existe principalmente para recusar. Numa leitura real, o feed trouxe política, processo, clube de futebol, nome de pessoa e provável acidente, e nada disso vira estampa. A triagem barra política, tragédia, pessoa real, marca de terceiro e clube, e devolver lista vazia é o resultado esperado. Quando nada passa, o catálogo curado de 14 movimentos estéticos, em 3 produtos (42 combinações), assume sem derrubar a publicação. A arte é composta na silhueta da capinha por código, não por IA, para ser exatamente a que a fábrica produziria.",
+        links: [
+          {
+            href: "https://gocase-tiktok-automacao.fly.dev/docs",
+            label: "abrir a API ao vivo (/docs)",
+          },
+          {
+            href: "https://github.com/miguelvzs/pipeline-tendencia-conteudo",
+            label: "ver repositório",
+          },
+        ],
       },
     } as Record<"validador-registros-tabulares" | "pipeline-tendencia-conteudo", AiProjectCopy>,
+    social: {
+      heading: "Impacto social e ferramentas abertas",
+      lead: "Trabalhos para o CRIE, a APAE de Extrema, e uma ferramenta de estudo aberta. O código de todos está no GitHub.",
+      items: [
+        {
+          slug: "site-crie",
+          title: "CRIE / APAE de Extrema: site institucional",
+          problem: "O CRIE atende gratuitamente pessoas com deficiência e suas famílias em Extrema (MG) desde 1991. O site anterior era um WordPress abandonado em 2019.",
+          did: "Site no ar em Next.js 16 (App Router), TypeScript e Tailwind CSS v4: uma landing com âncoras e uma rota de notícias em MDX. Todo o texto vive num arquivo JSON fora dos componentes, então editar o conteúdo não exige tocar em React.",
+          decision: "Acessibilidade WCAG 2.1 AA como requisito de negócio, porque a instituição atende pessoas com deficiência: controle de fonte e de contraste, VLibras, skip link e foco visível, e tipografia em rem para o A+ e o A- funcionarem. Sem carrossel, porque ele esconde conteúdo. O formulário de contato usa honeypot no lugar de captcha, porque o captcha barra justamente o público do site, e exige consentimento LGPD explícito.",
+          result: "No ar em crieextrema.vercel.app. Segundo o README, ainda falta ligar o fluxo de doação, e o que não tem fonte aparece como fallback visível, nunca como valor inventado.",
+          role: "Desenvolvimento do site, a partir de um pacote de design.",
+          links: [
+            {
+              href: "https://crieextrema.vercel.app",
+              label: "abrir o site",
+            },
+            {
+              href: "https://github.com/miguelvzs/site-crie",
+              label: "ver repositório",
+            },
+          ],
+          thumbAlt: "Seção História do site do CRIE, Centro de Integração Especial de Extrema (MG): o cabeçalho com o logo e o botão Doar agora, o título \"Trinta e cinco anos de reconhecimento\", uma foto da sede com um ipê branco florido, sem pessoas, e a linha do tempo de 1991 a 2016, da fundação à autorização como centro de atendimento educacional especializado.",
+        },
+        {
+          slug: "sistema-demandas-crie",
+          title: "CRIE / APAE de Extrema: sistema de demandas",
+          problem: "A equipe do CRIE levanta demandas em reuniões semanais, e hoje elas ficam em papel e planilhas, sem controle central. Retomar uma demanda antiga leva tempo, e algumas ficam esquecidas, sem conclusão.",
+          did: "Sistema web para registrar e acompanhar as demandas e guardar o histórico de forma consultável. É um projeto de extensão do curso de Análise e Desenvolvimento de Sistemas do IFSP, em equipe de cinco pessoas. Fiquei com o back-end: API REST em Python e Flask orientada a objetos, PostgreSQL e migrações em Alembic. O front-end é em React, e o banco sobe com Docker Compose.",
+          decision: "Privacidade desde os requisitos. O sistema trata dados de pessoas atendidas, parte delas menores de idade, então o repositório tem só dados fictícios: nenhum dado real de assistidos ou das famílias é versionado, usado em desenvolvimento nem exibido em protótipos.",
+          result: "O que está público é o código e a documentação: plano de projeto, requisitos e divisão de papéis. Não há demonstração no ar.",
+          role: "Desenvolvedor back-end, em equipe de cinco.",
+          links: [
+            {
+              href: "https://github.com/miguelvzs/sistema-demandas-crie",
+              label: "ver repositório",
+            },
+          ],
+          thumbAlt: "Diagrama do sistema: a reunião da equipe leva as demandas para a interface web, que conversa com a API REST, que grava no banco de dados com migrações; a interface, a API e o banco ficam dentro de uma fronteira tracejada com um cadeado, a privacidade desde os requisitos.",
+          thumbCaption: "Da reunião ao registro no banco: interface em React, API em Flask e PostgreSQL com Alembic, dentro da fronteira de privacidade (LGPD).",
+        },
+        {
+          slug: "poo-visual",
+          title: "POO Visual",
+          problem: "Estudar Programação Orientada a Objetos em Python costuma exigir instalar um ambiente antes da primeira linha. A proposta foi estudar sem instalar nada.",
+          did: "Site de estudo para a disciplina de POO do ADS, no IFSP Bragança Paulista, com o Python rodando no próprio navegador via Pyodide: lições, exercícios com correção, quiz, anotações e desenho sobre as telas. Notas, desenhos e progresso ficam no localStorage de quem usa.",
+          decision: "São arquivos estáticos, e basta um servidor local para rodar. Duas funções da Vercel guardam o registro de estudo na nuvem, e o site continua funcionando sem elas.",
+          result: "No ar em poo-visual.vercel.app, com o código aberto. O conteúdo foi gerado com apoio de IA a partir do material da disciplina e deve ser conferido antes de ser usado como fonte.",
+          role: "Desenvolvimento completo.",
+          links: [
+            {
+              href: "https://poo-visual.vercel.app",
+              label: "abrir o site",
+            },
+            {
+              href: "https://github.com/miguelvzs/poo-visual",
+              label: "ver repositório",
+            },
+          ],
+          thumbAlt: "Tela inicial do POO Visual: o título, a descrição das dez lições, o progresso de 0 de 10 lições com o botão para começar a Lição 1, a lista de lições ao lado e, no topo, as ferramentas de foco, desenho e anotações.",
+        },
+      ],
+    },
   },
   demo: {
     eyebrow: "Roda nesta página",

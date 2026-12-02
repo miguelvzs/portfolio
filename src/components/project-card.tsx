@@ -10,10 +10,32 @@ function Thumb({ project }: { project: ProductProject }) {
   const { thumb } = project
   if (!thumb) return null
   if ("kind" in thumb) {
-    return (
+    const diagram = (
       <div className="overflow-hidden rounded-md border border-border">
         <DiagramSvg media={thumb} alt={project.thumbAlt ?? project.name} />
       </div>
+    )
+    if (!project.thumbCaption) return diagram
+    return (
+      <figure>
+        {diagram}
+        <figcaption className="mt-2 text-base leading-relaxed text-muted-foreground">{project.thumbCaption}</figcaption>
+      </figure>
+    )
+  }
+  // Imagem de divulgação (1200×630): inteira, na proporção dela, sem corte de logo nem de texto.
+  if (thumb.aspect === "native") {
+    return (
+      <img
+        src={thumb.src}
+        alt={project.thumbAlt ?? ""}
+        width={thumb.width}
+        height={thumb.height}
+        loading="lazy"
+        decoding="async"
+        style={{ aspectRatio: `${thumb.width} / ${thumb.height}` }}
+        className="h-auto w-full rounded-md border border-border object-contain"
+      />
     )
   }
   return (
@@ -46,21 +68,23 @@ export function ProjectCard({ project, index }: { project: ProductProject; index
     ] as const
   ).filter((row): row is [(typeof row)[0], string] => Boolean(row[1]))
 
+  const external = project.links ?? (project.href ? [{ href: project.href, label: project.displayUrl ?? t.projects.openSite }] : [])
   const links = (
     <div className="mt-auto flex flex-wrap items-center gap-x-6">
-      {project.href ? (
+      {external.length === 0 && <p className="min-h-11 pt-2.5 text-base text-muted-foreground">{t.projects.noLink}</p>}
+      {external.map((link) => (
         <a
-          href={project.href}
+          key={link.href}
+          href={link.href}
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex min-h-11 w-fit items-center gap-1 text-base text-muted-foreground transition-colors hover:text-brand"
         >
-          {project.displayUrl ?? t.projects.openSite}
+          {link.label}
+          <span className="sr-only"> · {project.name}</span>
           <ArrowUpRight className="size-4" aria-hidden="true" />
         </a>
-      ) : (
-        <p className="min-h-11 pt-2.5 text-base text-muted-foreground">{t.projects.noLink}</p>
-      )}
+      ))}
       {project.caseHref && (
         <a
           href={project.caseHref}

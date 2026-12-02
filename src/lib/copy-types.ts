@@ -16,7 +16,8 @@ export type CaseCopy = {
   body?: string
   arc: [ArcKey, string][]
   stack?: string
-  link?: { href: string; label: string }
+  /** Links públicos do caso, na ordem em que aparecem. */
+  links?: LinkCopy[]
   image?: { alt: string; caption: string }
   /**
    * Galeria de telas e diagramas do caso. A mídia fica em src/lib/media.ts (CASE_GALLERIES),
@@ -40,7 +41,12 @@ export type ExperienceCopy = {
   more?: string[]
 }
 
+/** Link público. href começando com "#" aponta para esta página; os outros abrem em nova aba. */
+export type LinkCopy = { href: string; label: string }
+
 export type ProductCopy = {
+  /** Nome do card, quando ele muda com o idioma (Projetos anteriores). */
+  title?: string
   /** Texto corrido do card. Nos cards estruturados (problem, did, decision, result), fica de fora. */
   description?: string
   role: string
@@ -50,9 +56,17 @@ export type ProductCopy = {
   result?: string
   /** Texto alternativo da miniatura do card (a imagem fica em content.ts). Sem ele, a miniatura é decorativa. */
   thumbAlt?: string
+  /** Legenda visível abaixo da miniatura (usada nos diagramas). */
+  thumbCaption?: string
+  /** Qual imagem de divulgação localizada usar (Morada tem uma por idioma). */
+  ogVariant?: "pt" | "en" | "es"
+  /** Links públicos do card; sem eles, vale o href único de content.ts. */
+  links?: LinkCopy[]
 }
 
 export type AiProjectCopy = {
+  /** Links do card (repositório, API ao vivo ou a demo desta página, com href "#demo"). */
+  links: LinkCopy[]
   description: string
   role: string
   highlights: string[]
@@ -83,3 +97,17 @@ export type SkillId =
   | "seguranca-e-integracoes"
   | "implantar-e-pilotar"
   | "coordenar-agentes"
+
+/** Projeto da subseção "Impacto social e ferramentas abertas": card estruturado com miniatura. */
+export type SocialProjectCopy = {
+  slug: "site-crie" | "sistema-demandas-crie" | "poo-visual"
+  title: string
+  problem: string
+  did: string
+  decision: string
+  result: string
+  role: string
+  links: LinkCopy[]
+  thumbAlt: string
+  thumbCaption?: string
+}

@@ -48,6 +48,18 @@ export function Projects() {
 
         <ValidatorDemo />
 
+        <Reveal>
+          <h3 className="mt-16 mb-2 font-mono text-[13px] tracking-widest text-muted-foreground uppercase">
+            {t.projects.social.heading}
+          </h3>
+          <p className="mb-6 max-w-2xl text-base leading-relaxed text-foreground">{t.projects.social.lead}</p>
+        </Reveal>
+        <div className="grid gap-6 sm:grid-cols-2">
+          {content.socialProjects.map((project, i) => (
+            <ProjectCard key={project.slug} project={project} index={i} />
+          ))}
+        </div>
+
         <details className="group mt-12">
           <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-border px-4 font-mono text-[13px] tracking-widest text-muted-foreground uppercase transition-colors hover:border-brand hover:text-brand [&::-webkit-details-marker]:hidden">
             <ChevronDown aria-hidden="true" className="size-4 transition-transform group-open:rotate-180" />

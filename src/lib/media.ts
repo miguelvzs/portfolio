@@ -17,8 +17,15 @@ import quebraGeloCiclo from "@/assets/diagramas/quebra-gelo-arquitetura.svg?raw"
 import quebraGeloCicloVertical from "@/assets/diagramas/quebra-gelo-arquitetura-vertical.svg?raw"
 import radar from "@/assets/diagramas/radar-arquitetura.svg?raw"
 import radarVertical from "@/assets/diagramas/radar-arquitetura-vertical.svg?raw"
-import mvFinancing from "@/assets/diagramas/mvfinancing.svg?raw"
-import moradaThumb from "@/assets/projetos/morada-thumb.webp"
+import crieDemandas from "@/assets/diagramas/crie-demandas.svg?raw"
+import moradaOgPt from "@/assets/projetos/morada-og-pt.webp"
+import moradaOgEn from "@/assets/projetos/morada-og-en.webp"
+import moradaOgEs from "@/assets/projetos/morada-og-es.webp"
+import studooOg from "@/assets/projetos/studoo-og.webp"
+import mvFinancingDemo from "@/assets/projetos/mvfinancing-demo.webp"
+import crieSite from "@/assets/projetos/crie-site.webp"
+import pooVisual from "@/assets/projetos/poo-visual.webp"
+import assistenteEstudos from "@/assets/projetos/assistente-estudos.webp"
 import cortex from "@/assets/projetos/cortex.webp"
 import modus from "@/assets/projetos/modus.webp"
 import elos from "@/assets/projetos/elos.webp"
@@ -30,6 +37,8 @@ export type ImageSize = {
   height: number
   /** Enquadramento no recorte 16:10 (object-position), quando o padrão "topo, centro" corta algo importante. */
   position?: string
+  /** "native": mostra a imagem inteira na proporção dela (imagens de divulgação 1200×630, sem corte). */
+  aspect?: "native"
 }
 
 /**
@@ -82,22 +91,29 @@ export const CASE_GALLERIES: Partial<Record<CaseCopy["slug"], CaseMedia[]>> = {
   ],
 }
 
-/** Miniaturas dos cards de Projetos (16:10). */
+/** Imagens de divulgação oficiais (Open Graph, 1200×630), mostradas inteiras, sem corte. */
+const og = (src: string): ImageSize => ({ src, width: 1200, height: 630, aspect: "native" })
+export const MORADA_OG = { pt: og(moradaOgPt), en: og(moradaOgEn), es: og(moradaOgEs) }
+
+/** Miniaturas dos cards de Projetos (16:10, salvo as de divulgação). */
 export const PROJECT_THUMBS = {
-  morada: { src: moradaThumb, width: 640, height: 400 },
-  studoo: { src: studooMapa, width: 1280, height: 720, position: "left top" },
+  studoo: og(studooOg),
+  vellfinancing: { src: mvFinancingDemo, width: 1280, height: 800 },
+  crieSite: { src: crieSite, width: 1280, height: 800 },
+  pooVisual: { src: pooVisual, width: 1280, height: 800 },
   cortex: { src: cortex, width: 1200, height: 750 },
   modus: { src: modus, width: 1200, height: 750 },
   elos: { src: elos, width: 1200, height: 750 },
+  assistenteEstudos: { src: assistenteEstudos, width: 1200, height: 750 },
 } satisfies Record<string, ImageSize>
 
 export const PROJECT_SVGS = {
-  vellfinancing: { kind: "svg", markup: mvFinancing, width: 1200, height: 750 },
+  crieDemandas: { kind: "svg", markup: crieDemandas, width: 640, height: 400 },
   radar: {
     kind: "svg",
     markup: radar,
-    width: 1196,
+    width: 1444,
     height: 180,
-    mobile: { markup: radarVertical, width: 324, height: 716 },
+    mobile: { markup: radarVertical, width: 324, height: 864 },
   },
 } satisfies Record<string, MediaSvg>

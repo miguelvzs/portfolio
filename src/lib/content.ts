@@ -1,7 +1,7 @@
 import type { Messages, NavId } from "@/lib/i18n-types"
-import type { ExperienceCopy } from "@/lib/copy-types"
+import type { ExperienceCopy, LinkCopy, SocialProjectCopy } from "@/lib/copy-types"
 import { profile, navItems } from "@/lib/first-fold-content"
-import { PROJECT_SVGS, PROJECT_THUMBS, type ImageSize, type MediaSvg } from "@/lib/media"
+import { MORADA_OG, PROJECT_SVGS, PROJECT_THUMBS, type ImageSize, type MediaSvg } from "@/lib/media"
 
 export { profile, navItems }
 
@@ -24,6 +24,11 @@ export type ProductProject = {
   thumbAlt?: string
   /** Âncora do caso completo nesta página (ex.: "#morada"). */
   caseHref?: string
+  /** Legenda visível abaixo da miniatura. */
+  thumbCaption?: string
+  /** Links públicos; quando existem, substituem href/displayUrl. */
+  links?: LinkCopy[]
+  ogVariant?: "pt" | "en" | "es"
 }
 
 export type AiProject = {
@@ -31,7 +36,7 @@ export type AiProject = {
   name: string
   description: string
   role: string
-  repoUrl: string
+  links: LinkCopy[]
   highlights: string[]
   diagramSteps: string[]
   problem?: string
@@ -45,10 +50,9 @@ const productMeta: Omit<ProductProject, "description" | "role">[] = [
   {
     slug: "morada",
     name: "Morada",
-    href: "https://getmorada.app/beta",
-    displayUrl: "getmorada.app/beta",
     highlight: true,
-    thumb: PROJECT_THUMBS.morada,
+    // A imagem de divulgação do idioma ativo entra em buildContent (ogVariant).
+    thumb: MORADA_OG.pt,
     caseHref: "#morada",
   },
   {
@@ -61,9 +65,7 @@ const productMeta: Omit<ProductProject, "description" | "role">[] = [
   {
     slug: "vellfinancing",
     name: "MV Financing",
-    href: "https://github.com/miguelvzs/vellfinancing",
-    displayUrl: "github.com/miguelvzs/vellfinancing",
-    thumb: PROJECT_SVGS.vellfinancing,
+    thumb: PROJECT_THUMBS.vellfinancing,
   },
 ]
 
@@ -71,20 +73,26 @@ const olderMeta: Omit<ProductProject, "description" | "role">[] = [
   { slug: "cortex", name: "Cortex", thumb: PROJECT_THUMBS.cortex, href: "https://cortex-demo-eight.vercel.app/", displayUrl: "cortex-demo-eight.vercel.app" },
   { slug: "modus", name: "Modus", thumb: PROJECT_THUMBS.modus, href: "https://plataformamodus.vercel.app/?demo", displayUrl: "plataformamodus.vercel.app" },
   { slug: "elos", name: "ELOS", thumb: PROJECT_THUMBS.elos, href: "https://elosgestao.netlify.app/", displayUrl: "elosgestao.netlify.app" },
+  { slug: "assistenteEstudos", name: "", thumb: PROJECT_THUMBS.assistenteEstudos },
+  { slug: "tocaAi", name: "" },
 ]
 
-type AiMeta = Omit<AiProject, "description" | "role" | "highlights" | "diagramSteps" | "diagram"> & { diagramMedia?: MediaSvg }
+const socialThumbs: Record<SocialProjectCopy["slug"], ImageSize | MediaSvg> = {
+  "site-crie": PROJECT_THUMBS.crieSite,
+  "sistema-demandas-crie": PROJECT_SVGS.crieDemandas,
+  "poo-visual": PROJECT_THUMBS.pooVisual,
+}
+
+type AiMeta = Pick<AiProject, "slug" | "name"> & { diagramMedia?: MediaSvg }
 
 const aiMeta: AiMeta[] = [
   {
     slug: "validador-registros-tabulares",
     name: "Validador de Pedidos",
-    repoUrl: "https://github.com/miguelvzs/validador-registros-tabulares",
   },
   {
     slug: "pipeline-tendencia-conteudo",
     name: "Radar de Tendência",
-    repoUrl: "https://github.com/miguelvzs/pipeline-tendencia-conteudo",
     diagramMedia: PROJECT_SVGS.radar,
   },
 ]
@@ -94,6 +102,7 @@ export type LocalizedContent = {
   nav: { id: NavId; href: string; label: string }[]
   productProjects: ProductProject[]
   olderProjects: ProductProject[]
+  socialProjects: ProductProject[]
   aiProjects: AiProject[]
   experience: ExperienceCopy[]
 }
@@ -102,8 +111,15 @@ export function buildContent(t: Messages): LocalizedContent {
   return {
     profile: { ...profile, role: t.profile.role },
     nav: navItems.map((item) => ({ ...item, label: t.nav[item.id] })),
-    productProjects: productMeta.map((p) => ({ ...p, ...t.projects.products[p.slug as keyof typeof t.projects.products] })),
-    olderProjects: olderMeta.map((p) => ({ ...p, ...t.projects.older[p.slug as keyof typeof t.projects.older] })),
+    productProjects: productMeta.map((p) => {
+      const copy: ProductProject = { ...p, ...t.projects.products[p.slug as keyof typeof t.projects.products] }
+      return copy.ogVariant ? { ...copy, thumb: MORADA_OG[copy.ogVariant] } : copy
+    }),
+    olderProjects: olderMeta.map((p) => {
+      const copy = t.projects.older[p.slug as keyof typeof t.projects.older]
+      return { ...p, ...copy, name: copy.title ?? p.name }
+    }),
+    socialProjects: t.projects.social.items.map(({ slug, title, ...copy }) => ({ slug, name: title, ...copy, thumb: socialThumbs[slug as SocialProjectCopy["slug"]] })),
     aiProjects: aiMeta.map(({ diagramMedia, ...p }) => {
       const { diagram, ...copy } = t.projects.ai[p.slug]
       return { ...p, ...copy, diagram: diagramMedia && diagram ? { media: diagramMedia, ...diagram } : undefined }
