@@ -84,14 +84,14 @@ export const en: Messages = {
           { label: "Automated QA", note: "It rejects on its own anything that fails 16 px text, 44 px targets, AA contrast and LCP under 2.5 s." },
           { label: "Independent review", note: "Another agent reviews, because whoever builds doesn't review. It scores each criterion and only approves with all of them at 8.5 or above." },
           { label: "Final version", mine: true, note: "I approve the final version. Each of my rejections becomes a new line in the rules file." },
-          { label: "Publishing", note: "The preview goes live with noindex: it stays out of search and opens for anyone with the link." },
+          { label: "Publishing", note: "Each preview is shared by link and uses noindex to stay out of search results." },
           { label: "Sending", mine: true, note: "It's the only step that reaches someone outside, and no preview goes out without my approval." },
         ],
         arc: [
           ["problema", "Make a custom website preview for each business, fast enough to go out with the first contact and without looking like a template. On the Vell site, the client sees all three versions before paying."],
           ["fiz", "I built the flow end to end: business research, preview build, QA, review, publishing and sending, each step with an agent in its own role. I write the rules every agent reads and I decide at four points: target and direction, draft, final version and sending."],
           ["decisoes", "Agents with separate roles, because whoever builds doesn't review. The reviewer scores each criterion and only approves with all of them at 8.5 or above. QA rejects on its own anything that fails 16 px text, 44 px targets, AA contrast and LCP under 2.5 s. Nothing goes out without me: no preview goes live or reaches anyone without my approval. And nothing is made up: prices, ratings, testimonials, phone numbers and hours only go in with a source."],
-          ["resultado", "12 previews so far (Nov 12, 2026). The rules live in a single file every agent reads before starting, and each rejection of mine becomes a new line. Previews go live with noindex, only for people who have the link. The public site is at velldigital.com.br."],
+          ["resultado", "12 previews so far (Nov 12, 2026). The rules live in a single file every agent reads before starting, and each rejection of mine becomes a new line. Each preview is shared by link and uses noindex to stay out of search results. The public site is at velldigital.com.br."],
         ],
         gallery: {
           label: "Screens from the Vell website",
@@ -128,12 +128,12 @@ export const en: Messages = {
           { label: "Cache · TanStack Query", note: "It keeps the last reading: on a bad network, the app shows what it already had." },
           { label: "Contract · Zod", note: "The same schema validates the form in the app and again in the API." },
           { label: "API · Next.js", note: "Balance, totals and status are computed only here, so the home screen, finances, report and PDF always match." },
-          { label: "Database · PostgreSQL", note: "The app never talks to the database or an external provider and carries no secrets: everything goes through the API." },
+          { label: "Database · PostgreSQL", note: "The app reaches the database only through the API and carries no database secrets on the device." },
         ],
         arc: [
           ["problema", "People who just arrived in a new country use their phone on the street, often one-handed and on limited mobile data. They need to know how much they earned and spent, who still owes them and which document deadline is coming up."],
-          ["fiz", "I built Morada from app to deploy: the native app in Expo, the API in Next.js, the database in PostgreSQL and the three languages. The app records what comes in and goes out, keeps what is real apart from what is still to receive or to pay, and holds a Journey of documents with the next step, the deadline and what is usually asked for in each procedure."],
-          ["decisoes", "Balance, totals and status are computed only on the server, so the home screen, finances, report and PDF always match. The balance shows only what is real: money to receive or to pay never goes into it. The same Zod schema validates the form in the app and again in the API. The app never talks to the database or an external provider and carries no secrets; on a bad network it shows the last reading."],
+          ["fiz", "I built Morada from app to deploy: the native app in Expo, the API in Next.js, the database in PostgreSQL and the three languages. The app records what comes in and goes out, keeps what is real apart from what is still to receive or to pay, and holds a guide to immigration paperwork with the next step, the deadline and what is usually asked for in each procedure."],
+          ["decisoes", "Balance, totals and status are computed only on the server, so the home screen, finances, report and PDF always match. The balance shows only what is real: money to receive or to pay never goes into it. The same Zod schema validates the form in the app and again in the API. The app reaches PostgreSQL only through the API, with no database secrets on the device; on a bad network it shows the last reading."],
           ["fora", "A web version in v1: for deadline reminders and use with the app closed, I chose the native app. Email-code-only login became a password, so people can sign in every day without opening their email. And on the day I signed up, the EU server was sold out: I chose Canada and accepted about 100 ms more per call."],
           ["resultado", "Public beta open at getmorada.app/beta, with a TestFlight build since Oct 26, 2026 and the first outside testers already signed up. The API has more than 1,100 tests."],
         ],
@@ -190,7 +190,7 @@ export const en: Messages = {
           ["fizemos", "The student types a topic or sends a photo of the notebook, a PDF, a DOCX or a CSV, and gets a path of short lessons with exercises. Each lesson made from the material shows the literal excerpt and the page it came from. When the student gets it wrong, the AI finds where the reasoning went off and builds a 3-step Bridge: another way into the idea, a new example and a challenge. Then they go back to the exercise. At the end of the lesson, they explain what they understood to Stu, by text or voice, and get feedback in four parts: what made sense, what to review, a question to take the idea further and the next step."],
           ["decisoes", "The AI suggests, it doesn't decide: nothing it generates goes in without the person's explicit control. The server looks for the quote on the cited page; if it can't find it, it shows the page and warns that the excerpt was not located. The AI sits behind a single server-side boundary, with structured output and safety screening, and the student's text is treated as data, never as instructions. Web and app share one contract, and progress is kept on the server so the same account continues on all three platforms. The uploaded file is not stored, and the extracted text expires after 24 hours."],
           ["fora", "The app is still outside the stores: on Android it installs as an APK, and on iPhone through TestFlight. The citation proves the excerpt exists in the material, not that the AI's explanation is right."],
-          ["resultado", "In beta on the web, Android (7 or newer) and iPhone. It's free, in Portuguese and opens without signing up. CI runs 1,587 automated tests, none failing (run of Nov 29, 2026, commit cfe19cf). In a measurement on production on Nov 30, 2026, 21 of 22 lessons generated from uploaded materials cited an excerpt the server located on the stated page. The sample is small: 6 DOCX materials, written by us, in a single run."],
+          ["resultado", "In beta on the web, Android (7 or newer) and iPhone. It's free, in Portuguese and opens without signing up. CI runs 1,587 automated tests, none failing (run of Nov 29, 2026, commit cfe19cf). In a Nov 30, 2026 production test, 21 of 22 lessons generated from uploaded materials cited an excerpt the server located on the stated page. The sample is small: 6 DOCX materials, written by us, in a single run."],
         ],
         gallery: {
           label: "Studoo screens on the web",
@@ -232,7 +232,7 @@ export const en: Messages = {
             note: "The server records the meeting for both players and saves progress chapter by chapter.",
           },
           {
-            label: "Live event big screen",
+            label: "Live event screen",
             note: "The organizers follow, on a big screen, how many people have a pet, how many meetings happened and how many reached an ending.",
           },
         ],
@@ -264,7 +264,7 @@ export const en: Messages = {
                 "Pet in 5 screens",
                 "Real meeting (QR / code)",
                 "Progress on the server",
-                "Live big screen",
+                "Live event screen",
               ],
             },
           ],
@@ -381,7 +381,7 @@ export const en: Messages = {
     noLink: "no public link",
     products: {
       morada: {
-        description: "An app for immigrants: real balance, a Journey of documents and a monthly finance summary. Public beta, in Portuguese, Spanish and English.",
+        description: "An app for immigrants: real balance, a guide to immigration paperwork and a monthly finance summary. Public beta, in Portuguese, Spanish and English.",
         role: "My own product: app, API, database and deploy.",
         thumbAlt: "Morada home screen with the balance in euros and the equivalent in reais.",
       },

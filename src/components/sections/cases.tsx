@@ -38,10 +38,13 @@ export function Cases() {
                     <p className="mt-2 max-w-3xl text-base leading-relaxed text-muted-foreground">{item.intro}</p>
                   </div>
 
+                  {/* A prova visual vem logo depois do título: no celular, a primeira tela aparece ao abrir o caso. */}
+                  {gallery && item.gallery && <CaseGallery shots={gallery} label={item.gallery.label} />}
+
                   {item.flow && (
                     <div>
                       {item.flowLabel && (
-                        <p className="mb-2 font-mono text-[13px] tracking-widest text-brand uppercase">
+                        <p className="mb-2 font-mono text-base font-medium text-brand first-letter:uppercase">
                           {item.flowLabel}
                         </p>
                       )}
@@ -70,12 +73,12 @@ export function Cases() {
 
                   <div className={sideImage ? "grid gap-8 lg:grid-cols-[1fr_15rem] lg:items-start" : undefined}>
                   {story.length > 0 && (
-                  <dl className="grid gap-x-8 gap-y-2 md:grid-cols-[11rem_1fr] md:gap-y-5">
+                  <dl className="grid gap-x-8 gap-y-2 md:grid-cols-[13rem_1fr] md:gap-y-5">
                     {story.map(([key, text], i) => (
                       <div key={key} className="contents">
                         <dt
                           className={
-                            "font-mono text-[13px] tracking-widest text-brand uppercase md:mt-0 md:pt-1 " +
+                            "font-mono text-base font-medium text-brand md:mt-0 " +
                             (i > 0 ? "mt-3" : "")
                           }
                         >
@@ -98,11 +101,9 @@ export function Cases() {
                     <CaseShot shot={{ media: wideImage, alt: item.image.alt, caption: item.image.caption }} />
                   )}
 
-                  {gallery && item.gallery && <CaseGallery shots={gallery} label={item.gallery.label} />}
-
                   {result && (
                     <div className="rounded-lg border border-brand/30 bg-brand/5 p-4">
-                      <p className="mb-1 font-mono text-[13px] tracking-widest text-brand uppercase">
+                      <p className="mb-1 font-mono text-base font-medium text-brand">
                         {t.cases.arcLabels.resultado}
                       </p>
                       <p className="text-base leading-relaxed text-foreground">{result[1]}</p>

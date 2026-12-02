@@ -95,7 +95,7 @@ export function ProjectCard({ project, index }: { project: ProductProject; index
               <dl className="space-y-3">
                 {rows.map(([key, text]) => (
                   <div key={key}>
-                    <dt className="font-mono text-[13px] tracking-widest text-brand uppercase">{t.cases.arcLabels[key]}</dt>
+                    <dt className="font-mono text-base font-medium text-brand">{t.cases.arcLabels[key]}</dt>
                     <dd className="mt-1 text-base leading-relaxed text-muted-foreground">{text}</dd>
                   </div>
                 ))}

@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type HTMLAttributes, type KeyboardEvent } from "react"
+import { useId, useRef, useState, useSyncExternalStore, type HTMLAttributes, type KeyboardEvent } from "react"
 import type { CaseMedia, MediaImage, MediaSvg } from "@/lib/media"
 import { cn } from "@/lib/utils"
 
@@ -117,24 +117,38 @@ export function CaseShot({
   )
 }
 
+// Mesmo ponto de quebra do Tailwind (sm = 640 px) das classes da grade de celulares.
+const WIDE = "(min-width: 640px)"
+const subscribeWide = (onChange: () => void) => {
+  const mq = window.matchMedia(WIDE)
+  mq.addEventListener("change", onChange)
+  return () => mq.removeEventListener("change", onChange)
+}
+const isWide = () => window.matchMedia(WIDE).matches
+
 const NEXT_KEYS = ["ArrowRight", "ArrowDown"]
 const PREV_KEYS = ["ArrowLeft", "ArrowUp"]
 
 /**
  * Galeria acessível de telas de um caso (padrão WAI-ARIA de abas, com ativação automática).
  * - Telas de desktop, ou mistura de telas e diagramas: abas acima e uma tela por vez.
- * - 2 ou 3 telas de celular: lado a lado a partir de 640 px (sem abas); abaixo disso, abas.
+ * - 2 ou 3 telas de celular: lado a lado a partir de 640 px, como figuras comuns (sem abas na árvore de
+ *   acessibilidade); abaixo disso, abas, e o painel da tela escolhida recebe o foco depois da aba.
  * As telas fora de vista não baixam nada (hidden + loading="lazy"); width/height reservam o espaço.
+ * Os mesmos <img> servem aos dois modos: trocar de largura não baixa nada de novo.
  */
 export function CaseGallery({ shots, label }: { shots: GalleryShot[]; label: string }) {
   const [selected, setSelected] = useState(0)
   const tabs = useRef<(HTMLButtonElement | null)[]>([])
   const uid = useId()
+  const wide = useSyncExternalStore(subscribeWide, isWide, () => true)
 
   if (shots.length === 0) return null
   if (shots.length === 1) return <CaseShot shot={shots[0]} />
 
   const phones = shots.length <= 3 && shots.every((s) => s.media.kind === "image" && s.media.frame === "phone")
+  // Grade de celulares lado a lado (a partir de 640 px): sem abas, cada tela é uma figura.
+  const grid = phones && wide
   const tabId = (i: number) => `${uid}-tab-${i}`
   const panelId = (i: number) => `${uid}-panel-${i}`
 
@@ -155,6 +169,7 @@ export function CaseGallery({ shots, label }: { shots: GalleryShot[]; label: str
 
   return (
     <div data-gallery>
+      {!grid && (
       <div
         role="tablist"
         aria-label={label}
@@ -200,6 +215,7 @@ export function CaseGallery({ shots, label }: { shots: GalleryShot[]; label: str
           )
         })}
       </div>
+      )}
 
       <div className={cn(phones && "sm:grid sm:items-start sm:gap-6", phones && (shots.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"))}>
         {shots.map((shot, i) => {
@@ -208,17 +224,19 @@ export function CaseGallery({ shots, label }: { shots: GalleryShot[]; label: str
             <CaseShot
               key={shot.tab}
               shot={shot}
-              id={panelId(i)}
-              role="tabpanel"
-              aria-labelledby={tabId(i)}
-              tabIndex={phones ? undefined : 0}
-              // Abas: só a tela escolhida existe para o leitor e para o navegador.
-              // Celulares lado a lado: abaixo de 640 px, só a escolhida aparece.
-              hidden={!phones && !active}
+              {...(grid
+                ? {}
+                : {
+                    id: panelId(i),
+                    role: "tabpanel",
+                    "aria-labelledby": tabId(i),
+                    tabIndex: active ? 0 : undefined,
+                    // Modo abas: só a tela escolhida existe para o leitor e para o navegador.
+                    hidden: !active,
+                  })}
               className={cn(
                 "outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring",
-                active && "animate-in fade-in duration-200",
-                phones && !active && "max-sm:hidden",
+                active && !grid && "animate-in fade-in duration-200",
               )}
             />
           )

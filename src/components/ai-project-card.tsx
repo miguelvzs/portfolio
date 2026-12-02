@@ -29,7 +29,7 @@ export function AiProjectCard({ project, index }: { project: AiProject; index: n
         )}
 
         {(project.problem || project.decision) && (
-          <dl className="grid gap-x-8 gap-y-2 md:grid-cols-[11rem_1fr] md:gap-y-4">
+          <dl className="grid gap-x-8 gap-y-2 md:grid-cols-[13rem_1fr] md:gap-y-4">
             {(
               [
                 ["problema", project.problem],
@@ -41,7 +41,7 @@ export function AiProjectCard({ project, index }: { project: AiProject; index: n
                 <div key={key} className="contents">
                   <dt
                     className={
-                      "font-mono text-[13px] tracking-widest text-brand uppercase md:mt-0 md:pt-1 " + (i > 0 ? "mt-3" : "")
+                      "font-mono text-base font-medium text-brand md:mt-0 " + (i > 0 ? "mt-3" : "")
                     }
                   >
                     {t.cases.arcLabels[key]}

@@ -71,7 +71,7 @@ export default {
 <p>Os agentes têm papéis separados, porque quem constrói não revisa. Um agente que revisa o próprio trabalho tende a repetir os pontos cegos que teve ao fazer. O revisor dá nota por critério e só aprova quando todos ficam em 8,5 ou mais. Uma média esconde um critério ruim atrás de dois bons, e a nota por critério não deixa.</p>
 <p>O que dá para medir não fica na opinião de ninguém. O QA automático reprova sozinho a prévia que não passa em texto de 16 px, alvos de toque de 44 px, contraste AA e LCP abaixo de 2,5 s.</p>
 <p>Nada é inventado: preço, nota, depoimento, telefone e horário só entram com fonte. É a mesma ideia da âncora do gravador, aplicada ao conteúdo de um site.</p>
-<p>Os quatro portões ficam onde um erro sai caro: a direção, o rascunho, a versão final e o envio para alguém de fora. As regras ficam num arquivo único que todos os agentes leem antes de começar, e cada reprovação minha vira uma linha nova nesse arquivo. Até 12/11/2026 foram 12 prévias. Elas vão ao ar com noindex, só para quem tem o link.</p>
+<p>Os quatro portões ficam onde um erro sai caro: a direção, o rascunho, a versão final e o envio para alguém de fora. As regras ficam num arquivo único que todos os agentes leem antes de começar, e cada reprovação minha vira uma linha nova nesse arquivo. Até 12/11/2026 foram 12 prévias. Elas são compartilhadas por link e usam noindex para não entrar nos resultados de busca.</p>
 
 <h2>O que essas provas não garantem</h2>
 <p>A âncora prova que o trecho existe. Não prova que a interpretação está certa, e é por isso que ainda existe uma pessoa no fim do fluxo.</p>
@@ -152,7 +152,7 @@ export default {
 <p>The agents have separate roles, because whoever builds doesn't review. An agent reviewing its own work tends to repeat the blind spots it had while making it. The reviewer scores each criterion and only approves when all of them are at 8.5 or above. An average hides one bad criterion behind two good ones, and scoring per criterion doesn't let that happen.</p>
 <p>Whatever can be measured isn't left to anyone's opinion. Automated QA rejects on its own any preview that fails 16 px text, 44 px touch targets, AA contrast and LCP under 2.5 s.</p>
 <p>Nothing is made up: prices, ratings, testimonials, phone numbers and hours only go in with a source. It's the recorder's anchor idea, applied to a website's content.</p>
-<p>The four gates sit where a mistake is expensive: the direction, the draft, the final version and sending it to someone outside. The rules live in a single file every agent reads before starting, and each of my rejections becomes a new line in it. There were 12 previews up to 11/12/2026. They go live with noindex, only for people who have the link.</p>
+<p>The four gates sit where a mistake is expensive: the direction, the draft, the final version and sending it to someone outside. The rules live in a single file every agent reads before starting, and each of my rejections becomes a new line in it. There were 12 previews up to 11/12/2026. They are shared by link and use noindex to stay out of search results.</p>
 
 <h2>What these proofs don't guarantee</h2>
 <p>The anchor proves the excerpt exists. It doesn't prove the interpretation is right, which is why there's still a person at the end of the flow.</p>
@@ -233,7 +233,7 @@ export default {
 <p>Los agentes tienen roles separados, porque quien construye no revisa. Un agente que revisa su propio trabajo tiende a repetir los puntos ciegos que tuvo al hacerlo. El revisor califica cada criterio y solo aprueba cuando todos están en 8,5 o más. Un promedio esconde un criterio malo detrás de dos buenos, y la calificación por criterio no lo permite.</p>
 <p>Lo que se puede medir no depende de la opinión de nadie. El QA automático rechaza por sí solo la vista previa que no cumpla texto de 16 px, áreas táctiles de 44 px, contraste AA y LCP por debajo de 2,5 s.</p>
 <p>Nada se inventa: precios, calificaciones, testimonios, teléfonos y horarios solo entran con fuente. Es la misma idea del ancla del grabador, aplicada al contenido de un sitio.</p>
-<p>Los cuatro puntos de aprobación están donde un error sale caro: la dirección, el borrador, la versión final y el envío a alguien externo. Las reglas están en un único archivo que todos los agentes leen antes de empezar, y cada rechazo mío se convierte en una línea nueva de ese archivo. Hasta el 12/11/2026 hubo 12 vistas previas. Se publican con noindex, solo para quien tiene el enlace.</p>
+<p>Los cuatro puntos de aprobación están donde un error sale caro: la dirección, el borrador, la versión final y el envío a alguien externo. Las reglas están en un único archivo que todos los agentes leen antes de empezar, y cada rechazo mío se convierte en una línea nueva de ese archivo. Hasta el 12/11/2026 hubo 12 vistas previas. Se comparten por enlace y usan noindex para no aparecer en los resultados de búsqueda.</p>
 
 <h2>Lo que estas pruebas no garantizan</h2>
 <p>El ancla prueba que el fragmento existe. No prueba que la interpretación sea correcta, y por eso todavía hay una persona al final del flujo.</p>
