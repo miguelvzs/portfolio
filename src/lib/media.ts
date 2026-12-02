@@ -1,12 +1,36 @@
 // Mídia dos casos e dos projetos: arquivo, tamanho real e formato. O texto (alt, legenda, rótulo)
 // fica nas mensagens de cada idioma, na mesma ordem. Imagens reais com dados fictícios ou públicos,
 // nunca de cliente. Tudo aqui fica abaixo da primeira dobra e carrega com loading="lazy".
-import moradaSaldo from "@/assets/morada-saldo.webp"
-import vellSite from "@/assets/vell-site.webp"
-import vellSiteMobile from "@/assets/vell-site-mobile.webp"
+import vellHeroDesktop from "@/assets/casos/vell-hero-desktop.webp"
+import vellHeroMobile from "@/assets/casos/vell-hero-mobile.webp"
+import vellVersoes from "@/assets/casos/vell-versoes.webp"
+import vellProcesso from "@/assets/casos/vell-processo.webp"
+import moradaSaldo from "@/assets/casos/morada-saldo-tela.webp"
+import moradaJornada from "@/assets/casos/morada-jornada.webp"
+import moradaFinancas from "@/assets/casos/morada-financas.webp"
+import studooMapa from "@/assets/casos/studoo-mapa.webp"
+import studooPonte from "@/assets/casos/studoo-ponte.webp"
+import studooEnsine from "@/assets/casos/studoo-ensine.webp"
+import quebraGeloMapa from "@/assets/casos/quebra-gelo-mapa.webp"
+import quebraGeloPalco from "@/assets/casos/quebra-gelo-palco.webp"
+import quebraGeloCiclo from "@/assets/diagramas/quebra-gelo-arquitetura.svg?raw"
+import quebraGeloCicloVertical from "@/assets/diagramas/quebra-gelo-arquitetura-vertical.svg?raw"
+import radar from "@/assets/diagramas/radar-arquitetura.svg?raw"
+import radarVertical from "@/assets/diagramas/radar-arquitetura-vertical.svg?raw"
+import mvFinancing from "@/assets/diagramas/mvfinancing.svg?raw"
+import moradaThumb from "@/assets/projetos/morada-thumb.webp"
+import cortex from "@/assets/projetos/cortex.webp"
+import modus from "@/assets/projetos/modus.webp"
+import elos from "@/assets/projetos/elos.webp"
 import type { CaseCopy } from "@/lib/copy-types"
 
-export type ImageSize = { src: string; width: number; height: number }
+export type ImageSize = {
+  src: string
+  width: number
+  height: number
+  /** Enquadramento no recorte 16:10 (object-position), quando o padrão "topo, centro" corta algo importante. */
+  position?: string
+}
 
 /**
  * Tela real. "wide": tela de desktop, ocupa a largura do card; "phone": tela de celular, em coluna estreita.
@@ -21,26 +45,59 @@ export type MediaImage = ImageSize & {
 }
 
 /**
- * Diagrama SVG inline (importado com ?raw). Para seguir o tema claro/escuro, o SVG usa
- * currentColor ou as variáveis do site (var(--color-brand), var(--color-foreground) etc.)
- * em vez de cores fixas. width/height são só a proporção (viewBox), para reservar o espaço.
+ * Diagrama SVG inline (importado com ?raw), do próprio repositório. Para seguir o tema claro/escuro,
+ * a arte usa as variáveis --dg-* definidas em src/index.css (com fallback para a cor do sistema).
+ * width/height são a proporção do viewBox, para reservar o espaço. "mobile": versão empilhada,
+ * usada abaixo de 640 px.
  */
-export type MediaSvg = { kind: "svg"; markup: string; width: number; height: number }
+export type MediaSvg = { kind: "svg"; markup: string; width: number; height: number; mobile?: Omit<MediaSvg, "kind" | "mobile"> }
 
 export type CaseMedia = MediaImage | MediaSvg
 
-/** Imagem única dos casos que ainda não têm galeria (texto em item.image). */
-export const CASE_IMAGES: Partial<Record<CaseCopy["slug"], MediaImage>> = {
-  morada: { kind: "image", frame: "phone", src: moradaSaldo, width: 640, height: 858 },
-  vell: {
-    kind: "image",
-    frame: "wide",
-    src: vellSite,
-    width: 1600,
-    height: 900,
-    mobile: { src: vellSiteMobile, width: 640, height: 1129 },
-  },
-}
+/** Imagem única de um caso sem galeria (texto em item.image). Hoje todos os casos têm galeria. */
+export const CASE_IMAGES: Partial<Record<CaseCopy["slug"], MediaImage>> = {}
+
+const wide = (src: string): MediaImage => ({ kind: "image", frame: "wide", src, width: 1280, height: 720 })
+const phone = (src: string, height: number): MediaImage => ({ kind: "image", frame: "phone", src, width: 640, height })
 
 /** Galeria de cada caso (texto em item.gallery.shots, mesma ordem). Quando existe, substitui item.image. */
-export const CASE_GALLERIES: Partial<Record<CaseCopy["slug"], CaseMedia[]>> = {}
+export const CASE_GALLERIES: Partial<Record<CaseCopy["slug"], CaseMedia[]>> = {
+  vell: [
+    { ...wide(vellHeroDesktop), mobile: { src: vellHeroMobile, width: 640, height: 1138 } },
+    wide(vellVersoes),
+    wide(vellProcesso),
+  ],
+  morada: [phone(moradaSaldo, 1224), phone(moradaJornada, 1135), phone(moradaFinancas, 1224)],
+  studoo: [wide(studooMapa), wide(studooPonte), wide(studooEnsine)],
+  "quebra-gelo": [
+    wide(quebraGeloMapa),
+    wide(quebraGeloPalco),
+    {
+      kind: "svg",
+      markup: quebraGeloCiclo,
+      width: 948,
+      height: 180,
+      mobile: { markup: quebraGeloCicloVertical, width: 324, height: 568 },
+    },
+  ],
+}
+
+/** Miniaturas dos cards de Projetos (16:10). */
+export const PROJECT_THUMBS = {
+  morada: { src: moradaThumb, width: 640, height: 400 },
+  studoo: { src: studooMapa, width: 1280, height: 720, position: "left top" },
+  cortex: { src: cortex, width: 1200, height: 750 },
+  modus: { src: modus, width: 1200, height: 750 },
+  elos: { src: elos, width: 1200, height: 750 },
+} satisfies Record<string, ImageSize>
+
+export const PROJECT_SVGS = {
+  vellfinancing: { kind: "svg", markup: mvFinancing, width: 1200, height: 750 },
+  radar: {
+    kind: "svg",
+    markup: radar,
+    width: 1196,
+    height: 180,
+    mobile: { markup: radarVertical, width: 324, height: 716 },
+  },
+} satisfies Record<string, MediaSvg>

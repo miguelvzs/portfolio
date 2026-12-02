@@ -14,10 +14,42 @@ export function AiProjectCard({ project, index }: { project: AiProject; index: n
         <h3 className="text-lg font-semibold text-foreground">{project.name}</h3>
         <p className="text-base leading-relaxed text-muted-foreground">{project.description}</p>
 
-        <PipelineDiagram steps={project.diagramSteps} />
+        {/* Com diagrama e legendas, a arte substitui o fluxo em texto; sem ele, fica o fluxo de sempre. */}
+        {project.diagram ? (
+          <CaseShot
+            shot={{
+              media: project.diagram.media,
+              alt: project.diagram.alt,
+              caption: project.diagram.caption ?? "",
+              legends: project.diagram.legends,
+            }}
+          />
+        ) : (
+          <PipelineDiagram steps={project.diagramSteps} label={project.diagramAlt} />
+        )}
 
-        {project.diagram && (
-          <CaseShot shot={{ media: project.diagram.media, alt: project.diagram.alt, caption: project.diagram.caption ?? "" }} />
+        {(project.problem || project.decision) && (
+          <dl className="grid gap-x-8 gap-y-2 md:grid-cols-[11rem_1fr] md:gap-y-4">
+            {(
+              [
+                ["problema", project.problem],
+                ["decisao", project.decision],
+              ] as const
+            )
+              .filter((row): row is [(typeof row)[0], string] => Boolean(row[1]))
+              .map(([key, text], i) => (
+                <div key={key} className="contents">
+                  <dt
+                    className={
+                      "font-mono text-[13px] tracking-widest text-brand uppercase md:mt-0 md:pt-1 " + (i > 0 ? "mt-3" : "")
+                    }
+                  >
+                    {t.cases.arcLabels[key]}
+                  </dt>
+                  <dd className="text-base leading-relaxed text-muted-foreground">{text}</dd>
+                </div>
+              ))}
+          </dl>
         )}
 
         <ul className="space-y-1">

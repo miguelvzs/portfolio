@@ -112,6 +112,14 @@
     --sidebar-accent-foreground: #10243d;
     --sidebar-border: rgb(18 64 110 / 22%);
     --sidebar-ring: #1d5a9a;
+    /* Diagramas SVG inline (src/assets/diagramas): mesma paleta "paper" do site. */
+    --dg-surface: #f7f5ef;
+    --dg-panel: #f2efe7;
+    --dg-line: rgb(18 64 110 / 24%);
+    --dg-ink: #12406e;
+    --dg-accent: #1d5a9a;
+    --dg-mute: rgb(18 64 110 / 38%);
+    --dg-soft: rgb(29 90 154 / 14%);
 }
 
 .dark {
@@ -149,6 +157,14 @@
     --sidebar-accent-foreground: #e6eef8;
     --sidebar-border: rgb(185 211 242 / 18%);
     --sidebar-ring: #8fc0ff;
+    /* Diagramas SVG inline: paleta "blueprint". */
+    --dg-surface: #0e2b4c;
+    --dg-panel: #0b2340;
+    --dg-line: rgb(185 211 242 / 20%);
+    --dg-ink: #cfe2fa;
+    --dg-accent: #8fc0ff;
+    --dg-mute: rgb(185 211 242 / 40%);
+    --dg-soft: rgb(143 192 255 / 16%);
 }
 
 @layer base {

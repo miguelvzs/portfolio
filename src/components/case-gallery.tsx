@@ -8,6 +8,8 @@ export type GalleryShot = {
   tab: string
   alt: string
   caption: string
+  /** Rótulos numerados de um diagrama sem texto. */
+  legends?: string[]
 }
 
 function ShotImage({ media, alt }: { media: MediaImage; alt: string }) {
@@ -38,16 +40,61 @@ function ShotImage({ media, alt }: { media: MediaImage; alt: string }) {
   )
 }
 
-function ShotSvg({ media, alt }: { media: MediaSvg; alt: string }) {
+// Arte SVG do próprio repositório (src/assets/diagramas), nunca conteúdo de terceiros.
+function SvgBox({ media, className }: { media: Omit<MediaSvg, "kind" | "mobile">; className?: string }) {
   return (
     <div
-      role="img"
-      aria-label={alt}
+      aria-hidden="true"
       style={{ aspectRatio: `${media.width} / ${media.height}` }}
-      className="w-full rounded-xl border border-border bg-background/60 p-4 text-foreground [&_svg]:h-full [&_svg]:w-full"
-      // SVG do próprio repositório (src/assets), nunca conteúdo de terceiros.
+      className={cn("w-full [&_svg]:h-full [&_svg]:w-full", className)}
       dangerouslySetInnerHTML={{ __html: media.markup }}
     />
+  )
+}
+
+/**
+ * Diagrama sem texto na arte. Com legends, os rótulos numerados ficam em HTML (traduzidos), alinhados aos
+ * cartões: em colunas abaixo da arte a partir de 640 px; ao lado da versão empilhada abaixo disso.
+ * Sem legends, a arte vira uma imagem com nome acessível (alt).
+ */
+export function DiagramSvg({ media, alt, legends }: { media: MediaSvg; alt: string; legends?: string[] }) {
+  const stacked = media.mobile
+  if (!legends?.length) {
+    return (
+      <div role="img" aria-label={alt}>
+        <SvgBox media={media} className={cn(stacked && "max-sm:hidden")} />
+        {stacked && <SvgBox media={stacked} className="mx-auto max-w-56 sm:hidden" />}
+      </div>
+    )
+  }
+  const number = (i: number) => String(i + 1).padStart(2, "0")
+  return (
+    <div>
+      <SvgBox media={media} className={cn(stacked && "max-sm:hidden")} />
+      <ol
+        className={cn("mt-3 gap-x-4", stacked ? "max-sm:hidden sm:grid" : "grid")}
+        style={{ gridTemplateColumns: `repeat(${legends.length}, minmax(0, 1fr))` }}
+      >
+        {legends.map((text, i) => (
+          <li key={text} className="text-base leading-snug text-foreground">
+            <span className="block font-mono text-base text-brand">{number(i)}</span>
+            {text}
+          </li>
+        ))}
+      </ol>
+      {stacked && (
+        <div className="flex items-stretch gap-4 sm:hidden">
+          <SvgBox media={stacked} className="w-2/5 max-w-40 shrink-0" />
+          <ol className="flex flex-col justify-around">
+            {legends.map((text, i) => (
+              <li key={text} className="text-base leading-snug text-foreground">
+                <span className="font-mono text-brand">{number(i)}</span> {text}
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </div>
   )
 }
 
@@ -60,8 +107,12 @@ export function CaseShot({
   const { media } = shot
   return (
     <figure className={cn(media.kind === "image" && media.frame === "phone" && "mx-auto w-full max-w-80", className)} {...rest}>
-      {media.kind === "svg" ? <ShotSvg media={media} alt={shot.alt} /> : <ShotImage media={media} alt={shot.alt} />}
-      <figcaption className="mt-3 text-base leading-relaxed text-muted-foreground">{shot.caption}</figcaption>
+      {media.kind === "svg" ? (
+        <DiagramSvg media={media} alt={shot.alt} legends={shot.legends} />
+      ) : (
+        <ShotImage media={media} alt={shot.alt} />
+      )}
+      {shot.caption && <figcaption className="mt-3 text-base leading-relaxed text-muted-foreground">{shot.caption}</figcaption>}
     </figure>
   )
 }

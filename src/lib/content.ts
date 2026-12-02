@@ -1,21 +1,25 @@
 import type { Messages, NavId } from "@/lib/i18n-types"
 import type { ExperienceCopy } from "@/lib/copy-types"
 import { profile, navItems } from "@/lib/first-fold-content"
-import type { ImageSize, MediaSvg } from "@/lib/media"
+import { PROJECT_SVGS, PROJECT_THUMBS, type ImageSize, type MediaSvg } from "@/lib/media"
 
 export { profile, navItems }
 
 export type ProductProject = {
   slug: string
   name: string
-  description: string
+  description?: string
   role: string
+  problem?: string
+  did?: string
+  decision?: string
+  result?: string
   href?: string
   displayUrl?: string
   /** Produto em beta: ganha destaque visual no card, sem etiqueta de status. */
   highlight?: boolean
-  /** Miniatura real da tela (16:10), carregada só perto da tela. */
-  thumb?: ImageSize
+  /** Miniatura 16:10: captura real (carregada só perto da tela) ou esquema SVG inline. */
+  thumb?: ImageSize | MediaSvg
   /** Texto alternativo da miniatura; sem ele, ela é decorativa (o título do card já nomeia o projeto). */
   thumbAlt?: string
   /** Âncora do caso completo nesta página (ex.: "#morada"). */
@@ -30,8 +34,11 @@ export type AiProject = {
   repoUrl: string
   highlights: string[]
   diagramSteps: string[]
+  problem?: string
+  decision?: string
+  diagramAlt?: string
   /** Diagrama SVG opcional (adaptado ao tema), com o texto do idioma ativo. */
-  diagram?: { media: MediaSvg; alt: string; caption?: string }
+  diagram?: { media: MediaSvg; alt: string; caption?: string; legends?: string[] }
 }
 
 const productMeta: Omit<ProductProject, "description" | "role">[] = [
@@ -41,24 +48,29 @@ const productMeta: Omit<ProductProject, "description" | "role">[] = [
     href: "https://getmorada.app/beta",
     displayUrl: "getmorada.app/beta",
     highlight: true,
+    thumb: PROJECT_THUMBS.morada,
+    caseHref: "#morada",
   },
   {
     slug: "studoo",
     name: "Studoo",
     highlight: true,
+    thumb: PROJECT_THUMBS.studoo,
+    caseHref: "#studoo",
   },
   {
     slug: "vellfinancing",
     name: "MV Financing",
     href: "https://github.com/miguelvzs/vellfinancing",
     displayUrl: "github.com/miguelvzs/vellfinancing",
+    thumb: PROJECT_SVGS.vellfinancing,
   },
 ]
 
 const olderMeta: Omit<ProductProject, "description" | "role">[] = [
-  { slug: "cortex", name: "Cortex", href: "https://cortex-demo-eight.vercel.app/", displayUrl: "cortex-demo-eight.vercel.app" },
-  { slug: "modus", name: "Modus", href: "https://plataformamodus.vercel.app/?demo", displayUrl: "plataformamodus.vercel.app" },
-  { slug: "elos", name: "ELOS", href: "https://elosgestao.netlify.app/", displayUrl: "elosgestao.netlify.app" },
+  { slug: "cortex", name: "Cortex", thumb: PROJECT_THUMBS.cortex, href: "https://cortex-demo-eight.vercel.app/", displayUrl: "cortex-demo-eight.vercel.app" },
+  { slug: "modus", name: "Modus", thumb: PROJECT_THUMBS.modus, href: "https://plataformamodus.vercel.app/?demo", displayUrl: "plataformamodus.vercel.app" },
+  { slug: "elos", name: "ELOS", thumb: PROJECT_THUMBS.elos, href: "https://elosgestao.netlify.app/", displayUrl: "elosgestao.netlify.app" },
 ]
 
 type AiMeta = Omit<AiProject, "description" | "role" | "highlights" | "diagramSteps" | "diagram"> & { diagramMedia?: MediaSvg }
@@ -73,6 +85,7 @@ const aiMeta: AiMeta[] = [
     slug: "pipeline-tendencia-conteudo",
     name: "Radar de Tendência",
     repoUrl: "https://github.com/miguelvzs/pipeline-tendencia-conteudo",
+    diagramMedia: PROJECT_SVGS.radar,
   },
 ]
 

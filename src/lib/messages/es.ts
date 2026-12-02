@@ -57,14 +57,17 @@ export const es: Messages = {
   cases: {
     eyebrow: "Casos",
     title: "Sistemas que diseñé y construí",
-    subtitle: "Cada caso cuenta el problema, la restricción, la decisión y dónde está hoy. Ningún dato de cliente.",
+    subtitle: "Cada caso cuenta el problema, lo que hice, las decisiones técnicas y dónde está hoy. Ningún dato de cliente.",
     arcLabels: {
       problema: "El problema",
+      fiz: "Lo que hice",
+      fizemos: "Lo que hicimos",
+      decisoes: "Las decisiones técnicas",
       restricao: "La restricción",
       decisao: "La decisión",
       erro: "Lo que salió mal",
       fora: "Lo que quedó fuera",
-      resultado: "Dónde está",
+      resultado: "Resultado y dónde está",
     },
     stepOf: "etapa {n} de {total}",
     flowHint: "Elige una etapa para ver qué ocurre en ella.",
@@ -72,8 +75,7 @@ export const es: Messages = {
       {
         slug: "vell",
         title: "Vell, mi agencia de sitios web",
-        intro:
-          "Cada vista previa de sitio pasa por el mismo flujo, con un equipo de agentes de IA y cuatro puntos en los que decido yo. Nada sale 100 % automático.",
+        intro: "Cada vista previa de sitio pasa por el mismo flujo, con un equipo de agentes de IA y cuatro puntos en los que decido yo. Nada sale 100 % automático.",
         flowLabel: "el flujo de una vista previa",
         flowStart: 1,
         flow: [
@@ -88,22 +90,40 @@ export const es: Messages = {
           { label: "Envío", mine: true, note: "Es el único paso que llega a alguien externo, y ninguna vista previa sale sin mi aprobación." },
         ],
         arc: [
-          ["problema", "Hacer una vista previa de sitio a medida para cada negocio, lo bastante rápido para enviarla en el primer contacto y sin cara de plantilla."],
-          ["restricao", "Nada sale sin mí: ninguna vista previa se publica ni le llega a nadie sin mi aprobación. Y nada se inventa: precios, calificaciones, testimonios, teléfonos y horarios, solo con fuente."],
-          ["decisao", "Agentes con roles separados, porque quien construye no revisa. El revisor califica por criterio y solo aprueba con todos en 8,5 o más; el QA rechaza por sí solo lo que no cumpla texto de 16 px, áreas táctiles de 44 px, contraste AA y LCP por debajo de 2,5 s."],
-          ["resultado", "12 vistas previas hasta ahora (12/11/2026). Las reglas están en un único archivo que todos los agentes leen antes de empezar, y cada rechazo mío se convierte en una línea nueva. Las vistas previas se publican con noindex, solo para quien tiene el enlace."],
+          ["problema", "Hacer una vista previa de sitio a medida para cada negocio, lo bastante rápido para enviarla en el primer contacto y sin cara de plantilla. En el sitio de Vell, el cliente ve las tres versiones antes de pagar."],
+          ["fiz", "Armé el flujo de punta a punta: investigación del negocio, construcción de la vista previa, QA, revisión, publicación y envío, cada etapa con un agente de rol propio. Escribo las reglas que todos los agentes leen y decido en cuatro puntos: objetivo y dirección, borrador, versión final y envío."],
+          ["decisoes", "Agentes con roles separados, porque quien construye no revisa. El revisor califica por criterio y solo aprueba con todos en 8,5 o más. El QA rechaza por sí solo lo que no cumpla texto de 16 px, áreas táctiles de 44 px, contraste AA y LCP por debajo de 2,5 s. Nada sale sin mí: ninguna vista previa se publica ni le llega a nadie sin mi aprobación. Y nada se inventa: precios, calificaciones, testimonios, teléfonos y horarios solo entran con fuente."],
+          ["resultado", "12 vistas previas hasta ahora (12/11/2026). Las reglas están en un único archivo que todos los agentes leen antes de empezar, y cada rechazo mío se convierte en una línea nueva. Las vistas previas se publican con noindex, solo para quien tiene el enlace. El sitio público está en velldigital.com.br."],
         ],
-        image: {
-          alt: "Parte superior del sitio público de Vell, en portugués: el título \"sua presença, no ar, para pousadas.\" (tu presencia, en línea, para posadas), el botón \"ver as três versões\" (ver las tres versiones) y el precio desde R$ 1.497, en un solo pago.",
-          caption: "La parte superior del sitio público de Vell, capturada el 27/11/2026. El sitio está en portugués.",
+        gallery: {
+          label: "Pantallas del sitio de Vell",
+          shots: [
+            {
+              tab: "Parte superior",
+              alt: "Parte superior del sitio público de Vell, en portugués: el título \"sua presença, no ar, para pousadas.\" (tu presencia, en línea, para posadas), el botón \"ver as três versões\" (ver las tres versiones) y el precio desde R$ 1.497, en un solo pago.",
+              caption: "La parte superior del sitio público de Vell, con la promesa y el precio de partida. El sitio está en portugués.",
+            },
+            {
+              tab: "Las tres versiones",
+              alt: "Sección de las tres versiones del sitio de Vell, en portugués: nicho por R$ 1.497, intermedia por R$ 2.697 y máxima por R$ 3.997, cada una en un solo pago y con plazo de entrega, junto a la vista previa de la versión nicho en un emprendimiento ficticio, Ourela, creado por la propia Vell.",
+              caption: "Las tres versiones con precio y plazo, junto a la vista previa de un emprendimiento inmobiliario ficticio creado por Vell.",
+            },
+            {
+              tab: "Cómo funciona",
+              alt: "Sección Cómo funciona del sitio de Vell, en portugués: el título \"você vê o seu site pronto antes de pagar.\" (ves tu sitio terminado antes de pagar) y cinco etapas, conversación, investigación, tres versiones, revisión y publicación, con la nota de que quien hace el sitio es Miguel Vaz y que nada se publica sin la aprobación del cliente.",
+              caption: "El proceso en cinco etapas, de la conversación al sitio publicado: el cliente ve el sitio terminado antes de pagar.",
+            },
+          ],
         },
-        link: { href: "https://velldigital.vercel.app", label: "sitio de Vell" },
+        link: {
+          href: "https://velldigital.com.br",
+          label: "sitio de Vell",
+        },
       },
       {
         slug: "morada",
         title: "Morada, una app para inmigrantes",
-        intro:
-          "En beta pública. Dinero, documentos y plazos para quien vive en un país nuevo. Producto propio: aplicación, API, base de datos y puesta en producción, en portugués, español e inglés.",
+        intro: "En beta pública. Dinero, documentos y plazos para quien vive en un país nuevo. Producto propio: aplicación, API, base de datos y puesta en producción, en portugués, español e inglés.",
         flowLabel: "las capas de la app",
         flow: [
           { label: "App · Expo", note: "Una app nativa. En la v1 la elegí para los recordatorios de plazos y el uso con la app cerrada, y la versión web quedó fuera." },
@@ -114,39 +134,143 @@ export const es: Messages = {
         ],
         arc: [
           ["problema", "Quien acaba de llegar a un país nuevo usa el teléfono en la calle, muchas veces con una sola mano y con datos móviles limitados. Necesita saber cuánto ganó y gastó, quién todavía le debe y qué plazo de documento está por vencer."],
-          ["restricao", "Privacidad y mala conexión. La app nunca habla con la base de datos ni con un proveedor externo y no guarda secretos; con mala conexión, muestra la última lectura. Y tres idiomas desde el primer día."],
-          ["decisao", "Saldo, totales y estados se calculan solo en el servidor, para que la pantalla de inicio, las finanzas, el informe y el PDF siempre coincidan. El saldo muestra solo lo real: lo que está por cobrar o por pagar nunca entra en él. El mismo esquema Zod valida el formulario en la app y otra vez en la API."],
+          ["fiz", "Construí Morada de la app a la puesta en producción: la app nativa en Expo, la API en Next.js, la base de datos en PostgreSQL y los tres idiomas. La app registra lo que entra y lo que sale, separa lo que es real de lo que está por cobrar o por pagar, y guarda un Recorrido de documentos con el próximo paso, el plazo y lo que suelen pedir en cada trámite."],
+          ["decisoes", "Saldo, totales y estados se calculan solo en el servidor, para que la pantalla de inicio, las finanzas, el informe y el PDF siempre coincidan. El saldo muestra solo lo real: lo que está por cobrar o por pagar nunca entra en él. El mismo esquema Zod valida el formulario en la app y otra vez en la API. La app nunca habla con la base de datos ni con un proveedor externo y no guarda secretos; con mala conexión, muestra la última lectura."],
           ["fora", "Una versión web en la v1: para los recordatorios de plazos y el uso con la app cerrada, opté por la app nativa. El inicio de sesión solo con código por correo pasó a ser con contraseña, para entrar todos los días sin abrir el correo. Y el día de la contratación, el servidor de la UE estaba agotado: elegí Canadá y acepté unos 100 ms más por llamada."],
           ["resultado", "Beta pública abierta en getmorada.app/beta, con versión de prueba en TestFlight desde el 26/10/2026 y los primeros usuarios de prueba externos ya registrados. La API supera las 1.100 pruebas."],
         ],
-        image: { alt: "Pantalla de inicio de Morada: saludo para Ana en Valencia, saldo de € 682,60 con el equivalente en reales y los botones Recibí y Gasté.", caption: "La pantalla de inicio de la app, con los datos ficticios de las capturas de la tienda. La app aparece en portugués." },
-        link: { href: "https://getmorada.app/beta", label: "getmorada.app/beta" },
+        gallery: {
+          label: "Pantallas de la app Morada, con datos ficticios",
+          shots: [
+            {
+              tab: "Saldo real",
+              alt: "Pantalla de inicio de Morada: saludo para Ana en Valencia, saldo de € 682,60 con el equivalente de R$ 4.330,07 y la cotización usada, los botones Recibí y Gasté y un campo para escribir un movimiento, como \"recebi 80 da Maria\" (recibí 80 de Maria).",
+              caption: "El saldo en euros con el equivalente en reales y la cotización usada. Lo que está por cobrar o por pagar no entra en él.",
+            },
+            {
+              tab: "Recorrido",
+              alt: "Pantalla Mi Recorrido de Morada para España: avance de 3 de 22 etapas (13 %), en tres fases, Llegar, Establecerse y Quedarse, y la tarjeta del próximo paso, el NIE, en 6 días, con la lista de lo que suelen pedir: pasaporte vigente y copia, formulario EX-15 y pago de la tasa.",
+              caption: "El Recorrido del NIE en España: 3 de 22 etapas, el próximo paso con su plazo y lo que suelen pedir.",
+            },
+            {
+              tab: "Finanzas",
+              alt: "Pantalla Finanzas de Morada en octubre de 2026: sobraron € 107,60, entraron € 625,00 y salieron € 517,40, con la variación respecto de septiembre y un gráfico de barras con el resultado de mayo a octubre.",
+              caption: "El resumen de octubre: cuánto sobró, qué entró, qué salió y el resultado mes a mes. Datos ficticios; la app aparece en portugués.",
+            },
+          ],
+        },
+        link: {
+          href: "https://getmorada.app/beta",
+          label: "getmorada.app/beta",
+        },
       },
       {
         slug: "studoo",
         title: "Studoo, una app de estudio con IA",
-        intro:
-          "En beta. Hecha con el equipo Ponto e Vírgula, del que formo parte.",
-        arc: [
-          ["problema", "Quien trabaja y estudia al mismo tiempo tiene ratos cortos, como 15 minutos en el autobús o en el almuerzo, y un examen que se acerca. Necesita ir a lo esencial y saber que entendió, no otro lugar más donde guardar PDF."],
-          ["restricao", "La IA sugiere, pero no decide: nada de lo que genera entra al plan sin la aceptación explícita de la persona."],
-          ["decisao", "La persona dice qué quiere aprender, y la IA propone un plan sobre su propio material: lecciones cortas, un ejercicio justo después, repaso espaciado y concentración."],
-          ["resultado", "Ya está en beta, todavía sin enlace público."],
+        intro: "En beta en la web, Android y iPhone. Hecha con el equipo Ponto e Vírgula, junto con Julio Akamine.",
+        flowLabel: "el camino de una lección",
+        flow: [
+          {
+            label: "Material o tema",
+            note: "Foto del cuaderno, PDF, DOCX, CSV o solo un tema. El recorrido se arma en pantalla, lección por lección, y se puede cancelar sin guardar nada.",
+          },
+          {
+            label: "Recorrido con cita de página",
+            note: "Cada lección hecha a partir del material muestra el fragmento literal y la página de origen. El servidor busca el fragmento en la página y avisa cuando no lo encuentra.",
+          },
+          {
+            label: "Puente de 3 pasos ante el error",
+            note: "La IA encuentra dónde se desvió el razonamiento y arma tres pasos: otro camino, un ejemplo nuevo y un desafío. Después, el estudiante vuelve al ejercicio.",
+          },
+          {
+            label: "Enséñale a Stu",
+            note: "Por texto, por una grabación de hasta 60 segundos o en una conversación de voz. La devolución llega en cuatro partes: qué tuvo sentido, qué repasar, una pregunta para llevar la idea más lejos y el próximo paso.",
+          },
         ],
+        arc: [
+          ["problema", "Quien estudia por su cuenta, sobre todo desde el teléfono, encuentra videos y PDF de sobra, pero se traba a la hora de practicar. La clave de respuestas dice que se equivocó y no dice dónde se desvió el razonamiento. Lo que tiene a mano es el cuaderno, el libro de texto y el teléfono: en Brasil, el 87 % de los usuarios de internet de las clases D y E se conecta solo desde el teléfono (TIC Domicílios 2025)."],
+          ["fizemos", "El estudiante escribe un tema o envía la foto del cuaderno, un PDF, un DOCX o un CSV, y recibe un recorrido de lecciones cortas con ejercicios. Cada lección hecha a partir del material muestra el fragmento literal y la página de donde salió. Cuando se equivoca, la IA localiza dónde se desvió el razonamiento y arma un Puente de 3 pasos: otro camino para entender la idea, un ejemplo nuevo y un desafío. Después vuelve al ejercicio. Al final de la lección, le explica a Stu lo que entendió, por texto o por voz, y recibe una devolución en cuatro partes: qué tuvo sentido, qué repasar, una pregunta para llevar la idea más lejos y el próximo paso."],
+          ["decisoes", "La IA sugiere, pero no decide: nada de lo que genera entra sin control explícito de la persona. El servidor busca la cita en la página indicada; si no la encuentra, muestra la página y avisa que no ubicó el fragmento. La IA queda detrás de una única frontera en el servidor, con salida estructurada y filtro de seguridad, y el texto del estudiante se trata como dato, nunca como instrucción. La web y la app comparten un mismo contrato, y el progreso queda en el servidor para que la misma cuenta siga en las tres plataformas. El archivo enviado no se guarda, y el texto leído vence a las 24 horas."],
+          ["fora", "La app todavía está fuera de las tiendas: en Android se instala por APK, y en iPhone, por TestFlight. La cita prueba que el fragmento existe en el material, no que la explicación de la IA sea correcta."],
+          ["resultado", "En beta en la web, Android (7 o más nuevo) e iPhone. Es gratis, en portugués y se abre sin registro. El CI ejecuta 1.587 pruebas automatizadas, sin fallas (ejecución del 29/11/2026, commit cfe19cf). En una medición en producción el 30/11/2026, 21 de 22 lecciones generadas a partir de materiales enviados citaron un fragmento que el servidor ubicó en la página indicada. La muestra es pequeña: 6 materiales en DOCX, escritos por nosotros, en una sola ejecución."],
+        ],
+        gallery: {
+          label: "Pantallas de Studoo en la web",
+          shots: [
+            {
+              tab: "Mapa del recorrido",
+              alt: "Mapa del recorrido de Studoo en la web, en portugués: un camino curvo de lecciones numeradas, con la lección 1 completada, el contador 1 de 6 lecciones y la tarjeta de la lección 2 con el botón Começar (Empezar).",
+              caption: "El mapa del recorrido: lecciones en secuencia, progreso guardado y la próxima lección lista para empezar.",
+            },
+            {
+              tab: "Puente de 3 pasos",
+              alt: "Pantalla de refuerzo de Studoo, en portugués, \"Outro jeito de entender\" (Otra forma de entender): tras una respuesta equivocada en un ejercicio de dibujo en perspectiva, el puente de tres pasos entre \"Onde travou\" (Dónde te trabaste) y \"Exercício\" (Ejercicio), con el paso 1, \"Outro caminho\" (Otro camino), y el botón \"Ver exemplo\" (Ver ejemplo).",
+              caption: "El puente después de un error: tres pasos por otro camino y la vuelta al ejercicio.",
+            },
+            {
+              tab: "Enséñale a Stu",
+              alt: "Pantalla Enséñale a Stu de Studoo, en portugués: la devolución en cuatro tarjetas, \"O que fez sentido\" (Qué tuvo sentido) con tres aciertos marcados, \"O que revisar\" (Qué repasar), \"Leve a ideia adiante\" (Lleva la idea más lejos) y \"Próximo passo\" (Próximo paso), y el botón \"Ir para a prática\" (Ir a la práctica).",
+              caption: "La devolución de Enséñale a Stu en cuatro partes: qué tuvo sentido, qué repasar, una idea para llevar más lejos y el próximo paso.",
+            },
+          ],
+        },
       },
       {
         slug: "quebra-gelo",
         title: "Quebra-Gelo, 1.er lugar en un hackathon de OpenAI",
-        intro:
-          "Hackathon OpenAI DevDay Exchange Community, en São Paulo, organizado por los OpenAI Codex Ambassadors. Hecho en pareja con Julio Akamine.",
-        body:
-          "Una mascota virtual multijugador en tiempo real, hecha en un día y en pareja. Mi rol: desarrollo, del producto al deploy.",
+        intro: "Hackathon OpenAI DevDay Exchange Community, en São Paulo, organizado por los OpenAI Codex Ambassadors. Hecho en pareja con Julio Akamine.",
+        flowLabel: "el ciclo del juego",
+        flow: [
+          {
+            label: "Mascota en 5 pantallas",
+            note: "La mascota se arma en cinco pantallas breves: especie, accesorio, área, qué busca la persona y en qué puede ayudar. Sin foto y sin registro largo.",
+          },
+          {
+            label: "Encuentro real (QR / código)",
+            note: "La misión pide a alguien de verdad. La otra persona escanea el QR o escribe el código de 4 letras de tu mascota, y el encuentro vale para los dos.",
+          },
+          {
+            label: "Avance en el servidor",
+            note: "El servidor registra el encuentro para los dos jugadores y guarda el avance capítulo por capítulo.",
+          },
+          {
+            label: "Pantalla gigante del evento en vivo",
+            note: "La organización sigue en una pantalla gigante cuántas personas tienen mascota, cuántos encuentros ocurrieron y cuántas llegaron a un final.",
+          },
+        ],
         arc: [
-          ["decisao", "El momento en que decidimos que el juego podía tratarse del evento mismo, y no de una situación cualquiera. La regla quedó así: la mascota solo evoluciona cuando hablas de verdad con alguien ahí."],
-          ["restricao", "Un día, en pareja. Entró lo esencial: multijugador en tiempo real por WebSocket, la mascota creada por IA multimodal con salida estructurada y una pantalla gigante en vivo para que la organización siguiera el evento."],
+          ["problema", "En un evento lleno de gente, la mayoría habla solo con quienes ya conoce. Quien llega solo no sabe cómo iniciar una conversación, y el networking que el evento promete ocurre por casualidad y no deja huella."],
+          ["decisao", "El juego trataría del evento mismo, y no de una situación cualquiera. La regla: la mascota solo avanza cuando hablas de verdad con alguien ahí. El jugador muestra el QR o el código de 4 letras de su mascota, la otra persona lo escanea o lo escribe, y el encuentro vale para los dos."],
+          ["fiz", "Desarrollo, del producto a la puesta en producción, en pareja con Julio Akamine y en un día."],
+          ["decisoes", "La mascota se arma en cinco pantallas breves, sin foto y sin registro largo. El motor del juego es una función pura, (estado, acción) → estado, lo que permite probar las reglas sin navegador. El núcleo funciona sin IA, a propósito: la historia es de autoría propia, y el juego anda incluso con la mala red del evento. El servidor guarda el avance capítulo por capítulo y alimenta la pantalla gigante en vivo. Para que el juego no tenga atajos, el encuentro es mutuo, hay un intervalo entre encuentros y un bloqueo tras muchos códigos erróneos."],
           ["resultado", "1.er lugar entre 25 equipos. Premio de OpenAI: US$ 1.000 en créditos de Codex para el equipo y 12 meses de ChatGPT Pro para cada integrante."],
         ],
-        link: { href: "https://quebra-gelo.julioakamine.com", label: "abrir Quebra-Gelo" },
+        gallery: {
+          label: "Pantallas y ciclo de Quebra-Gelo",
+          shots: [
+            {
+              tab: "Mapa y misión",
+              alt: "Pantalla de Quebra-Gelo, en portugués: un mapa 3D en vóxeles con islas numeradas unidas por un camino hasta el escenario del evento y, al lado, la tarjeta de la Misión 1 de 4, \"Conheça alguém de outra área\" (Conoce a alguien de otra área), con el QR y el código de 4 letras del jugador y un campo para escribir el código de la otra persona.",
+              caption: "El mapa 3D con las islas de las misiones y la tarjeta de la Misión 1: mostrar el código propio o escribir el de la otra persona.",
+            },
+            {
+              tab: "Escenario del DevDay",
+              alt: "Pantalla de Quebra-Gelo: el escenario del OpenAI DevDay Community Hackathon São Paulo en 3D, con las mascotas en vóxeles reunidas bajo confeti.",
+              caption: "El escenario del DevDay al final del recorrido, con las mascotas reunidas.",
+            },
+            {
+              tab: "El ciclo del juego",
+              alt: "Diagrama de cuatro etapas en secuencia: la mascota armada en cinco pantallas, el encuentro real por QR o código de 4 letras, el avance guardado en el servidor y la pantalla gigante del evento en vivo.",
+              caption: "El encuentro vale para los dos jugadores, y la pantalla gigante le muestra a la organización cuántos encuentros ocurrieron.",
+              legends: [
+                "Mascota en 5 pantallas",
+                "Encuentro real (QR / código)",
+                "Avance en el servidor",
+                "Pantalla gigante en vivo",
+              ],
+            },
+          ],
+        },
       },
     ],
   },
@@ -259,19 +383,22 @@ export const es: Messages = {
     noLink: "sin enlace público",
     products: {
       morada: {
-        description:
-          "En beta pública, con versión de prueba en TestFlight desde el 26/10/2026. Dinero, documentos y plazos para quien vive en un país nuevo, en portugués, español e inglés.",
+        description: "Una app para inmigrantes: saldo real, Recorrido de documentos y resumen mensual de finanzas. Beta pública, en portugués, español e inglés.",
         role: "Producto propio: aplicación, API, base de datos y puesta en producción.",
+        thumbAlt: "Pantalla de inicio de Morada con el saldo en euros y el equivalente en reales.",
       },
       studoo: {
-        description:
-          "En beta. Una app de estudio con IA para quien tiene poco tiempo: un plan sobre el propio material, lecciones cortas, ejercicios, repaso espaciado y concentración. Nada de lo que genera la IA entra al plan sin la aceptación de la persona.",
-        role: "Hecho con el equipo Ponto e Vírgula, del que formo parte.",
+        description: "Una app de estudio con IA: la foto del cuaderno se convierte en un recorrido de lecciones con cita de página, el error se convierte en un puente de 3 pasos y el estudiante le enseña a Stu. En beta en la web, Android e iPhone.",
+        role: "Hecho con el equipo Ponto e Vírgula, junto con Julio Akamine.",
+        thumbAlt: "Mapa del recorrido de Studoo, con lecciones en secuencia.",
       },
       vellfinancing: {
-        description:
-          "Control de finanzas personales: movimientos, presupuesto, metas, inversiones e importación de extractos bancarios OFX/CSV.",
+        problem: "Una hoja de cálculo de finanzas se rompe en tres puntos: no se sincroniza entre dispositivos, no importa el extracto del banco y no sobrevive a un archivo dañado.",
+        did: "Control de finanzas personales en pt-BR: movimientos, presupuesto por categoría, metas e inversiones, con importación de extractos OFX o CSV, categorización por descripción y deduplicación por hash. Exporta a Excel, PDF y copia de seguridad en JSON.",
+        decision: "Los datos pasaron de un blob JSON en un KV a tablas relacionales en PostgreSQL, y toda consulta se limita al usuario del token. El frontend usa scripts clásicos, sin etapa de build, y una prueba falla si algún handler referenciado no existe. Costo aceptado: sin tree-shaking.",
+        result: "30 pruebas automatizadas y CI que ejecuta lint y pruebas en cada push. Límites conocidos: un CSV separado por comas con decimales en coma solo se lee con el delimitador ;, y la edición del mismo registro en dos dispositivos a la vez conserva la última escritura.",
         role: "Desarrollo completo, desde cero.",
+        thumbAlt: "Esquema de MV Financing: el extracto importado se convierte en movimientos, presupuesto por categoría, meta e inversiones.",
       },
     },
     olderHeading: "Proyectos anteriores (web)",
@@ -281,15 +408,18 @@ export const es: Messages = {
         description:
           "Panel administrativo para que un servicio de catering gestione el día a día: pedidos, eventos y control de la operación en un solo lugar.",
         role: "Desarrollo front-end e integración de los flujos operativos.",
+        thumbAlt: "Captura de la demo de Cortex, un panel administrativo para un servicio de catering.",
       },
       modus: {
         description: "Sistema de gestión de mantenimiento: órdenes de trabajo, activos y equipos operativos reunidos en un solo lugar.",
         role: "Desarrollo front-end y modelado de los flujos de mantenimiento.",
+        thumbAlt: "Captura de la demo de Modus, un sistema de gestión de mantenimiento.",
       },
       elos: {
         description:
           "Sistema de gestión con registro de usuarios, direcciones y establecimientos, mapa interactivo con Leaflet y búsqueda de código postal con la API ViaCEP. Datos en LocalStorage.",
         role: "Desarrollo front-end completo, desde cero.",
+        thumbAlt: "Pantalla de inicio de ELOS, con los módulos de usuarios, direcciones, establecimientos y mensajes.",
       },
     },
     ai: {
@@ -309,6 +439,9 @@ export const es: Messages = {
           "Agente relee los rechazados",
           "Registros recuperados",
         ],
+        problem: "Las hojas de cálculo de pedidos llegan con ID vacío o duplicado, correo inválido, total que no coincide y plazo vencido.",
+        decision: "Las reglas de negocio funcionan sin IA. El agente solo ve lo que fue rechazado y solo corrige lo que se puede deducir de los otros campos del pedido: cliente, SKU, ID y plazo nunca se inventan. Un servidor MCP expone las herramientas a otros agentes.",
+        diagramAlt: "Flujo del validador: hoja de cálculo de pedidos, API en FastAPI, reglas de negocio, un agente que relee los rechazados y registros recuperados.",
       },
       "pipeline-tendencia-conteudo": {
         description:
@@ -316,6 +449,16 @@ export const es: Messages = {
         role: "Pipeline, integración con el agente y deploy.",
         highlights: ["publicado en un contenedor en Fly.io"],
         diagramSteps: ["Señal externa (API)", "Ingesta", "Agente clasifica", "Flujo ejecutado", "Publicación"],
+        diagram: {
+          alt: "Diagrama de cinco etapas en secuencia: APIs externas, ingesta y filtro, clasificación por un agente de LLM, ejecución sin intervención humana y publicación en un contenedor en Fly.io.",
+          legends: [
+            "APIs externas",
+            "Ingesta y filtro",
+            "Clasificación por un agente de LLM",
+            "Ejecución sin intervención humana",
+            "Publicación en un contenedor en Fly.io",
+          ],
+        },
       },
     },
   },

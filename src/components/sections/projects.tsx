@@ -29,7 +29,7 @@ export function Projects() {
           </h3>
           <p className="mb-6 max-w-2xl text-base leading-relaxed text-foreground">{t.projects.productsLead}</p>
         </Reveal>
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2">
           {content.productProjects.map((project, i) => (
             <ProjectCard key={project.slug} project={project} index={i} />
           ))}
