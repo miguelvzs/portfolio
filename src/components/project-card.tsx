@@ -24,8 +24,9 @@ function Thumb({ project }: { project: ProductProject }) {
     )
   }
   // Imagem de divulgação (1200×630): inteira, na proporção dela, sem corte de logo nem de texto.
+  // Quando ela mostra o endereço do site, a imagem inteira leva até ele.
   if (thumb.aspect === "native") {
-    return (
+    const image = (
       <img
         src={thumb.src}
         alt={project.thumbAlt ?? ""}
@@ -36,6 +37,18 @@ function Thumb({ project }: { project: ProductProject }) {
         style={{ aspectRatio: `${thumb.width} / ${thumb.height}` }}
         className="h-auto w-full rounded-md border border-border object-contain"
       />
+    )
+    if (!project.thumbLink) return image
+    return (
+      <a
+        href={project.thumbLink.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={project.thumbLink.label}
+        className="block rounded-md outline-offset-2 transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        {image}
+      </a>
     )
   }
   return (

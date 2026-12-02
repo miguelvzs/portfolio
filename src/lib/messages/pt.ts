@@ -428,6 +428,7 @@ export const pt = {
       morada: {
         description: "App para imigrantes: saldo real, Jornada de documentos e resumo mensal de finanças. Beta público, pensado para Espanha, Portugal, Irlanda e Estados Unidos, com a interface e os textos legais em português, espanhol e inglês.",
         role: "Produto meu: app, API, banco e deploy.",
+        thumbLink: { href: "https://getmorada.app", label: "Abrir site do Morada" },
         thumbAlt: "Imagem de divulgação do Morada em português, sobre fundo escuro: o logo e o nome \"morada\" no topo, o título \"O melhor amigo do imigrante.\", a linha \"Dinheiro, documentos e gente do seu lado no país novo. Em português, español e English.\" e o símbolo da casa em roxo e branco à direita.",
         ogVariant: "pt",
         links: [
@@ -444,6 +445,7 @@ export const pt = {
       studoo: {
         description: "App de estudos com IA: a foto do caderno vira trilha de lições com citação de página, o erro vira uma ponte de 3 passos e o estudante ensina ao Stu. Em beta na web, no Android e no iPhone. Feito para o Hack Brasil 2026, trilha Acesso à educação.",
         role: "Feito com o time Ponto e Vírgula, com Julio Akamine.",
+        thumbLink: { href: "https://hellostudoo.com.br", label: "Abrir site do Studoo" },
         thumbAlt: "Imagem de divulgação do Studoo: o título \"Seu caderno vira lição.\", a frase \"O Stu cria lições curtas e explica de outro jeito quando você erra.\", o endereço hellostudoo.com.br e o mascote Stu, azul, de óculos, com mochila e livro, cercado pelas formas de começar uma lição: foto do caderno, PDF ou documento, ou só o assunto.",
         links: [
           {
@@ -564,9 +566,9 @@ export const pt = {
           "0 de 10 tendências aprovadas na leitura real do Google Trends Brasil",
           "3 de 7 aprovadas na lista injetada com casos válidos",
           "8 a 15 s na etapa de triagem",
-          "82 s do sinal ao post confirmado numa execução medida, e na prática de 1,5 a 3 min, porque o processamento do TikTok varia",
+          "82 s do sinal ao post confirmado numa execução medida em conta de teste, e na prática de 1,5 a 3 min, porque o processamento do TikTok varia",
           "3 formas de disparo: n8n, API HTTP em FastAPI e terminal",
-          "contêiner na Fly.io, com a documentação da API ao vivo em /docs",
+          "contêiner na Fly.io, com contrato OpenAPI e limites documentados no repositório",
         ],
         diagramSteps: ["Sinal externo (API)", "Ingestão", "Agente classifica", "Fluxo executado", "Publicação"],
         diagram: {
@@ -585,19 +587,15 @@ export const pt = {
         decision: "O radar existe principalmente para recusar. Numa leitura real, o feed trouxe política, processo, clube de futebol, nome de pessoa e provável acidente, e nada disso vira estampa. A triagem barra política, tragédia, pessoa real, marca de terceiro e clube, e devolver lista vazia é o resultado esperado. Quando nada passa, o catálogo curado de 14 movimentos estéticos, em 3 produtos (42 combinações), assume sem derrubar a publicação. A arte é composta na silhueta da capinha por código, não por IA, para ser exatamente a que a fábrica produziria.",
         links: [
           {
-            href: "https://gocase-tiktok-automacao.fly.dev/docs",
-            label: "abrir a API ao vivo (/docs)",
-          },
-          {
             href: "https://github.com/miguelvzs/pipeline-tendencia-conteudo",
-            label: "ver repositório",
+            label: "ver repositório e documentação",
           },
         ],
       },
     } as Record<"validador-registros-tabulares" | "pipeline-tendencia-conteudo", AiProjectCopy>,
     social: {
       heading: "Impacto social e ferramentas abertas",
-      lead: "Trabalhos para o CRIE, a APAE de Extrema, e uma ferramenta de estudo aberta. O código de todos está no GitHub.",
+      lead: "Trabalhos para o CRIE, a APAE de Extrema, e uma ferramenta de estudo de acesso livre. O código de todos está no GitHub.",
       items: [
         {
           slug: "site-crie",
@@ -642,7 +640,7 @@ export const pt = {
           problem: "Estudar Programação Orientada a Objetos em Python costuma exigir instalar um ambiente antes da primeira linha. A proposta foi estudar sem instalar nada.",
           did: "Site de estudo para a disciplina de POO do ADS, no IFSP Bragança Paulista, com o Python rodando no próprio navegador via Pyodide: lições, exercícios com correção, quiz, anotações e desenho sobre as telas. Notas, desenhos e progresso ficam no localStorage de quem usa.",
           decision: "São arquivos estáticos, e basta um servidor local para rodar. Duas funções da Vercel guardam o registro de estudo na nuvem, e o site continua funcionando sem elas.",
-          result: "No ar em poo-visual.vercel.app, com o código aberto. O conteúdo foi gerado com apoio de IA a partir do material da disciplina e deve ser conferido antes de ser usado como fonte.",
+          result: "No ar em poo-visual.vercel.app, com o código disponível no GitHub. O conteúdo foi gerado com apoio de IA a partir do material da disciplina e deve ser conferido antes de ser usado como fonte.",
           role: "Desenvolvimento completo.",
           links: [
             {

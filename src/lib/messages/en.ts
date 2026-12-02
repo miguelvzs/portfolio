@@ -415,6 +415,7 @@ export const en: Messages = {
       morada: {
         description: "An app for immigrants: real balance, a guide to immigration paperwork and a monthly finance summary. Public beta, designed for Spain, Portugal, Ireland and the United States, with the interface and legal texts in Portuguese, Spanish and English.",
         role: "My own product: app, API, database and deploy.",
+        thumbLink: { href: "https://getmorada.app", label: "Open Morada website" },
         thumbAlt: "Morada promotional image in English, on a dark background: the logo and the name \"morada\" at the top, the headline \"An immigrant's best friend.\", the line \"Money, paperwork and people on your side in a new country. In português, español and English.\" and the purple and white house symbol on the right.",
         ogVariant: "en",
         links: [
@@ -431,6 +432,7 @@ export const en: Messages = {
       studoo: {
         description: "A study app with AI: a photo of the notebook becomes a path of lessons with page citations, a mistake becomes a 3-step bridge and the student teaches Stu. In beta on the web, Android and iPhone. Made for Hack Brasil 2026, Access to Education track.",
         role: "Built with the Ponto e Vírgula team, with Julio Akamine.",
+        thumbLink: { href: "https://hellostudoo.com.br", label: "Open Studoo website" },
         thumbAlt: "Studoo promotional image, in Portuguese: the headline \"Seu caderno vira lição.\" (Your notebook becomes a lesson), the line \"O Stu cria lições curtas e explica de outro jeito quando você erra.\" (Stu creates short lessons and explains it another way when you get it wrong), the address hellostudoo.com.br and Stu, the blue mascot with glasses, a backpack and a book, surrounded by the ways to start a lesson: a notebook photo, a PDF or document, or just the topic.",
         links: [
           {
@@ -550,9 +552,9 @@ export const en: Messages = {
           "0 of 10 trends approved on a real Google Trends Brazil reading",
           "3 of 7 approved on the injected list with valid cases",
           "8 to 15 s in the triage step",
-          "82 s from signal to confirmed post in a measured run, and in practice 1.5 to 3 min because TikTok's processing varies",
+          "82 s from signal to confirmed post in a measured run on a test account, and in practice 1.5 to 3 min because TikTok's processing varies",
           "3 ways to trigger it: n8n, HTTP API in FastAPI and terminal",
-          "container on Fly.io, with the live API docs at /docs",
+          "container on Fly.io, with the OpenAPI contract and limits documented in the repository",
         ],
         diagramSteps: ["External signal (API)", "Ingestion", "Agent classifies", "Flow runs", "Publishing"],
         diagram: {
@@ -571,19 +573,15 @@ export const en: Messages = {
         decision: "The radar exists mainly to refuse. On a real reading, the feed returned politics, a lawsuit, a football club, a person's name and a likely road accident, and none of it becomes a print. Triage blocks politics, tragedy, real people, third-party brands and clubs, and returning an empty list is the expected result. When nothing passes, a curated catalog of 14 aesthetic movements, across 3 products (42 combinations), takes over without stopping the publication. The art is composed onto the phone-case silhouette by code, not by AI, so it is exactly what the factory would produce.",
         links: [
           {
-            href: "https://gocase-tiktok-automacao.fly.dev/docs",
-            label: "open the live API (/docs)",
-          },
-          {
             href: "https://github.com/miguelvzs/pipeline-tendencia-conteudo",
-            label: "see repository",
+            label: "view repository and docs",
           },
         ],
       },
     },
     social: {
       heading: "Social impact and open tools",
-      lead: "Work for CRIE, the APAE of Extrema, and an open study tool. The code for all of them is on GitHub.",
+      lead: "Work for CRIE, the APAE of Extrema, and an openly accessible study tool. The code for all of them is on GitHub.",
       items: [
         {
           slug: "site-crie",
@@ -628,7 +626,7 @@ export const en: Messages = {
           problem: "Studying object-oriented programming in Python usually means installing an environment before the first line. The proposal was to study without installing anything.",
           did: "A study site for the OOP course in the Systems Analysis and Development program at IFSP Bragança Paulista, with Python running in the browser itself through Pyodide: lessons, exercises with grading, a quiz, notes and drawing over the screens. Notes, drawings and progress stay in the user's localStorage.",
           decision: "It's static files, and a local server is enough to run it. Two Vercel functions store the study log in the cloud, and the site keeps working without them.",
-          result: "Live at poo-visual.vercel.app, with open code. The content was generated with AI support from the course material and should be checked before being used as a source.",
+          result: "Live at poo-visual.vercel.app, with the code available on GitHub. The content was generated with AI support from the course material and should be checked before being used as a source.",
           role: "Full development.",
           links: [
             {

@@ -26,6 +26,8 @@ export type ProductProject = {
   caseHref?: string
   /** Legenda visível abaixo da miniatura. */
   thumbCaption?: string
+  /** A miniatura vira link, com nome acessível curto. */
+  thumbLink?: LinkCopy
   /** Links públicos; quando existem, substituem href/displayUrl. */
   links?: LinkCopy[]
   ogVariant?: "pt" | "en" | "es"

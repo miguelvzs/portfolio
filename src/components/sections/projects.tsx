@@ -49,7 +49,7 @@ export function Projects() {
         <ValidatorDemo />
 
         <Reveal>
-          <h3 className="mt-16 mb-2 font-mono text-[13px] tracking-widest text-muted-foreground uppercase">
+          <h3 className="mt-16 mb-2 font-mono text-base tracking-widest text-muted-foreground uppercase">
             {t.projects.social.heading}
           </h3>
           <p className="mb-6 max-w-2xl text-base leading-relaxed text-foreground">{t.projects.social.lead}</p>

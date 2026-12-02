@@ -58,6 +58,8 @@ export type ProductCopy = {
   thumbAlt?: string
   /** Legenda visível abaixo da miniatura (usada nos diagramas). */
   thumbCaption?: string
+  /** A imagem do card vira link (ex.: imagem de divulgação que mostra o endereço do site). */
+  thumbLink?: LinkCopy
   /** Qual imagem de divulgação localizada usar (Morada tem uma por idioma). */
   ogVariant?: "pt" | "en" | "es"
   /** Links públicos do card; sem eles, vale o href único de content.ts. */

@@ -196,7 +196,7 @@ export const es: Messages = {
           },
         ],
         arc: [
-          ["problema", "Quien estudia por su cuenta, sobre todo desde el teléfono, encuentra videos y PDF de sobra, pero se traba a la hora de practicar. La clave de respuestas dice que se equivocó y no dice dónde se desvió el razonamiento. Lo que tiene a mano es el cuaderno, el libro de texto y el teléfono. En Brasil, el 87 % de los usuarios de internet de las clases D y E se conecta solo desde el teléfono (TIC Domicílios 2025), y solo el 5,2 % de los estudiantes del último año de la secundaria pública aprende lo esperado en matemática (Saeb 2023)."],
+          ["problema", "Quien estudia por su cuenta, sobre todo desde el teléfono, encuentra videos y PDF de sobra, pero se queda sin saber cómo seguir al practicar. La clave de respuestas dice que se equivocó y no dice dónde se desvió el razonamiento. Lo que tiene a mano es el cuaderno, el libro de texto y el teléfono. En Brasil, el 87 % de los usuarios de internet de las clases D y E se conecta solo desde el teléfono (TIC Domicílios 2025), y solo el 5,2 % de los estudiantes del último año de la secundaria pública aprende lo esperado en matemática (Saeb 2023)."],
           ["fizemos", "El estudiante escribe un tema o envía la foto del cuaderno, un PDF, un DOCX o un CSV, y recibe un recorrido de lecciones cortas con ejercicios. Cada lección hecha a partir del material muestra el fragmento literal y la página de donde salió. Cuando se equivoca, la IA localiza dónde se desvió el razonamiento y arma un Puente de 3 pasos: otro camino para entender la idea, un ejemplo nuevo y un desafío. Después vuelve al ejercicio. Al final de la lección, le explica a Stu lo que entendió, por texto o por voz, y recibe comentarios en cuatro partes: qué tuvo sentido, qué repasar, una pregunta para llevar la idea más lejos y el próximo paso."],
           ["decisoes", "La IA sugiere, pero no decide: nada de lo que genera entra sin control explícito de la persona. El servidor busca la cita en la página indicada; si no la encuentra, muestra la página y avisa que no ubicó el fragmento. La IA queda detrás de una única frontera en el servidor, con salida estructurada y filtro de seguridad, y el texto del estudiante se trata como dato, nunca como instrucción. La web y la app comparten un mismo contrato, y el progreso queda en el servidor para que la misma cuenta siga en las tres plataformas. El archivo enviado no se guarda, y el texto leído vence a las 24 horas."],
           ["fora", "La app todavía está fuera de las tiendas: en Android se instala por APK, y en iPhone, por TestFlight. La cita prueba que el fragmento existe en el material, no que la explicación de la IA sea correcta."],
@@ -417,6 +417,7 @@ export const es: Messages = {
       morada: {
         description: "Una app para inmigrantes: saldo real, Recorrido de documentos y resumen mensual de finanzas. Beta pública, pensada para España, Portugal, Irlanda y Estados Unidos, con la interfaz y los textos legales en portugués, español e inglés.",
         role: "Producto propio: aplicación, API, base de datos y puesta en producción.",
+        thumbLink: { href: "https://getmorada.app", label: "Abrir el sitio de Morada" },
         thumbAlt: "Imagen de presentación de Morada en español, sobre fondo oscuro: el logo y el nombre \"morada\" arriba, el título \"El mejor amigo del inmigrante.\", la línea \"Dinero, trámites y gente de tu lado en el nuevo país. En português, español e English.\" y el símbolo de la casa en morado y blanco a la derecha.",
         ogVariant: "es",
         links: [
@@ -433,6 +434,7 @@ export const es: Messages = {
       studoo: {
         description: "Una app de estudio con IA: la foto del cuaderno se convierte en un recorrido de lecciones con cita de página, el error se convierte en un puente de 3 pasos y el estudiante le enseña a Stu. En beta en la web, Android e iPhone. Hecha para el Hack Brasil 2026, categoría Acceso a la educación.",
         role: "Hecho con el equipo Ponto e Vírgula, junto con Julio Akamine.",
+        thumbLink: { href: "https://hellostudoo.com.br", label: "Abrir el sitio de Studoo" },
         thumbAlt: "Imagen de presentación de Studoo, en portugués: el título \"Seu caderno vira lição.\" (Tu cuaderno se convierte en lección), la frase \"O Stu cria lições curtas e explica de outro jeito quando você erra.\" (Stu crea lecciones cortas y explica de otra forma cuando te equivocas), la dirección hellostudoo.com.br y Stu, la mascota azul con anteojos, mochila y un libro, rodeada de las formas de empezar una lección: foto del cuaderno, PDF o documento, o solo el tema.",
         links: [
           {
@@ -550,11 +552,11 @@ export const es: Messages = {
         role: "Pipeline, integración con el agente y puesta en producción. Hecho como caso de un proceso de selección de pasantía en RPA.",
         highlights: [
           "0 de 10 tendencias aprobadas en una lectura real de Google Trends Brasil",
-          "3 de 7 aprobadas en la lista inyectada con casos válidos",
+          "3 de 7 aprobadas en la lista de prueba con casos válidos",
           "8 a 15 s en la etapa de selección",
-          "82 s de la señal a la publicación confirmada en una ejecución medida, y en la práctica de 1,5 a 3 min, porque el procesamiento de TikTok varía",
+          "82 s de la señal a la publicación confirmada en una ejecución medida en una cuenta de prueba, y en la práctica de 1,5 a 3 min, porque el procesamiento de TikTok varía",
           "3 formas de dispararlo: n8n, API HTTP en FastAPI y terminal",
-          "contenedor en Fly.io, con la documentación de la API en vivo en /docs",
+          "contenedor en Fly.io, con el contrato OpenAPI y los límites documentados en el repositorio",
         ],
         diagramSteps: ["Señal externa (API)", "Ingesta", "Agente clasifica", "Flujo ejecutado", "Publicación"],
         diagram: {
@@ -573,19 +575,15 @@ export const es: Messages = {
         decision: "El radar existe principalmente para rechazar. En una lectura real, el feed trajo política, un proceso judicial, un club de fútbol, el nombre de una persona y un probable accidente, y nada de eso se convierte en estampado. La selección bloquea política, tragedia, personas reales, marcas de terceros y clubes, y devolver una lista vacía es el resultado esperado. Cuando nada pasa, un catálogo curado de 14 movimientos estéticos, en 3 productos (42 combinaciones), toma el relevo sin detener la publicación. El arte se compone sobre la silueta de la funda por código, no por IA, para que sea exactamente la que produciría la fábrica.",
         links: [
           {
-            href: "https://gocase-tiktok-automacao.fly.dev/docs",
-            label: "abrir la API en vivo (/docs)",
-          },
-          {
             href: "https://github.com/miguelvzs/pipeline-tendencia-conteudo",
-            label: "ver repositorio",
+            label: "ver repositorio y documentación",
           },
         ],
       },
     },
     social: {
       heading: "Impacto social y herramientas abiertas",
-      lead: "Trabajos para el CRIE, la APAE de Extrema, y una herramienta de estudio abierta. El código de todos está en GitHub.",
+      lead: "Trabajos para el CRIE, la APAE de Extrema, y una herramienta de estudio de acceso libre. El código de todos está en GitHub.",
       items: [
         {
           slug: "site-crie",
@@ -630,7 +628,7 @@ export const es: Messages = {
           problem: "Estudiar Programación Orientada a Objetos en Python suele exigir instalar un entorno antes de la primera línea. La propuesta fue estudiar sin instalar nada.",
           did: "Un sitio de estudio para la materia de POO de la carrera de Análisis y Desarrollo de Sistemas del IFSP Bragança Paulista, con Python ejecutándose en el propio navegador mediante Pyodide: lecciones, ejercicios con corrección, cuestionario, notas y dibujo sobre las pantallas. Las notas, los dibujos y el avance quedan en el localStorage de quien lo usa.",
           decision: "Son archivos estáticos, y basta un servidor local para ejecutarlo. Dos funciones de Vercel guardan el registro de estudio en la nube, y el sitio sigue funcionando sin ellas.",
-          result: "En línea en poo-visual.vercel.app, con el código abierto. El contenido se generó con apoyo de IA a partir del material de la materia y debe verificarse antes de usarlo como fuente.",
+          result: "En línea en poo-visual.vercel.app, con el código disponible en GitHub. El contenido se generó con apoyo de IA a partir del material de la materia y debe verificarse antes de usarlo como fuente.",
           role: "Desarrollo completo.",
           links: [
             {
