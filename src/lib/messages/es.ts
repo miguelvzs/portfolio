@@ -255,6 +255,7 @@ export const es: Messages = {
     openSite: "abrir sitio",
     viewRepo: "ver repositorio",
     tryDemo: "probar aquí abajo",
+    seeCase: "ver el caso completo",
     noLink: "sin enlace público",
     products: {
       morada: {

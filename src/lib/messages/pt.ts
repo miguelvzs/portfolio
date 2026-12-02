@@ -264,6 +264,7 @@ export const pt = {
     openSite: "abrir site",
     viewRepo: "ver repositório",
     tryDemo: "testar aqui embaixo",
+    seeCase: "ver caso completo",
     noLink: "sem link público",
     products: {
       morada: {

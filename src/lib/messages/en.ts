@@ -253,6 +253,7 @@ export const en: Messages = {
     openSite: "open site",
     viewRepo: "view repository",
     tryDemo: "try it below",
+    seeCase: "see the full case",
     noLink: "no public link",
     products: {
       morada: {

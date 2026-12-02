@@ -2,6 +2,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 import { Card } from "@/components/ui/card"
 import { PipelineDiagram } from "@/components/pipeline-diagram"
+import { CaseShot } from "@/components/case-gallery"
 import type { AiProject } from "@/lib/content"
 import { useI18n } from "@/lib/i18n"
 
@@ -14,6 +15,10 @@ export function AiProjectCard({ project, index }: { project: AiProject; index: n
         <p className="text-base leading-relaxed text-muted-foreground">{project.description}</p>
 
         <PipelineDiagram steps={project.diagramSteps} />
+
+        {project.diagram && (
+          <CaseShot shot={{ media: project.diagram.media, alt: project.diagram.alt, caption: project.diagram.caption ?? "" }} />
+        )}
 
         <ul className="space-y-1">
           {project.highlights.map((highlight) => (

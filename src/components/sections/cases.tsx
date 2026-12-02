@@ -4,61 +4,8 @@ import { Reveal } from "@/components/reveal"
 import { PipelineDiagram } from "@/components/pipeline-diagram"
 import { Card } from "@/components/ui/card"
 import { useI18n } from "@/lib/i18n"
-import moradaSaldo from "@/assets/morada-saldo.webp"
-import vellSite from "@/assets/vell-site.webp"
-import vellSiteMobile from "@/assets/vell-site-mobile.webp"
-
-// Imagens reais dos produtos, com dados fictícios ou públicos (nunca de cliente).
-// "wide": tela de desktop, que ocupa a largura do card; sem ele, tela de celular na coluna lateral.
-// "mobile": captura da mesma página em 390 px, servida abaixo de 640 px para o texto continuar legível.
-type CaseImage = {
-  src: string
-  width: number
-  height: number
-  wide?: boolean
-  mobile?: { src: string; width: number; height: number }
-}
-const IMAGES: Record<string, CaseImage> = {
-  morada: { src: moradaSaldo, width: 640, height: 858 },
-  vell: {
-    src: vellSite,
-    width: 1600,
-    height: 900,
-    wide: true,
-    mobile: { src: vellSiteMobile, width: 640, height: 1129 },
-  },
-}
-
-function CaseFigure({ image, alt, caption, className }: { image: CaseImage; alt: string; caption: string; className?: string }) {
-  return (
-    <figure className={className}>
-      <picture>
-        {image.mobile && (
-          <source
-            media="(max-width: 639px)"
-            srcSet={image.mobile.src}
-            width={image.mobile.width}
-            height={image.mobile.height}
-          />
-        )}
-        <img
-          src={image.src}
-          alt={alt}
-          width={image.width}
-          height={image.height}
-          loading="lazy"
-          decoding="async"
-          className={
-            (image.wide ? "rounded-xl" : "rounded-2xl") +
-            " w-full border border-border shadow-lg shadow-black/20" +
-            (image.mobile ? " max-sm:max-w-80" : "")
-          }
-        />
-      </picture>
-      <figcaption className="mt-3 text-base leading-relaxed text-muted-foreground">{caption}</figcaption>
-    </figure>
-  )
-}
+import { CaseGallery, CaseShot } from "@/components/case-gallery"
+import { CASE_GALLERIES, CASE_IMAGES } from "@/lib/media"
 
 export function Cases() {
   const { t } = useI18n()
@@ -75,9 +22,14 @@ export function Cases() {
           {t.cases.items.map((item) => {
             const result = item.arc.find(([key]) => key === "resultado")
             const story = item.arc.filter(([key]) => key !== "resultado")
-            const image = item.image ? IMAGES[item.slug] : undefined
-            const sideImage = image && !image.wide ? image : undefined
-            const wideImage = image?.wide ? image : undefined
+            const galleryMedia = item.gallery ? CASE_GALLERIES[item.slug] : undefined
+            const gallery =
+              item.gallery && galleryMedia
+                ? item.gallery.shots.slice(0, galleryMedia.length).map((shot, i) => ({ ...shot, media: galleryMedia[i] }))
+                : undefined
+            const image = !gallery && item.image ? CASE_IMAGES[item.slug] : undefined
+            const sideImage = image && image.frame === "phone" ? image : undefined
+            const wideImage = image && image.frame === "wide" ? image : undefined
             return (
               <Reveal key={item.slug}>
                 <Card id={item.slug} className="scroll-mt-20 gap-6 p-6 ring-border md:p-8">
@@ -135,18 +87,18 @@ export function Cases() {
                   </dl>
                   )}
                   {sideImage && item.image && (
-                    <CaseFigure
-                      image={sideImage}
-                      alt={item.image.alt}
-                      caption={item.image.caption}
-                      className="max-w-80 lg:max-w-none"
+                    <CaseShot
+                      shot={{ media: sideImage, alt: item.image.alt, caption: item.image.caption }}
+                      className="mx-0 max-w-80 lg:max-w-none"
                     />
                   )}
                   </div>
 
                   {wideImage && item.image && (
-                    <CaseFigure image={wideImage} alt={item.image.alt} caption={item.image.caption} />
+                    <CaseShot shot={{ media: wideImage, alt: item.image.alt, caption: item.image.caption }} />
                   )}
+
+                  {gallery && item.gallery && <CaseGallery shots={gallery} label={item.gallery.label} />}
 
                   {result && (
                     <div className="rounded-lg border border-brand/30 bg-brand/5 p-4">

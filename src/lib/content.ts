@@ -1,6 +1,7 @@
 import type { Messages, NavId } from "@/lib/i18n-types"
 import type { ExperienceCopy } from "@/lib/copy-types"
 import { profile, navItems } from "@/lib/first-fold-content"
+import type { ImageSize, MediaSvg } from "@/lib/media"
 
 export { profile, navItems }
 
@@ -13,6 +14,12 @@ export type ProductProject = {
   displayUrl?: string
   /** Produto em beta: ganha destaque visual no card, sem etiqueta de status. */
   highlight?: boolean
+  /** Miniatura real da tela (16:10), carregada só perto da tela. */
+  thumb?: ImageSize
+  /** Texto alternativo da miniatura; sem ele, ela é decorativa (o título do card já nomeia o projeto). */
+  thumbAlt?: string
+  /** Âncora do caso completo nesta página (ex.: "#morada"). */
+  caseHref?: string
 }
 
 export type AiProject = {
@@ -23,6 +30,8 @@ export type AiProject = {
   repoUrl: string
   highlights: string[]
   diagramSteps: string[]
+  /** Diagrama SVG opcional (adaptado ao tema), com o texto do idioma ativo. */
+  diagram?: { media: MediaSvg; alt: string; caption?: string }
 }
 
 const productMeta: Omit<ProductProject, "description" | "role">[] = [
@@ -52,7 +61,9 @@ const olderMeta: Omit<ProductProject, "description" | "role">[] = [
   { slug: "elos", name: "ELOS", href: "https://elosgestao.netlify.app/", displayUrl: "elosgestao.netlify.app" },
 ]
 
-const aiMeta: Omit<AiProject, "description" | "role" | "highlights" | "diagramSteps">[] = [
+type AiMeta = Omit<AiProject, "description" | "role" | "highlights" | "diagramSteps" | "diagram"> & { diagramMedia?: MediaSvg }
+
+const aiMeta: AiMeta[] = [
   {
     slug: "validador-registros-tabulares",
     name: "Validador de Pedidos",
@@ -80,7 +91,10 @@ export function buildContent(t: Messages): LocalizedContent {
     nav: navItems.map((item) => ({ ...item, label: t.nav[item.id] })),
     productProjects: productMeta.map((p) => ({ ...p, ...t.projects.products[p.slug as keyof typeof t.projects.products] })),
     olderProjects: olderMeta.map((p) => ({ ...p, ...t.projects.older[p.slug as keyof typeof t.projects.older] })),
-    aiProjects: aiMeta.map((p) => ({ ...p, ...t.projects.ai[p.slug] })),
+    aiProjects: aiMeta.map(({ diagramMedia, ...p }) => {
+      const { diagram, ...copy } = t.projects.ai[p.slug]
+      return { ...p, ...copy, diagram: diagramMedia && diagram ? { media: diagramMedia, ...diagram } : undefined }
+    }),
     experience: t.experience.items,
   }
 }

@@ -18,7 +18,15 @@ export type CaseCopy = {
   stack?: string
   link?: { href: string; label: string }
   image?: { alt: string; caption: string }
+  /**
+   * Galeria de telas e diagramas do caso. A mídia fica em src/lib/media.ts (CASE_GALLERIES),
+   * na mesma ordem de shots. Quando existe, substitui image.
+   */
+  gallery?: { label: string; shots: GalleryShotCopy[] }
 }
+
+/** tab: rótulo curto da aba; alt: o que a tela mostra; caption: legenda visível. */
+export type GalleryShotCopy = { tab: string; alt: string; caption: string }
 
 export type ExperienceCopy = {
   period?: string
@@ -32,6 +40,8 @@ export type ExperienceCopy = {
 export type ProductCopy = {
   description: string
   role: string
+  /** Texto alternativo da miniatura do card (a imagem fica em content.ts). Sem ele, a miniatura é decorativa. */
+  thumbAlt?: string
 }
 
 export type AiProjectCopy = {
@@ -39,6 +49,8 @@ export type AiProjectCopy = {
   role: string
   highlights: string[]
   diagramSteps: string[]
+  /** Texto do diagrama SVG opcional (a mídia fica em content.ts, aiMeta). */
+  diagram?: { alt: string; caption?: string }
 }
 
 export type NoteCopy = {
