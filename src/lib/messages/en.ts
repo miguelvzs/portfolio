@@ -241,7 +241,7 @@ export const en: Messages = {
       },
       {
         slug: "quebra-gelo",
-        title: "Quebra-Gelo, 1st place at an OpenAI hackathon",
+        title: "Quebra-Gelo, 1st place at the DevDay Exchange Community Hackathon",
         intro: "OpenAI DevDay Exchange Community Hackathon, in São Paulo, run by the OpenAI Codex Ambassadors. Built in a pair with Julio Akamine.",
         flowLabel: "the game loop",
         flow: [

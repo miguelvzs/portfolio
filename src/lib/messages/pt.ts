@@ -254,7 +254,7 @@ export const pt = {
       },
       {
         slug: "quebra-gelo",
-        title: "Quebra-Gelo, 1º lugar num hackathon da OpenAI",
+        title: "Quebra-Gelo, 1º lugar no DevDay Exchange Community Hackathon",
         intro: "Hackathon OpenAI DevDay Exchange Community, em São Paulo, organizado pelos OpenAI Codex Ambassadors. Feito em dupla com Julio Akamine.",
         flowLabel: "o ciclo do jogo",
         flow: [
