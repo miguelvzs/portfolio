@@ -18,6 +18,8 @@ export function localeFromPath(pathname: string): SeoLocale | null {
 
 export const PERSON_ID = `${SITE}/#person`
 export const WEBSITE_ID = `${SITE}/#website`
+export const VELL_URL = "https://velldigital.com.br"
+export const VELL_ID = `${VELL_URL}/#organization`
 
 export const SAME_AS = ["https://github.com/miguelvzs", "https://linkedin.com/in/miguelvzs"]
 
@@ -153,7 +155,15 @@ export function homeJsonLd(locale: SeoLocale, personImage: string = SEO.pt.ogIma
         jobTitle: m.jobTitle,
         email: "mailto:miguelsouza7970@gmail.com",
         sameAs: SAME_AS,
+        worksFor: { "@id": VELL_ID },
         knowsAbout: [...KNOWS_ABOUT.slice(0, 7), m.knowsAboutAi, ...KNOWS_ABOUT.slice(7)],
+      },
+      {
+        "@type": "Organization",
+        "@id": VELL_ID,
+        name: "Vell Digital",
+        url: VELL_URL,
+        founder: { "@id": PERSON_ID },
       },
       {
         "@type": "WebSite",

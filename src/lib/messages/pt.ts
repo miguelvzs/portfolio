@@ -25,6 +25,8 @@ export const pt = {
       "Sou de Extrema, em Minas Gerais. Antes do software, passei pela indústria: técnico em Desenvolvimento de Sistemas pelo SENAI, desenho técnico mecânico, manutenção eletromecânica e passagens por Panasonic, Hutchinson e P&D na Soft Film. Hoje curso Análise e Desenvolvimento de Sistemas no IFSP.",
       "Fora do trabalho, tenho dois produtos em beta: o Morada, app para imigrantes que construí do app ao deploy, e o Studoo, app de estudos com IA feito com o time Ponto e Vírgula, do qual faço parte. Também desenvolvo para o CRIE, a APAE de Extrema, que atende pessoas com deficiência: o site da instituição e, num projeto de extensão do IFSP, um sistema de demandas da equipe.",
     ],
+    vell:
+      "Sou Miguel Vaz, fundador da Vell Digital, software house com base em Extrema/MG. Na Vell, desenvolvemos sites, ERPs sob demanda, agentes de IA e aplicativos. O Morada é um projeto público que você pode conhecer em getmorada.app. O trabalho da Vell está em velldigital.com.br.",
     stackLabel: "Stack",
     stack:
       "TypeScript, Node.js, React, Next.js, Fastify, PostgreSQL, Prisma, Zod, Python, Google Cloud, Terraform, Docker, GitHub Actions, Vertex AI e AI SDK.",

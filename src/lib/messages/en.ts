@@ -12,6 +12,8 @@ export const en: Messages = {
       "I'm from Extrema, in Minas Gerais, Brazil. Before software, I worked in industry: technical degree in Systems Development from SENAI, mechanical drafting, electromechanical maintenance, and roles at Panasonic, Hutchinson and in R&D at Soft Film. I'm now studying Systems Analysis and Development at IFSP.",
       "Outside work, I have two products in beta: Morada, an app for immigrants that I built from app to deploy, and Studoo, a study app with AI built with the Ponto e Vírgula team, which I'm part of. I also build for CRIE, the APAE of Extrema, which serves people with disabilities: the institution's website and, in an IFSP extension project, a system for the team's requests.",
     ],
+    vell:
+      "I'm Miguel Vaz, founder of Vell Digital, a software house based in Extrema, MG, Brazil. At Vell, we build websites, custom ERPs, AI agents and apps. Morada is a public project you can check out at getmorada.app. Vell's work is at velldigital.com.br.",
     stackLabel: "Stack",
     stack:
       "TypeScript, Node.js, React, Next.js, Fastify, PostgreSQL, Prisma, Zod, Python, Google Cloud, Terraform, Docker, GitHub Actions, Vertex AI and AI SDK.",
