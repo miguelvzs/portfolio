@@ -85,7 +85,7 @@ export const pt = {
     items: [
       {
         slug: "vell",
-        title: "Vell, minha agência de sites",
+        title: "Vell, minha software house",
         intro: "Cada prévia de site passa pelo mesmo fluxo, com um time de agentes de IA e quatro pontos em que eu decido. Nada sai 100% automático.",
         flowLabel: "o fluxo de uma prévia",
         flowStart: 1,

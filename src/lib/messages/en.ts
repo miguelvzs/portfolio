@@ -72,7 +72,7 @@ export const en: Messages = {
     items: [
       {
         slug: "vell",
-        title: "Vell, my website studio",
+        title: "Vell, my software house",
         intro: "Every website preview goes through the same flow, with a team of AI agents and four points where I decide. Nothing ships 100% automatically.",
         flowLabel: "the flow of a preview",
         flowStart: 1,

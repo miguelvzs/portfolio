@@ -74,7 +74,7 @@ export const es: Messages = {
     items: [
       {
         slug: "vell",
-        title: "Vell, mi agencia de sitios web",
+        title: "Vell, mi software house",
         intro: "Cada vista previa de sitio pasa por el mismo flujo, con un equipo de agentes de IA y cuatro puntos en los que decido yo. Nada sale 100 % automático.",
         flowLabel: "el flujo de una vista previa",
         flowStart: 1,
