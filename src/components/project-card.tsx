@@ -1,6 +1,7 @@
 import { ArrowUp, ArrowUpRight } from "lucide-react"
 import { Reveal } from "@/components/reveal"
 import { DiagramSvg } from "@/components/case-gallery"
+import { LinkedText } from "@/components/linked-text"
 import { Card } from "@/components/ui/card"
 import type { ProductProject } from "@/lib/content"
 import { useI18n } from "@/lib/i18n"
@@ -125,7 +126,9 @@ export function ProjectCard({ project, index }: { project: ProductProject; index
             <div className="flex flex-col gap-3">
               <Thumb project={project} />
               <h3 className="text-lg font-semibold text-foreground">{project.name}</h3>
-              <p className="text-base leading-relaxed text-foreground/85">{project.role}</p>
+              <p className="text-base leading-relaxed text-foreground/85">
+                <LinkedText text={project.role} />
+              </p>
               <div className="mt-auto max-md:hidden">{links}</div>
             </div>
             <div className="flex flex-col gap-3">
@@ -145,7 +148,9 @@ export function ProjectCard({ project, index }: { project: ProductProject; index
             <Thumb project={project} />
             <h3 className="text-lg font-semibold text-foreground">{project.name}</h3>
             {project.description && <p className="text-base leading-relaxed text-muted-foreground">{project.description}</p>}
-            <p className="text-base leading-relaxed text-foreground/85">{project.role}</p>
+            <p className="text-base leading-relaxed text-foreground/85">
+              <LinkedText text={project.role} />
+            </p>
             {links}
           </>
         )}

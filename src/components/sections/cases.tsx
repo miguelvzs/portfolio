@@ -5,6 +5,7 @@ import { PipelineDiagram } from "@/components/pipeline-diagram"
 import { Card } from "@/components/ui/card"
 import { useI18n } from "@/lib/i18n"
 import { CaseGallery, CaseShot } from "@/components/case-gallery"
+import { LinkedText } from "@/components/linked-text"
 import { CASE_GALLERIES, CASE_IMAGES } from "@/lib/media"
 
 export function Cases() {
@@ -35,7 +36,9 @@ export function Cases() {
                 <Card id={item.slug} className="scroll-mt-20 gap-6 p-6 ring-border md:p-8">
                   <div>
                     <h3 className="text-xl font-semibold text-foreground md:text-2xl">{item.title}</h3>
-                    <p className="mt-2 max-w-3xl text-base leading-relaxed text-muted-foreground">{item.intro}</p>
+                    <p className="mt-2 max-w-3xl text-base leading-relaxed text-muted-foreground">
+                      <LinkedText text={item.intro} />
+                    </p>
                   </div>
 
                   {/* A prova visual vem logo depois do título: no celular, a primeira tela aparece ao abrir o caso. */}
@@ -84,7 +87,9 @@ export function Cases() {
                         >
                           {t.cases.arcLabels[key]}
                         </dt>
-                        <dd className="text-base leading-relaxed text-muted-foreground">{text}</dd>
+                        <dd className="text-base leading-relaxed text-muted-foreground">
+                          <LinkedText text={text} />
+                        </dd>
                       </div>
                     ))}
                   </dl>
