@@ -447,24 +447,6 @@ export const es: Messages = {
           },
         ],
       },
-      vellfinancing: {
-        problem: "Una hoja de cálculo de finanzas se rompe en tres puntos: no se sincroniza entre dispositivos, no importa el extracto del banco y no sobrevive a un archivo dañado.",
-        did: "Control de finanzas personales en pt-BR, en siete pantallas: Visión General, Por Pagar, Historial, Presupuesto, Metas, Inversiones y Configuración. Registra ingresos y gastos, importa extractos OFX o CSV con categorización por descripción y deduplicación por hash, y exporta a Excel, PDF y una copia de seguridad en JSON. Se entra con correo y contraseña o con Google (Google Identity Services, con el ID token verificado en el backend).",
-        decision: "Los datos pasaron de un blob JSON en un KV a tablas relacionales en PostgreSQL, y toda consulta se limita al usuario del token. El frontend usa scripts clásicos, sin etapa de build, y una prueba falla si algún handler referenciado no existe. Costo aceptado: sin tree-shaking.",
-        result: "30 pruebas automatizadas y CI que ejecuta lint y pruebas en cada push. La demo se abre en modo de solo lectura, sin cuenta y con datos ficticios, con el parámetro ?demo. Límites conocidos: un CSV separado por comas con decimales en coma solo se lee con el delimitador ;, y la edición del mismo registro en dos dispositivos a la vez conserva la última escritura.",
-        role: "Desarrollo completo, desde cero.",
-        thumbAlt: "Panel Visión General de MV Financing (en la app, Vell Financing) en modo demostración, tema oscuro, en portugués: las tarjetas de ingresos, gastos pagados, por pagar y saldo libre de diciembre de 2026, las listas de ingresos y gastos, el gráfico por categoría y el aviso \"Modo demonstração · dados fictícios · somente leitura\" (modo demostración, datos ficticios, solo lectura).",
-        links: [
-          {
-            href: "https://vellfinancing.vercel.app/?demo",
-            label: "ver la demo (solo lectura)",
-          },
-          {
-            href: "https://github.com/miguelvzs/vellfinancing",
-            label: "ver repositorio",
-          },
-        ],
-      },
     },
     olderHeading: "Proyectos anteriores (web)",
     showOlder: "ver proyectos anteriores",
@@ -727,6 +709,7 @@ export const es: Messages = {
         desc: "Único alumno seleccionado por desempeño para representar a la institución, presentar proyectos y orientar a otros alumnos.",
       },
       {
+        year: "2021–2022",
         title: "Olimpiada Brasileña de Astronomía y Astronáutica",
         desc: "Una medalla de oro y una de plata.",
       },

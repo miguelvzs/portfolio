@@ -445,24 +445,6 @@ export const en: Messages = {
           },
         ],
       },
-      vellfinancing: {
-        problem: "A finance spreadsheet breaks at three points: it doesn't sync across devices, it can't import the bank statement and it doesn't survive a corrupted file.",
-        did: "Personal finance control in pt-BR, in seven screens: Overview, To Pay, History, Budget, Goals, Investments and Settings. It records income and expenses, imports OFX or CSV statements with categorization by description and hash-based deduplication, and exports to Excel, PDF and a JSON backup. Sign-in is by email and password or with Google (Google Identity Services, with the ID token verified on the backend).",
-        decision: "The data moved from a JSON blob in a KV store to relational tables in PostgreSQL, and every query is scoped to the token's user. The frontend uses classic scripts, with no build step, and a test fails if any referenced handler doesn't exist. Accepted cost: no tree-shaking.",
-        result: "30 automated tests and CI running lint and tests on every push. The demo opens read-only, with no account and fictional data, through the ?demo parameter. Known limits: a comma-separated CSV with decimal commas is only read with the ; delimiter, and editing the same record on two devices at once keeps the last write.",
-        role: "Full development, from scratch.",
-        thumbAlt: "MV Financing Overview dashboard (Vell Financing in the app) in demo mode, dark theme, in Portuguese: the cards for income, paid expenses, to pay and free balance for December 2026, the income and expense lists, the chart by category and the notice \"Modo demonstração · dados fictícios · somente leitura\" (demo mode, fictional data, read-only).",
-        links: [
-          {
-            href: "https://vellfinancing.vercel.app/?demo",
-            label: "see the demo (read-only)",
-          },
-          {
-            href: "https://github.com/miguelvzs/vellfinancing",
-            label: "see repository",
-          },
-        ],
-      },
     },
     olderHeading: "Earlier projects (web)",
     showOlder: "see earlier projects",
@@ -725,6 +707,7 @@ export const en: Messages = {
         desc: "The only student selected on performance to represent the institution, present projects and mentor other students.",
       },
       {
+        year: "2021–2022",
         title: "Brazilian Astronomy and Astronautics Olympiad",
         desc: "A gold medal and a silver medal.",
       },

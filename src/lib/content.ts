@@ -64,11 +64,6 @@ const productMeta: Omit<ProductProject, "description" | "role">[] = [
     thumb: PROJECT_THUMBS.studoo,
     caseHref: "#studoo",
   },
-  {
-    slug: "vellfinancing",
-    name: "MV Financing",
-    thumb: PROJECT_THUMBS.vellfinancing,
-  },
 ]
 
 const olderMeta: Omit<ProductProject, "description" | "role">[] = [

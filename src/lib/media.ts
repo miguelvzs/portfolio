@@ -22,7 +22,6 @@ import moradaOgPt from "@/assets/projetos/morada-og-pt.webp"
 import moradaOgEn from "@/assets/projetos/morada-og-en.webp"
 import moradaOgEs from "@/assets/projetos/morada-og-es.webp"
 import studooOg from "@/assets/projetos/studoo-og.webp"
-import mvFinancingDemo from "@/assets/projetos/mvfinancing-demo.webp"
 import crieSite from "@/assets/projetos/crie-site.webp"
 import pooVisual from "@/assets/projetos/poo-visual.webp"
 import assistenteEstudos from "@/assets/projetos/assistente-estudos.webp"
@@ -98,7 +97,6 @@ export const MORADA_OG = { pt: og(moradaOgPt), en: og(moradaOgEn), es: og(morada
 /** Miniaturas dos cards de Projetos (16:10, salvo as de divulgação). */
 export const PROJECT_THUMBS = {
   studoo: og(studooOg),
-  vellfinancing: { src: mvFinancingDemo, width: 1280, height: 800 },
   crieSite: { src: crieSite, width: 1280, height: 800 },
   pooVisual: { src: pooVisual, width: 1280, height: 800 },
   cortex: { src: cortex, width: 1200, height: 750 },

@@ -458,25 +458,7 @@ export const pt = {
           },
         ],
       },
-      vellfinancing: {
-        problem: "Planilha de controle financeiro quebra em três pontos: não sincroniza entre dispositivos, não importa o extrato do banco e não sobrevive a um arquivo corrompido.",
-        did: "Controle financeiro pessoal em pt-BR, em sete telas: Visão Geral, A Pagar, Histórico, Orçamento, Metas, Investimentos e Configurações. Registra receitas e despesas, importa extrato OFX ou CSV com categorização por descrição e deduplicação por hash, e exporta em Excel, PDF e backup em JSON. Entra com e-mail e senha ou com Google (Google Identity Services, com o ID token verificado no backend).",
-        decision: "Os dados saíram de um blob JSON num KV para tabelas relacionais no PostgreSQL, e toda consulta é escopada pelo usuário do token. O frontend usa scripts clássicos, sem etapa de build, e um teste falha se algum handler referenciado não existir. Custo aceito: sem tree-shaking.",
-        result: "30 testes automatizados e CI com lint e testes em todo push. A demo abre em modo somente leitura, sem conta e com dados fictícios, pelo parâmetro ?demo. Limites conhecidos: um CSV separado por vírgula com decimal em vírgula só é lido com o delimitador ;, e a edição do mesmo registro em dois dispositivos ao mesmo tempo vale a última gravação.",
-        role: "Desenvolvimento completo, do zero.",
-        thumbAlt: "Painel Visão Geral do MV Financing (no app, Vell Financing) em modo demonstração, no tema escuro: os cartões de receita, gastos pagos, a pagar e saldo livre de dezembro de 2026, as listas de receitas e despesas, o gráfico por categoria e o aviso \"Modo demonstração · dados fictícios · somente leitura\".",
-        links: [
-          {
-            href: "https://vellfinancing.vercel.app/?demo",
-            label: "ver a demo (somente leitura)",
-          },
-          {
-            href: "https://github.com/miguelvzs/vellfinancing",
-            label: "ver repositório",
-          },
-        ],
-      },
-    } as Record<"morada" | "studoo" | "vellfinancing", ProductCopy>,
+    } as Record<"morada" | "studoo", ProductCopy>,
     olderHeading: "Projetos anteriores (web)",
     showOlder: "ver projetos anteriores",
     older: {
@@ -739,6 +721,7 @@ export const pt = {
         desc: "Único aluno selecionado por desempenho para representar a instituição, apresentar projetos e mentorar outros alunos.",
       },
       {
+        year: "2021–2022",
         title: "Olimpíada Brasileira de Astronomia e Astronáutica",
         desc: "Medalha de ouro e medalha de prata.",
       },
